@@ -164,7 +164,6 @@
   .hostmenu { position: absolute; left: 12px; z-index: 40; min-width: 300px; padding: 10px; display: grid; gap: 4px; }
   .hostmenu .seg { justify-self: start; }
   .hostmenu .btn.menurow { justify-content: flex-start; text-align: start; min-height: 44px; font-size: 16px; width: 100%; }
-  .hostmenu .menukeys { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; display: grid; gap: 2px; font-size: 14px; }
   /* intro: the warrior arms up. The shield rises and settles, the sword slides in from the upper left along its own diagonal, a glint runs down it,
      and the name is written in from the right last. Every timing is a share of --t (config introTime). */
   #intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; background: var(--bg); animation: intro-out var(--t) linear both; }
@@ -286,22 +285,25 @@
   .mtray { position: absolute; pointer-events: auto; display: grid; gap: 8px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: var(--panel); border: 4px solid var(--c); box-shadow: 0 18px 40px rgba(0,0,0,.45); animation: trayin .3s cubic-bezier(.16, 1, .3, 1) both; container-type: size; grid-template-rows: repeat(3, minmax(0, 1fr)); transform-origin: top center; }
   @keyframes trayin { from { transform: scale(.9); } }
   .mtray .mv { min-height: 0; padding: 4px 12px; }
-  .mtray .mv b { font-size: clamp(16px, 9cqh, 30px); } .mtray .mv .ico { width: clamp(28px, 17cqh, 54px); height: clamp(28px, 17cqh, 54px); } .mtray .mv .kbd { width: clamp(24px, 11cqh, 36px); height: clamp(24px, 11cqh, 36px); font-size: 18px; }
+  .mtray .mv b { font-size: clamp(16px, 9cqh, 30px); } .mtray .mv .ico { width: clamp(28px, 17cqh, 54px); height: clamp(28px, 17cqh, 54px); }
   @container (max-width: 340px) { .mtray .mv small { display: none; } }
   .mtray .mv:disabled .ico, .mtray .mv:disabled b { opacity: .5; }
   .mtray .mv:disabled { opacity: 1; }
   .pickbar { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 5; padding: 6px 26px 8px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 26px; font-weight: 700; pointer-events: none; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
   .cnt { display: inline-flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 700; }
   .cnt .cn svg.pc { width: 34px; height: auto; display: block; } .cnt .cn + * { margin-inline-end: 8px; }
-  details.sc summary { cursor: pointer; font-weight: 700; color: var(--muted); font-size: 15px; padding: 4px 0; }
-  details.sc .sclist { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; padding-top: 6px; }
   /* the three moves */
   .moves { display: grid; gap: 10px; }
-  .mv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; min-height: 76px; border-radius: 8px; background: var(--panel2); border: 2px solid var(--line); text-align: start; font-weight: 700; }
+  .mv { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 14px; min-height: 76px; border-radius: 8px; background: var(--panel2); border: 2px solid var(--line); text-align: start; font-weight: 700; }
   .mv .ico { width: 42px; height: 42px; display: grid; place-items: center; }
   .mv .ico svg { width: 100%; height: 100%; }
   .mv b { display: block; font-size: 26px; line-height: 1.2; } .mv small { display: block; font-size: 18px; line-height: 1.3; color: var(--muted); font-weight: 500; margin-top: 2px; }
-  .mv .kbd { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 5px; background: var(--line); font-size: 15px; }
+  .ib { width: 48px; height: 48px; flex: none; display: inline-grid; place-items: center; padding: 0; border-radius: 8px; background: transparent; color: var(--text); border: 1px solid var(--line); cursor: pointer; }
+  .ib svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .ib svg .fl { fill: currentColor; stroke: none; }
+  .ib:hover:not(:disabled) { background: var(--hover); border-color: var(--accent); }
+  .ib[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .il { display: inline-flex; align-items: center; gap: 10px; } .il .gi svg { width: 24px; height: 24px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .mv.attack .ico { color: var(--bad); } .mv.shield .ico { color: var(--shield); } .mv.heal .ico { color: var(--heart); }
   .mv:hover:not(:disabled) { border-color: var(--accent); background: var(--hover); }
   .mv:disabled { opacity: .45; cursor: default; }
@@ -443,7 +445,24 @@ let W = 1280, H = 720;
 let stoneCache = null; // the sand backdrop, drawn once per size and theme
 const TITLE = 'صراع المحاربين';
 const DEF_NAMES = ['الصقور', 'الأسود', 'الفهود', 'النسور', 'الذئاب', 'النمور']; // default team names; the badge already carries the number
-const CONTROLS = ['الفأرة أو اللمس: كل شيء', '1-4: اختيار الإجابة', '1-3: الحركة · 1 إلى عدد الفرق: الفريق المستهدف', 'Enter: الزر الرئيسي', 'P: إيقاف مؤقت · M: كتم الصوت', 'H: إخفاء القلوب والدروع', 'Z: تراجع', 'Esc: إغلاق النوافذ أو إلغاء الهجوم'];
+// Shared icon set (self-contained: copy ICONS + iconBtn + withIcon together). 24-unit grid, one 2px round stroke, currentColor. No cross or plus shapes.
+const ICONS = {
+  pause: '<path d="M8.5 5v14M15.5 5v14"/>',
+  play: '<path d="M7.5 4.8v14.4L19 12z"/>',
+  sound: '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z"/><path d="M15.6 9.2a4 4 0 010 5.6M18.4 6.6a8 8 0 010 10.8"/>',
+  mute: '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z"/><path d="M4 3.5l16.5 17"/>',
+  eye: '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  eyeOff: '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 3.5l16.5 17"/>',
+  undo: '<path d="M4 4.5V10h5.5"/><path d="M5.2 14.5A8 8 0 109 6.2L4 10"/>',
+  back: '<path d="M15 6.5l5 4.8-5 4.8"/><path d="M20 11.3H10a6 6 0 00-6 6v1.2"/>',
+  help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.6a2.7 2.7 0 115 1.4c-.9 1-2.4 1.4-2.4 3"/><path d="M12 17.4h.01"/>',
+  menu: '<circle class="fl" cx="5" cy="12" r="2"/><circle class="fl" cx="12" cy="12" r="2"/><circle class="fl" cx="19" cy="12" r="2"/>'
+};
+const iconSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+/** Icon-only button. `on` (boolean) makes it a toggle: aria-pressed shows the state, `label` names the action. */
+const iconBtn = (name, label, onClick, o = {}) => h('button', { class: 'ib', type: 'button', id: o.id, title: label, 'aria-label': label, 'aria-pressed': o.on == null ? null : String(!!o.on), 'aria-haspopup': o.haspopup, 'aria-expanded': o.expanded, disabled: o.disabled, html: iconSvg(name), onclick: () => { sfx.click(); onClick(); } });
+/** Glyph plus word, for text buttons. */
+const withIcon = (name, text) => h('span', { class: 'il' }, h('span', { class: 'gi', html: iconSvg(name) }), text);
 const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 };
 const CHEAP = params.get('render') === 'cheap';
 const R = SiraRules;
@@ -481,9 +500,9 @@ const pressed = code => hit.has(code);
 const typing = () => document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName);
 addEventListener('keydown', e => {
   startAudio();
-  const nativeEnter = (e.code === 'Enter' || e.code === 'NumpadEnter') && e.target instanceof Element && e.target.closest('button, a');
+  const nativeEnter = (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') && e.target instanceof Element && e.target.closest('button, a');
   if (!e.repeat && !nativeEnter) { down.add(e.code); hit.add(e.code); }
-  if (e.code === 'Space' && !typing()) e.preventDefault();
+  if (e.code === 'Space' && !typing() && !nativeEnter) e.preventDefault();
 });
 addEventListener('keyup', e => down.delete(e.code));
 addEventListener('pointerdown', () => startAudio());
@@ -927,7 +946,9 @@ function themeSeg(after) {
 }
 let hostMenuOpen = false;
 const menuOutside = e => { if (!e.target.closest('#hostmenu, #menubtn')) closeHostMenu(); };
-function closeHostMenu() { hostMenuOpen = false; document.getElementById('hostmenu')?.remove(); document.removeEventListener('pointerdown', menuOutside, true); if (scene === 'play' && refs.header) renderHeader(); }
+const togglePause = () => { state.paused = !state.paused; renderHeader(); renderArena(); };
+const toggleHide = () => { state.hide = !state.hide; renderAll(); };
+function closeHostMenu() { hostMenuOpen = false; document.getElementById('hostmenu')?.remove(); document.removeEventListener('pointerdown', menuOutside, true); document.getElementById('menubtn')?.setAttribute('aria-expanded', 'false'); } // no header re-render: it would swap the icon under a click in progress
 function toggleHostMenu() { if (hostMenuOpen) return closeHostMenu(); hostMenuOpen = true; document.addEventListener('pointerdown', menuOutside, true); renderHeader(); }
 function renderHostMenu() {
   document.getElementById('hostmenu')?.remove();
@@ -938,12 +959,11 @@ function renderHostMenu() {
     hostMode() === 'window' ? row(presenterOpen() ? 'شاشة المقدّم: متصلة' : 'افتح شاشة المقدّم', openPresenter) : null,
     row('تعديل القلوب والدروع يدوياً', () => { closeHostMenu(); showAdjust(); }),
     row('سجل الحركات', () => { closeHostMenu(); showLog(); }),
-    row(state.hide ? 'إظهار القلوب (H)' : 'إخفاء القلوب (H)', () => { state.hide = !state.hide; closeHostMenu(); renderAll(); }),
-    row(muted ? 'تشغيل الصوت (M)' : 'كتم الصوت (M)', () => setMuted(!muted)),
-    row(state.paused ? 'متابعة (P)' : 'إيقاف مؤقت (P)', () => { state.paused = !state.paused; renderHeader(); }),
-    row('شرح اللعبة', () => { closeHostMenu(); showHelp(); }),
-    row('إنهاء المسابقة', () => { closeHostMenu(); confirmEnd(); }, 'danger'),
-    h('div', { class: 'menukeys' }, h('b', {}, 'الاختصارات'), ...CONTROLS.map(c => h('div', { class: 'muted' }, c))));
+    row(withIcon(state.hide ? 'eyeOff' : 'eye', state.hide ? 'إظهار القلوب' : 'إخفاء القلوب'), () => { closeHostMenu(); toggleHide(); }),
+    row(withIcon(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت'), () => setMuted(!muted)),
+    row(withIcon(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت'), () => { closeHostMenu(); togglePause(); }),
+    row(withIcon('help', 'شرح اللعبة'), () => { closeHostMenu(); showHelp(); }),
+    row('إنهاء المسابقة', () => { closeHostMenu(); confirmEnd(); }, 'danger'));
   (document.getElementById('app') || ui).append(menu);
 }
 function renderHeader() {
@@ -951,19 +971,26 @@ function renderHeader() {
   const end = settings.end === 'rounds' ? h('span', { class: 'chip' }, 'الجولة ', N(`${Math.min(state.round, settings.rounds)} / ${settings.rounds}`))
     : settings.end === 'timed' ? h('span', { class: 'chip', id: 'clockchip' }, 'الوقت المتبقي')
     : h('span', { class: 'status' }, 'إنهاء يدوي');
+  const fid = refs.header.contains(document.activeElement) && document.activeElement.matches(':focus-visible') ? document.activeElement.id : ''; // keyboard focus only: a mouse click must not keep Enter/Space
   refs.header.replaceChildren(...[
     LOGO(40), h('b', { class: 'ttl', style: 'font-size:20px' }, TITLE),
     h('span', { class: 'chip stat', id: 'st-alive' }, 'في الساحة ', h('b', {}, N(`${alive} / ${g.teams.length}`))),
     h('span', { class: 'chip stat', id: 'st-round' }, settings.mode === 'fast' ? 'سؤال ' : 'جولة ', h('b', {}, N(settings.mode === 'fast' ? state.turns + 1 : state.round))),
     end,
     hostMode() === 'phone' && state ? keyChip() : null,
-    h('span', { class: 'sp' }), B('⋯', 'ghost', toggleHostMenu, { id: 'menubtn', 'aria-label': 'قائمة المقدّم', 'aria-haspopup': 'menu', 'aria-expanded': String(hostMenuOpen), style: 'font-size:26px;min-width:52px;line-height:1' })].filter(Boolean));
+    h('span', { class: 'sp' }),
+    iconBtn(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت', togglePause, { id: 'ib-pause', on: state.paused }),
+    iconBtn(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت', () => setMuted(!muted), { id: 'ib-mute', on: muted }),
+    iconBtn(state.hide ? 'eyeOff' : 'eye', state.hide ? 'إظهار القلوب والدروع' : 'إخفاء القلوب والدروع', toggleHide, { id: 'ib-hide', on: state.hide }),
+    iconBtn('help', 'شرح اللعبة', showHelp, { id: 'ib-help' }),
+    iconBtn('menu', 'قائمة المقدّم', toggleHostMenu, { id: 'menubtn', haspopup: 'menu', expanded: String(hostMenuOpen) })].filter(Boolean));
+  if (fid) document.getElementById(fid)?.focus({ preventScroll: true });
   if (hostMenuOpen) renderHostMenu();
 }
 function teamChip(i, on, fn) {
   return h('button', { class: 'tchip' + (on ? ' on' : ''), onclick: fn ? () => { sfx.click(); fn(); } : null, style: `--c:${tcol(i)};` + (fn ? '' : 'cursor:default') }, badge(i, 22), state.names[i]);
 }
-const undoBtn = () => undo ? B('تراجع (Z)', 'undo', undoLast, { disabled: fxBusy(), style: `--d:${Math.max(0, undo.until - state.t).toFixed(2)}s`, title: 'إلغاء آخر حكم أو حركة واستعادة الحالة قبله' }) : null;
+const undoBtn = () => undo ? B(withIcon('undo', 'تراجع'), 'undo', undoLast, { disabled: fxBusy(), style: `--d:${Math.max(0, undo.until - state.t).toFixed(2)}s`, title: 'إلغاء آخر حكم أو حركة واستعادة الحالة قبله' }) : null;
 // while an effect plays the side card keeps the move on screen (attacker, spear, target) so it never names the next team early
 function fxHold() {
   const f = fxBusy() && refs.fx;
@@ -1008,7 +1035,7 @@ function renderCard() {
       h('div', { style: 'flex:1' }, h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' }, q.n ? h('span', { class: 'chip' }, 'سؤال ', N(q.n)) : null, q.cat ? h('span', { class: 'chip catchip' }, q.cat) : null),
       big ? null : qText))];
     if (big) parts.push(qText);
-    if (settings.mode === 'fast' && !done) parts.push(h('div', {}, h('div', { class: 'muted', style: 'font-size:14px;margin-bottom:5px' }, state.answeredBy == null ? 'من أجاب أولاً؟ (أو اضغط رقم الفريق)' : 'يجيب الآن:'),
+    if (settings.mode === 'fast' && !done) parts.push(h('div', {}, h('div', { class: 'muted', style: 'font-size:14px;margin-bottom:5px' }, state.answeredBy == null ? 'من أجاب أولاً؟' : 'يجيب الآن:'),
       h('div', { class: 'teams' }, ...[...Array(state.n).keys()].filter(k => !g.teams[k].out).map(k => teamChip(k, state.answeredBy === k, () => { state.answeredBy = k; renderCard(); renderArena(); })))));
     if (settings.qmode === 'choices') {
       parts.push(h('div', { class: 'choices' }, ...q.choices.map((txt, k) => {
@@ -1036,11 +1063,11 @@ function renderCard() {
     const picking = state.pick === 'attack';
     c.replaceChildren(turnHead(picking ? 'هجوم' : 'دورك', i), h('div', { class: 'body' },
       h('div', { class: 'hint', id: 'stageline' }, picking ? 'اختر الفريق المستهدف' : `${T(i)}: اختر حركة`),
-      h('div', { class: 'muted', style: 'font-size:18px;line-height:1.6' }, picking ? `اضغط بطاقة الفريق في الساحة، أو رقمه (1 إلى ${state.n}). الضربة تصيب أعلى درع، وإن لم يبقَ درع فأعلى قلب.`
-        : 'الحركات الثلاث على بطاقة الفريق في الساحة، أو بالمفاتيح 1 و2 و3. حركة واحدة ثم يمرّ الدور.'),
+      h('div', { class: 'muted', style: 'font-size:18px;line-height:1.6' }, picking ? `اضغط بطاقة الفريق في الساحة. الضربة تصيب أعلى درع، وإن لم يبقَ درع فأعلى قلب.`
+        : 'الحركات الثلاث على بطاقة الفريق في الساحة. حركة واحدة ثم يمرّ الدور.'),
       state.msg ? h('div', { class: 'pvmsg down' }, state.msg) : null,
       state.last ? h('div', { class: 'note', id: 'lastnote' }, state.last) : null,
-      h('div', { style: 'margin-top:auto;display:flex;gap:10px' }, picking ? B('إلغاء (Esc)', '', () => { state.pick = null; renderAll(); }, { id: 'cancelpick' }) : null)));
+      h('div', { style: 'margin-top:auto;display:flex;gap:10px' }, picking ? B(withIcon('back', 'إلغاء'), '', () => { state.pick = null; renderAll(); }, { id: 'cancelpick' }) : null)));
     return;
   }
   if (p === 'over') {
@@ -1076,7 +1103,7 @@ function renderLayer(picking) {
   const card = cardEl(i); if (!card) return;
   const av = R.availableMoves(g, i), tm = g.teams[i], S = g.s, r = layerRect(card), BW = refs.bd.offsetWidth, BH = refs.bd.offsetHeight;
   const tok = (k, label, desc, icon, no) => h('button', { class: 'mv ' + k, disabled: !av[k], 'data-mv': k, onclick: () => { sfx.click(); chooseMove(k); } },
-    h('span', { class: 'ico', html: icon }), h('span', {}, h('b', {}, label), h('small', {}, av[k] ? desc : moveWhy(k))), h('span', { class: 'kbd' }, String(no)));
+    h('span', { class: 'ico', html: icon }), h('span', {}, h('b', {}, label), h('small', {}, av[k] ? desc : moveWhy(k))));
   const bn = layerRect(card.querySelector('.banner')), w = Math.min(r.w - 16, 560), left = r.x + (r.w - w) / 2, top = bn.y + bn.h + 2, hh = Math.min(r.y + r.h - top - 8, 300); // inside the card's body, never over another card
   refs.mlayer.append(h('div', { class: 'mtray', role: 'group', 'aria-label': `${T(i)}: اختر حركة`, style: `--c:${tcol(i)};left:${left}px;top:${top}px;width:${w}px;height:${hh}px` },
     tok('attack', 'هجوم', 'اختر فريقاً تضربه', ICON_ATTACK, 1),
@@ -1112,7 +1139,7 @@ function helpScene(i) {
       h('div', { class: 'ab ring-r', style: 'left:481px;top:14px', html: ring(5, 10, 64) }),
       cw('', 424, 94, 178, 142, card(0, {}, S0), h('span', { class: 'tok tk ab', style: 'left:8px;top:8px' }, 'حركة'))];
   } else if (i === 2) { // 3 move: three tokens over a team card, the attack one is picked, the spear flies to a second card, which shakes once
-    const mv = ([k, l, ic, n]) => h('div', { class: 'e' + n }, h('div', { class: 'mv ' + k + (k === 'attack' ? ' sel' : '') }, h('span', { class: 'ico', html: ic }), h('span', {}, h('b', {}, l), h('small', {}, '')), h('span', { class: 'kbd' }, String(n))));
+    const mv = ([k, l, ic, n]) => h('div', { class: 'e' + n }, h('div', { class: 'mv ' + k + (k === 'attack' ? ' sel' : '') }, h('span', { class: 'ico', html: ic }), h('span', {}, h('b', {}, l), h('small', {}, ''))));
     const b = card(1, { hearts: 3, heartCrack: 1 }, S0); add(b, '.crk', 'cb');
     kids = [h('div', { class: 'ab tray', style: 'left:14px;right:14px;top:12px' }, ...[['attack', 'هجوم', ICON_ATTACK, 1], ['shield', 'درع', ICON_SHIELD, 2], ['heal', 'علاج', ICON_HEAL, 3]].map(mv)),
       cw('', 386, 82, 150, 156, teamCard(0, { hearts: 3, shields: 0, out: false }, { s: S0, name: DEF_NAMES[0], cur: true })),
@@ -1198,8 +1225,6 @@ const scenes = {
           B('شرح اللعبة', '', () => showHelp(), { style: 'padding:14px 26px;font-size:18px' })),
         game ? h('div', { class: 'muted', style: 'font-size:17px;margin-top:-10px' }, 'لعبة لم تنتهِ: الجولة ', N(game.state.round), '، ', game.state.names.length, ' فرق') : null,
         themeSeg(() => go('title')),
-        h('div', { class: 'panel sc', style: 'padding:12px 20px;font-size:15px' }, h('div', { style: 'display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px' }, ...CONTROLS.slice(0, 4).map(c => h('span', { class: 'muted' }, c))),
-          h('details', { class: 'sc' }, h('summary', {}, 'الاختصارات'), h('div', { class: 'sclist' }, ...CONTROLS.slice(4).map(c => h('span', { class: 'muted' }, c))))),
         h('div', { class: 'muted', style: 'font-size:14px' }, qCount(bank.length), ' في البنك')));
     },
     update() {}, draw() { backdrop(); },
@@ -1302,7 +1327,7 @@ const scenes = {
       if (state.paused || state.keyAsk) return;
       if (undo && pressed('KeyZ') && !typing()) return undoLast();
       if (undo && state.t > undo.until) { undo = null; renderCard(); }
-      if (pressed('KeyH') && !typing()) { state.hide = !state.hide; renderAll(); }
+      if (pressed('KeyH') && !typing()) toggleHide();
       if (settings.end === 'timed') {
         state.elapsed += dt;
         if (!state.lastCall && state.elapsed >= settings.minutes * 60) { state.lastCall = true; if (state.phase === 'ready' && finishCheck()) return; renderCard(); }
@@ -1333,7 +1358,7 @@ const scenes = {
       const cc = document.getElementById('clockchip');
       if (cc) { const left = Math.max(0, settings.minutes * 60 - state.elapsed); cc.textContent = `الوقت المتبقي ${String(Math.floor(left / 60)).padStart(2, '0')}:${String(Math.floor(left % 60)).padStart(2, '0')}`; }
       const ov = document.getElementById('pause');
-      if (state.paused && !ov) ui.append(h('div', { id: 'pause', class: 'ov', onclick: () => { state.paused = false; renderHeader(); renderArena(); } }, h('div', { class: 'modal' }, h('b', { style: 'font-size:26px' }, 'إيقاف مؤقت'), h('span', { class: 'muted' }, 'اضغط للمتابعة (P)'))));
+      if (state.paused && !ov) ui.append(h('div', { id: 'pause', class: 'ov', onclick: () => { state.paused = false; renderHeader(); renderArena(); } }, h('div', { class: 'modal' }, h('b', { style: 'font-size:26px' }, 'إيقاف مؤقت'), h('span', { class: 'muted' }, 'اضغط للمتابعة'))));
       if (!state.paused && ov) ov.remove();
     },
   },
@@ -1430,7 +1455,7 @@ function backdrop() {
 // ---- Loop: fixed step, frame time clamped ---------------------------------------------
 function step() {
   if (pressed('KeyM') && !typing()) setMuted(!muted);
-  if ((pressed('KeyP') || pressed('Space')) && !typing() && scene === 'play') { state.paused = !state.paused; renderHeader(); renderArena(); }
+  if ((pressed('KeyP') || pressed('Space')) && !typing() && scene === 'play') togglePause();
   if ((pressed('Enter') || pressed('NumpadEnter')) && !typing() && !document.getElementById('confirm')) {
     const p = (document.getElementById('hostkey') || document.getElementById('importask') || document.getElementById('help') || document.getElementById('adjust') || document.getElementById('logbox') || ui).querySelector('[data-primary]:not([disabled])');
     if (p) p.click();
@@ -1526,7 +1551,7 @@ function renderHostKey() {
         B('تم المسح: أكمل المسابقة', 'pri', () => { state.keyTo = typed || keyBuilt?.small ? passEnd(ask.from) : ask.from + keyBuilt.count; close(); }, { 'data-primary': '1', disabled: !typed, id: 'keydone' }),
         typed ? null : B('QR أصغر', '', () => { state.keyAsk.cap = Math.max(5, Math.floor((keyBuilt?.count || 20) / 2)); keyBuilt = null; renderAll(); }, { id: 'keysmaller', disabled: true }),
         codeOK() ? B(typed ? 'أظهر QR' : 'أظهر رمز المفتاح بدل QR', '', () => { state.keyAsk.view = typed ? null : 'code'; renderAll(); }, { id: 'keyview' }) : null,
-        B('رجوع (Esc)', 'ghost', () => { state.keyAsk.step = 1; renderAll(); })),
+        B(withIcon('back', 'رجوع'), 'ghost', () => { state.keyAsk.step = 1; renderAll(); })),
       ownBank() ? h('div', { class: 'muted', style: 'font-size:14px' }, 'الرمز المكتوب يعمل مع أسئلة اللعبة الأصلية فقط؛ مع أسئلتك استعمل رمز QR.') : null].filter(Boolean));
   }
   const cap = ask.cap || 400;
