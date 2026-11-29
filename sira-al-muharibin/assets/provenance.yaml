@@ -1,0 +1,500 @@
+# Sira al-Muharibin logo kit and favicon. Built with the logo-design skill; regenerate everything with assets/logo/build_kit.py.
+- path: assets/favicon.svg
+  origin: ai
+  tool: "derived from assets/logo/masters/symbol-small-color-dark.svg (build_kit.py small cut) on a rounded #3b2418 tile"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: true
+- path: assets/logo/OFL.txt
+  origin: licensed
+  tool: "cp from prototypes/haql-al-alghaam/assets/logo/OFL.txt (the Reem Kufi licence text)"
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/build_kit.py
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-mono-3b2418-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-mono-3b2418.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-mono-b8283a-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-mono-b8283a.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-horizontal-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-mono-3b2418-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-mono-3b2418.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-mono-b8283a-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-mono-b8283a.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-lockup-stacked-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-mono-3b2418-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-mono-3b2418.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-mono-b8283a-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-mono-b8283a.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/lockups/sira-wordmark-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/lockup-horizontal-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/lockup-horizontal-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/lockup-stacked-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/lockup-stacked-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/symbol-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/symbol-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/symbol-small-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/symbol-small-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/wordmark-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/masters/wordmark-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/name.json
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/overview.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-sonnet-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-app-icon-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-app-icon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-app-icon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-black-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-black-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-favicon-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-favicon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-favicon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-mono-3b2418-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-mono-3b2418-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-mono-3b2418.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-mono-b8283a-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-mono-b8283a-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-mono-b8283a.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-square-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-square-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-square.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-white-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-white-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/symbol/sira-symbol-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/apple-touch-icon.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/favicon-16.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/favicon-32.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/favicon-48.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/favicon.ico
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: true
+- path: assets/logo/web/favicon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: true
+- path: assets/logo/web/head-snippet.html
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/icon-192.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/icon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/maskable-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/web/site.webmanifest
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false
+- path: assets/logo/GUIDELINES.md
+  origin: ai
+  tool: "written by hand from build_kit.py values (contrast and CMYK computed in Python)"
+  model: claude-sonnet-5-5
+  date: 2026-11-29
+  ships: false

@@ -1,0 +1,24 @@
+{
+  "name": "\u0635\u0631\u0627\u0639 \u0627\u0644\u0645\u062d\u0627\u0631\u0628\u064a\u0646",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#3b2418",
+  "background_color": "#3b2418",
+  "display": "standalone"
+}
