@@ -43,12 +43,12 @@ Hearts and shields are the only score. Attacking weakens a rival but leaves your
 - Host override (the original's manual buttons): ± hearts and ± shields on any team, bring a team back from out.
 
 ## Features
-- [ ] Setup screen: teams (2–6, named), hearts, shields (0 = off), hits per shield, hits per heart, question mode, turn mode (turn by turn / fastest team), answer time, end mode (manual / timed minutes / rounds), sound
-- [ ] Question bank: the studio's shared default bank (`tools/question-bank/`); bank editor saved in the browser; CSV upload with Arabic headers السؤال، الخيار 1 (الإجابة)، الخيار 2، الخيار 3، الخيار 4, add or replace, template download, bad rows reported by line
-- [ ] Question modes: 4 choices; host judges with the answer revealed after the verdict; «أسئلتي أنا» (clock + right/wrong only)
-- [ ] Arena: team banners with hearts and shields, the crack on the worn piece, the move picker (attack / shield / heal, disabled moves greyed), target picking, hit / build / heal animations, «حظ أوفر»
-- [ ] Host features (as in the other games): fixed question order with the question number on stage; host window on the laptop (`presenter.html`) and phone key by QR or typed code (`key.html`) in judge mode; undo after a verdict or a move; a game survives a refresh; manual ± hearts / shields and bring back; a log of every move
-- [ ] Results podium (top 3) + standings; sounds with mute (hit, shield, heal, knock-out); logo intro; animated how-to-play scenes; the Musabaqat family link
+- [x] Setup screen: teams (2–6, named), hearts, shields (0 = off), hits per shield, hits per heart, question mode, turn mode (turn by turn / fastest team), answer time, end mode (manual / timed minutes / rounds), sound
+- [x] Question bank: the studio's shared default bank (`tools/question-bank/`); bank editor saved in the browser; CSV upload with Arabic headers السؤال، الخيار 1 (الإجابة)، الخيار 2، الخيار 3، الخيار 4, add or replace, template download, bad rows reported by line
+- [x] Question modes: 4 choices; host judges with the answer revealed after the verdict; «أسئلتي أنا» (clock + right/wrong only)
+- [x] Arena: team banners with hearts and shields, the crack on the worn piece, the move picker (attack / shield / heal, disabled moves greyed), target picking, hit / build / heal animations, «حظ أوفر»
+- [x] Host features (as in the other games): fixed question order with the question number on stage; host window on the laptop (`presenter.html`) and phone key by QR or typed code (`key.html`) in judge mode; undo after a verdict or a move; a game survives a refresh; manual ± hearts / shields and bring back; a log of every move
+- [x] Results podium (top 3) + standings; sounds with mute (hit, shield, heal, knock-out); logo intro; animated how-to-play scenes; the Musabaqat family link
 
 ## Out of scope
 - Teams choosing on their own devices: needs a server
