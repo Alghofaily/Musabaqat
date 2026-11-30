@@ -1,8 +1,8 @@
 # صراع المحاربين (Sira al-Muharibin) — Logo Guidelines
 
 ## 1. The logo
-- **Idea:** a heater shield with one sword behind it on the diagonal, hilt top-left and tip bottom-right. One sword only: the user ruled out crossed blades (an X) on 2026-11-29. The guard is a straight **crossguard**, as the user asked on 2026-11-30 (after a sword-parts reference). The shield is the team's wall, the sword is the clash.
-- **Construction:** shield = heater shape (peaked top, pointed foot) with the top corners and the peak rounded slightly, an inset rim cut out of it (a real hole). Sword = pommel ring, two grip bands, crossguard, a chappe (rain-guard: a pointed leather tongue hanging from the guard over the blade, outlined by a gap), broad blade with a chisel tip and a centre ridge (a real hole). The sword is cut back by a gap around the shield (the halo), so the gap is real space, not a coloured shape. The mark is centred in the 256 box with a 10-unit margin.
+- **Idea:** a heater shield with two swords crossed behind it on the diagonals, hilts at the top corners and tips at the bottom (the user asked for the second sword on 2026-11-30, after one sword on 2026-11-29). Each guard is a straight **crossguard**, as the user asked on 2026-11-30 (after a sword-parts reference). The shield is the team's wall, the swords are the clash.
+- **Construction:** shield = heater shape (peaked top, pointed foot) with the top corners and the peak rounded slightly, an inset rim cut out of it (a real hole). Each sword = pommel ring, two grip bands, crossguard, a chappe (rain-guard: a pointed leather tongue hanging from the guard over the blade, outlined by a gap), broad blade with a chisel tip and a centre ridge (a real hole). The sword is cut back by a gap around the shield (the halo), so the gap is real space, not a coloured shape. The mark is centred in the 256 box with a 10-unit margin.
 - **Versions:** horizontal lockup (primary) · stacked lockup · symbol only · wordmark only · small-size cut of the symbol.
 - **Reading order:** the lockup reads right to left. The symbol stands on the right and the name follows to its left, centred on the symbol's height.
 - **Two colour schemes:**
@@ -66,7 +66,7 @@ CMYK values are converted from RGB. Get a printer's proof, or a Pantone match, b
 - **Text next to the logo:** Reem Kufi for display text; the game's own UI stack for body text.
 
 ## 6. Don'ts
-- Never add a second sword or any crossed weapon, and never add a cross or plus as a separate mark. The sword's own crossguard is part of the approved logo.
+- Never add a third weapon, and never add a cross or plus as a separate mark. The two crossed swords and their crossguards are the approved logo.
 - Don't rotate, mirror, stretch or squash the logo, and don't change the 45° sword angle.
 - Don't recolour the sword and the shield the same on a background of that colour (sword and shield melt into one blob, or vanish into the background).
 - Don't use `color-light` on mud-brick or `color-dark` on sand (the shield disappears).

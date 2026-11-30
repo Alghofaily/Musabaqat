@@ -259,8 +259,8 @@ def sword_small():
     return dict(hilt=[], blade=blade, holes=None, yc=108)
 
 
-MAIN = dict(SH=0.58, rings=(1, .86, .79), rd=11, sword=sword_main, K=1.2, CX=128, CY=102, ANG=45, gap=6, margin=10, signs=(-1,))
-SMALL = dict(SH=0.62, rings=(1,), rd=12, sword=sword_small, K=1.3, CX=128, CY=114, ANG=45, gap=14, margin=6, signs=(-1,))
+MAIN = dict(SH=0.58, rings=(1, .86, .79), rd=11, sword=sword_main, K=1.2, CX=128, CY=102, ANG=45, gap=6, margin=10, signs=(-1, 1))
+SMALL = dict(SH=0.62, rings=(1,), rd=12, sword=sword_small, K=1.3, CX=128, CY=114, ANG=45, gap=14, margin=6, signs=(-1, 1))
 
 
 def make(cfg, report=False):
@@ -272,7 +272,7 @@ def make(cfg, report=False):
     if report: print("  halo grows outward:", all(inside(p, halo) for p in c))
     sw = cfg["sword"](); K, th = cfg["K"], math.radians(cfg["ANG"])
     swords, parts = [], []
-    for sign in cfg["signs"]:   # one sword: the user ruled out crossed blades (no X on a logo)
+    for sign in cfg["signs"]:   # two crossed swords: the user asked for them, 2026-11-30
         a = sign*th; ca, sa = math.cos(a), math.sin(a)
         pl = lambda p, ca=ca, sa=sa: (cfg["CX"] + (p[0]*K)*ca - ((p[1]-sw["yc"])*K)*sa, cfg["CY"] + (p[0]*K)*sa + ((p[1]-sw["yc"])*K)*ca)
         hilt = tf(sw["hilt"], pl, K); holes = []

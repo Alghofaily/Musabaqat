@@ -11,13 +11,13 @@ Look: a desert fort arena
 
 **Pitch:** A host-run team quiz in an arena: every right answer gives the team one move (attack a rival, build a shield, or heal a heart); a team at 0 hearts is out, and the last team standing (or the strongest when time runs out) wins.
 **Genre:** trivia-quiz × last-team-standing (host-run party game)
-**Controls:** mouse or touch (the host runs it); 1–4 picks an answer in 4-choice mode; 1–3 picks the move.
+**Controls:** mouse or touch only (the host runs it); no keyboard shortcuts (user, 2026-11-30).
 **Question:** does choosing what a right answer does (hurt a rival or protect yourself) make the room more involved than plain points?
 **Hooks:** every right answer is a decision the whole room argues about; teams gang up on the leader; a knock-out is a moment.
 **Intent:** needs 2–6 teams (you said).
 
 ## Look and references
-- Look (proposed; worked out with impeccable in the UI phase): a sunlit sandy courtyard inside a mud-brick desert fort seen from above, distinct from the other five games: crenellated walls, palm shade, each team a banner in its colour with a round shield; hearts as a row of red hearts, shields as round bossed shields beside them; a crack drawn on the piece being worn down; an attack as a thrown spear or a curved blade with no crossguard; «حظ أوفر» as the banner lowered and greyed. **No cross or plus shape anywhere:** no crossed weapons (the logo has one sword behind the shield, user 2026-11-29; its crossguard added at the user's request, 2026-11-30), no plus on the heal move. Arabic RTL, tabular numbers, drawn figures only, no emoji. Fonts bundled (offline).
+- Look (proposed; worked out with impeccable in the UI phase): a sunlit sandy courtyard inside a mud-brick desert fort seen from above, distinct from the other five games: crenellated walls, palm shade, each team a banner in its colour; hearts as a row of red hearts, shields as the logo's heater shield beside them (user, 2026-11-30); a crack drawn on the piece being worn down; an attack as a thrown spear or a curved blade with no crossguard; «حظ أوفر» as the banner lowered and greyed. **No cross or plus shape anywhere** except the logo's two crossed swords behind the shield, which the user asked for on 2026-11-30 (one sword on 2026-11-29; crossguards added 2026-11-30); no plus on the heal move. Arabic RTL, tabular numbers, drawn figures only, no emoji. Fonts bundled (offline).
 - References: صراع المحاربين (the click logic and the user's rules, `design/originals/sira-al-muharibin.md`); the studio host flow (husun, souq, waraqat, duroob, haql). Nothing visual from the original (its title screen, arena image and gladiator GIFs are third-party).
 - View: 2D · Camera: static top-down arena.
 
