@@ -259,19 +259,20 @@ def sword_small():
     return dict(hilt=[], blade=blade, holes=None, yc=108)
 
 
-MAIN = dict(SH=0.58, rings=(1, .86, .79), rd=11, sword=sword_main, K=1.2, CX=128, CY=102, ANG=45, gap=6, margin=10, signs=(-1, 1))
-SMALL = dict(SH=0.62, rings=(1,), rd=12, sword=sword_small, K=1.3, CX=128, CY=114, ANG=45, gap=14, margin=6, signs=(-1, 1))
+MAIN = dict(SH=0.64, rings=(1, .86, .79), rd=11, sword=sword_main, K=1.2, CX=128, CY=102, ANG=45, gap=6, margin=10, signs=(-1, 1))
+SMALL = dict(SH=0.68, rings=(1,), rd=12, sword=sword_small, K=1.3, CX=128, CY=114, ANG=45, gap=14, margin=6, signs=(-1, 1))
 
 
-def make(cfg, report=False):
-    """-> (shield_cmds, sword_cmds) fitted and centred in the 256 box, plain coordinates."""
+def make(cfg, report=False, whole=False):
+    """-> (shield_cmds, sword_cmds) fitted and centred in the 256 box, plain coordinates.
+    whole=True also returns each sword uncut (for the intro, which slides them in) and the halo cut, fitted the same way."""
     shield = []
     for f in cfg["rings"]: shield += shield_cmds(cfg["SH"] * f, cfg["rd"])
     halo = offset_poly(flatten(shield_cmds(cfg["SH"], cfg["rd"]))[0], cfg["gap"])
     c = flatten(shield_cmds(cfg["SH"], cfg["rd"]))[0]
     if report: print("  halo grows outward:", all(inside(p, halo) for p in c))
     sw = cfg["sword"](); K, th = cfg["K"], math.radians(cfg["ANG"])
-    swords, parts = [], []
+    swords, parts, full = [], [], []
     for sign in cfg["signs"]:   # two crossed swords: the user asked for them, 2026-11-30
         a = sign*th; ca, sa = math.cos(a), math.sin(a)
         pl = lambda p, ca=ca, sa=sa: (cfg["CX"] + (p[0]*K)*ca - ((p[1]-sw["yc"])*K)*sa, cfg["CY"] + (p[0]*K)*sa + ((p[1]-sw["yc"])*K)*ca)
@@ -290,6 +291,7 @@ def make(cfg, report=False):
             m = min(dist_to(p, halo) for q in flatten(hilt) for p in q) if hilt else 0
             g = pl((0, 54)); print("  pommel clearance", round(m, 1), "| guard disc clearance", round(dist_to(g, halo) - 13*K, 1))
         swords += hilt + holes + [x for l in cl for x in l]
+        full.append(hilt + holes + tf(sw["blade"], pl, K))
         parts.append([p for l in cl for q in flatten(l) for p in q])
     # the two swords must not overlap anywhere visible (they cross only behind the shield)
     for A, B in ((parts[0], parts[1]),) if len(parts) == 2 else ():
@@ -297,6 +299,7 @@ def make(cfg, report=False):
     x0, y0, x1, y1 = bbox(shield + swords)
     k = min((256 - 2*cfg["margin"])/(x1-x0), (256 - 2*cfg["margin"])/(y1-y0))
     dx, dy = 128 - (x0+x1)/2*k, 128 - (y0+y1)/2*k
+    if whole: return shift(shield, dx, dy, k), shift(swords, dx, dy, k), [shift(f, dx, dy, k) for f in full], shift(poly_cmds(halo), dx, dy, k)
     return shift(shield, dx, dy, k), shift(swords, dx, dy, k)
 
 
