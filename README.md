@@ -13,6 +13,7 @@
 - [<img src="duroob/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> دروب](https://alghofaily.github.io/Musabaqat/duroob/)
 - [<img src="haql-al-alghaam/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> حقل الألغام](https://alghofaily.github.io/Musabaqat/haql-al-alghaam/)
 - [<img src="sira-al-muharibin/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> صراع المحاربين](https://alghofaily.github.io/Musabaqat/sira-al-muharibin/)
+- [<img src="khaliyat-al-huroof/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> خلية الحروف](https://alghofaily.github.io/Musabaqat/khaliyat-al-huroof/)
 
 ## الألعاب
 
@@ -26,6 +27,7 @@
 | <img src="duroob/assets/favicon.svg" width="48" height="48" alt="شعار دروب"> | دروب | [`duroob`](duroob/) | سباق معلومات لفريقين إلى أربعة على لوحة بالحواجز: كل إجابة صحيحة تشتري حركة واحدة، خطوة نحو الحافة المقابلة أو حاجزاً في طريق المنافس، وكل عدّاء يعبر يكسب نقطة. |
 | <img src="haql-al-alghaam/assets/favicon.svg" width="48" height="48" alt="شعار حقل الألغام"> | حقل الألغام | [`haql-al-alghaam`](haql-al-alghaam/) | مسابقة معلومات للفرق على حقل ألغام: كل إجابة صحيحة تفتح مربعاً واحداً، فالمربع الآمن يكسب النقاط واللغم يخصمها وينفجر فيكشف ما حوله، والفريق صاحب أعلى رصيد يفوز. |
 | <img src="sira-al-muharibin/assets/favicon.svg" width="48" height="48" alt="شعار صراع المحاربين"> | صراع المحاربين | [`sira-al-muharibin`](sira-al-muharibin/) | مسابقة معلومات للفرق في ساحة قلعة: كل إجابة صحيحة تعطي الفريق حركة واحدة، هجوماً على منافس أو درعاً أو علاجاً لقلب، ومن خسر قلوبه كلها خرج، وآخر فريق يبقى يفوز. |
+| <img src="khaliyat-al-huroof/assets/favicon.svg" width="48" height="48" alt="شعار خلية الحروف"> | خلية الحروف | [`khaliyat-al-huroof`](khaliyat-al-huroof/) | مسابقة حروف لفريقين على لوحة خلايا العسل: السؤال جوابه يبدأ بالحرف المختار، والفريق الأسرع يأخذ الخلية بلونه، وأول من يصل جانبي اللوحة بسلسلة من خلاياه يفوز بالجولة. |
 
 </div>
 

@@ -1,0 +1,582 @@
+# Khaliyat al-Huroof logo kit and favicon. Built with the logo-design skill; regenerate everything with assets/logo/build_kit.py.
+- path: assets/favicon.svg
+  origin: ai
+  tool: "derived from the build_kit.py small cut on a rounded #2b1d12 tile"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: true
+- path: assets/logo/OFL.txt
+  origin: licensed
+  tool: "cp from prototypes/sira-al-muharibin/assets/logo/OFL.txt (the Reem Kufi licence text)"
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/build_kit.py
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/letters.json
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-mono-2b1d12-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-mono-2b1d12.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-mono-d9821e-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-mono-d9821e.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-horizontal-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-mono-2b1d12-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-mono-2b1d12.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-mono-d9821e-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-mono-d9821e.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-lockup-stacked-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-mono-2b1d12-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-mono-2b1d12.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-mono-d9821e-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-mono-d9821e.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/lockups/khaliya-wordmark-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/lockup-horizontal-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/lockup-horizontal-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/lockup-stacked-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/lockup-stacked-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/symbol-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/symbol-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/symbol-small-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/symbol-small-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/wordmark-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/masters/wordmark-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/name.json
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/overview.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-app-icon-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-app-icon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-app-icon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-black-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-black-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-favicon-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-favicon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-favicon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-mono-2b1d12-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-mono-2b1d12-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-mono-2b1d12.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-mono-d9821e-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-mono-d9821e-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-mono-d9821e.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-square-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-square-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-square.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-white-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-white-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/symbol/khaliya-symbol-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/apple-touch-icon.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/favicon-16.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/favicon-32.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/favicon-48.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/favicon.ico
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/favicon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/head-snippet.html
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/icon-192.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/icon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/maskable-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/web/site.webmanifest
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name and the seven letters are Reem Kufi Bold outlined into name.json / letters.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-01
+  ships: false
+- path: assets/logo/GUIDELINES.md
+  origin: ai
+  tool: "written with the logo-design skill (brand-guidelines template), after sira's"
+  model: claude-opus-5-5
+  date: 2026-12-01
+  ships: false

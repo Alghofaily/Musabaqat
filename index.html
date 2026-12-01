@@ -29,17 +29,17 @@ document.documentElement.dataset.theme = (() => { try { return localStorage.getI
 :root {
   /* light theme */
   --bg: #fbfaf6; --surface: #fff; --surface-2: #f3f1ea; --line: #e4dfd2; --ink: #0b1220; --muted: #4a5568;
-  --green: #077a4f; --gold: #8a5e00; --blue: #2c56a8; --copper: #9a5c14; --olive: #5c6a12; --carnelian: #b8283a;  /* game colours as text, each ≥4.5:1 on paper and surface-2 */
+  --green: #077a4f; --gold: #8a5e00; --blue: #2c56a8; --copper: #9a5c14; --olive: #5c6a12; --carnelian: #b8283a; --honey: #a14f00;  /* game colours as text, each ≥4.5:1 on paper and surface-2 */
   --beam: #f6c34322; --beam-2: #4f7fd81c; --floor: #0b122010; --head: #fbfaf6d9;
   --lift: 0 14px 28px -16px #0b122040;                            /* one neutral elevation for raised things */
   --lit: 13%;                                                     /* how strong a game's beam is; paper needs less */
   color-scheme: light;
   /* both themes */
-  --on: #0b1220; --fill-green: #16c784; --fill-gold: #f6c343; --fill-blue: #4f7fd8; --fill-copper: #d9822b; --fill-olive: #a8b83c; --fill-carnelian: #d9475a;
+  --on: #0b1220; --fill-green: #16c784; --fill-gold: #f6c343; --fill-blue: #4f7fd8; --fill-copper: #d9822b; --fill-olive: #a8b83c; --fill-carnelian: #d9475a; --fill-honey: #e8962e;
 }
 :root[data-theme=dark] {
   --bg: #0b1220; --surface: #121b2d; --surface-2: #1a2540; --line: #24304a; --ink: #f7f3ea; --muted: #a9b2c3;
-  --green: #16c784; --gold: #f6c343; --blue: #7ea2e8; --copper: #e9954a; --olive: #c3d15c; --carnelian: #ef7a8a;
+  --green: #16c784; --gold: #f6c343; --blue: #7ea2e8; --copper: #e9954a; --olive: #c3d15c; --carnelian: #ef7a8a; --honey: #f2a33a;
   --beam: #f6c34326; --beam-2: #7ea2e81f; --floor: #4f7fd826; --head: #0b1220d9;
   --lift: 0 14px 28px -16px #000c;
   --lit: 26%;
@@ -54,6 +54,7 @@ document.documentElement.dataset.theme = (() => { try { return localStorage.getI
 .copper { --c: var(--copper); --fill: var(--fill-copper); }
 .olive { --c: var(--olive); --fill: var(--fill-olive); }
 .carnelian { --c: var(--carnelian); --fill: var(--fill-carnelian); }
+.honey { --c: var(--honey); --fill: var(--fill-honey); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: Plex, system-ui, sans-serif; font-size: 17px; line-height: 1.75; }
@@ -102,7 +103,7 @@ header nav a:hover { color: var(--ink); }
 .stage .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 36em; margin: 0 auto 28px; }
 
 /* The line-up: the six games as lit cues, used in the hero and the finale */
-.lineup { display: grid; grid-template-columns: repeat(6, minmax(0, 230px)); justify-content: center; gap: 14px; margin: 0 auto; padding: 0; list-style: none; }
+.lineup { display: grid; grid-template-columns: repeat(7, minmax(0, 200px)); justify-content: center; gap: 14px; margin: 0 auto; padding: 0; list-style: none; }
 .lineup a { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 44px; height: 100%; padding: 16px 12px 14px; border-radius: 18px;
   text-decoration: none; background: var(--surface); border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
 .lineup a:hover { transform: translateY(-3px); border-color: var(--c); }
@@ -378,14 +379,15 @@ const intro = (() => {
       <img class="mark only-light" src="brand/masters/symbol-light.svg" alt="">
       <span class="on-air">ألعاب مسابقات للفرق</span>
       <h1>جاهزين <span>للمسابقة؟</span></h1>
-      <p class="lead">ست مسابقات معلومات لفريقين أو أكثر، تُعرض على البروجكتر ويديرها المقدّم من لابتوب واحد. افتحوا اللعبة في المتصفح وابدؤوا، بلا تثبيت ولا حسابات.</p>
-      <ul class="lineup" aria-label="الألعاب الست">
+      <p class="lead">سبع مسابقات معلومات لفريقين أو أكثر، تُعرض على البروجكتر ويديرها المقدّم من لابتوب واحد. افتحوا اللعبة في المتصفح وابدؤوا، بلا تثبيت ولا حسابات.</p>
+      <ul class="lineup" aria-label="الألعاب السبع">
         <li><a class="green" href="#souq"><img src="souq-al-marifa/assets/favicon.svg" alt=""><b>سوق المعرفة</b><span>٣٠–٦٠ دقيقة</span><span>متوسطة</span></a></li>
         <li><a class="gold" href="#waraqa"><img src="waraqat-al-hazz/assets/favicon.svg" alt=""><b>ورقات الحظ</b><span>٢٠–٤٠ دقيقة</span><span>سهلة</span></a></li>
         <li><a class="blue" href="#husun"><img src="husun-al-marifa/assets/favicon.svg" alt=""><b>حصون المعرفة</b><span>٤٥–٧٥ دقيقة</span><span>متقدمة</span></a></li>
         <li><a class="copper" href="#duroob"><img src="duroob/assets/favicon.svg" alt=""><b>دروب</b><span>٢٠–٤٥ دقيقة</span><span>متوسطة</span></a></li>
         <li><a class="olive" href="#haql"><img src="haql-al-alghaam/assets/favicon.svg" alt=""><b>حقل الألغام</b><span>٢٠–٤٠ دقيقة</span><span>سهلة</span></a></li>
         <li><a class="carnelian" href="#sira"><img src="sira-al-muharibin/assets/favicon.svg" alt=""><b>صراع المحاربين</b><span>٢٠–٤٥ دقيقة</span><span>سهلة</span></a></li>
+        <li><a class="honey" href="#khaliya"><img src="khaliyat-al-huroof/assets/favicon.svg" alt=""><b>خلية الحروف</b><span>٢٠–٤٥ دقيقة</span><span>سهلة</span></a></li>
       </ul>
       <p class="hero-more">أول مرة؟ <a href="#how">هكذا تجهّزون المسابقة في دقيقة</a></p>
     </div>
@@ -395,7 +397,7 @@ const intro = (() => {
     <div class="wrap">
       <div class="title"><h2>اختاروا لعبة الليلة</h2><p>كلها مسابقات معلومات، ولكل واحدة إيقاعها وطريقتها في الفوز.</p></div>
 
-      <div class="compare" role="group" aria-label="مقارنة سريعة بين الألعاب الست">
+      <div class="compare" role="group" aria-label="مقارنة سريعة بين الألعاب السبع">
         <div class="row">
           <h3>الإيقاع</h3>
           <ol class="scale" aria-label="من الأهدأ إلى الأصخب">
@@ -403,6 +405,7 @@ const intro = (() => {
             <li class="copper">دروب<small>سباق وحواجز</small></li>
             <li class="blue">حصون المعرفة<small>توتر المعارك</small></li>
             <li class="carnelian">صراع المحاربين<small>هجوم ودفاع</small></li>
+            <li class="honey">خلية الحروف<small>سباق على الحروف</small></li>
             <li class="olive">حقل الألغام<small>مخاطرة وانفجارات</small></li>
             <li class="gold">ورقات الحظ<small>مفاجأة كل دور</small></li>
           </ol>
@@ -415,6 +418,7 @@ const intro = (() => {
             <li class="olive">حقل الألغام<small>٢٠–٤٠ دقيقة</small></li>
             <li class="copper">دروب<small>٢٠–٤٥ دقيقة</small></li>
             <li class="carnelian">صراع المحاربين<small>٢٠–٤٥ دقيقة</small></li>
+            <li class="honey">خلية الحروف<small>٢٠–٤٥ دقيقة</small></li>
             <li class="green">سوق المعرفة<small>٣٠–٦٠ دقيقة</small></li>
             <li class="blue">حصون المعرفة<small>٤٥–٧٥ دقيقة</small></li>
           </ol>
@@ -426,6 +430,7 @@ const intro = (() => {
             <li class="gold">ورقات الحظ<small>سهلة</small></li>
             <li class="olive">حقل الألغام<small>سهلة</small></li>
             <li class="carnelian">صراع المحاربين<small>سهلة</small></li>
+            <li class="honey">خلية الحروف<small>سهلة</small></li>
             <li class="green">سوق المعرفة<small>متوسطة</small></li>
             <li class="copper">دروب<small>متوسطة</small></li>
             <li class="blue">حصون المعرفة<small>متقدمة</small></li>
@@ -441,6 +446,7 @@ const intro = (() => {
             <li class="copper"><b>دروب</b> أكثر العدّائين عبوراً، ولكل عدّاء يصل إلى الحافة المقابلة نقطة</li>
             <li class="olive"><b>حقل الألغام</b> أعلى نقاط، واللغم يخصم وقد ينزل الفريق تحت الصفر</li>
             <li class="carnelian"><b>صراع المحاربين</b> آخر فريق يبقى، ومن خسر قلوبه كلها خرج</li>
+            <li class="honey"><b>خلية الحروف</b> أول من يصل جانبيه بسلسلة من خلاياه يفوز بالجولة، والجولات تحسم المباراة</li>
           </ul>
         </div>
       </div>
@@ -576,6 +582,28 @@ const intro = (() => {
           </details>
         </div>
       </article>
+
+      <article class="show honey" id="khaliya">
+        <figure class="screen"><img src="screens/khaliyat-al-huroof.png" width="1280" height="720" loading="lazy" alt="لقطة من خلية الحروف: لوحة خلايا عسل عليها حروف، بعضها برتقالي وبعضها أزرق، وسؤال حرف الفاء مفتوح مع المؤقت وأزرار الحكم"></figure>
+        <div class="info">
+          <div class="ep"><img src="khaliyat-al-huroof/assets/favicon.svg" alt="">سباق على الحروف</div>
+          <h3>خلية الحروف</h3>
+          <p class="desc">مسابقة حروف لفريقين على لوحة خلايا العسل: يُختار حرف، والسؤال جوابه يبدأ به، والفريق الأسرع يأخذ الخلية بلونه. البرتقالي يصل الجانبين الأيمن والأيسر، والأزرق الأعلى والأسفل، وأول من يصل جانبيه يفوز بالجولة.</p>
+          <ul class="tags"><li>٢٠–٤٥ دقيقة تقريباً</li><li>سهلة</li><li>فريقان فقط</li></ul>
+          <p class="bank">٩٠٨ أسئلة جاهزة على الحروف الثمانية والعشرين، لفريقين. <a href="templates/questions-template-khaliya.csv" download="أسئلتي.csv">نزّلوا قالب الأسئلة</a></p>
+          <a class="btn play" href="khaliyat-al-huroof/">ابدؤوا اللعب
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <p class="phone-note">صُمّمت للعرض من لابتوب موصول بشاشة كبيرة، وشاشة الجوال تضيق بها.</p>
+          <details class="how"><summary>كيف تُلعب؟</summary>
+            <ol>
+              <li>يختار الفريق صاحب الدور حرفاً من اللوحة.</li>
+              <li>يُطرح سؤال جوابه يبدأ بهذا الحرف، ويجيب الفريق الأسرع.</li>
+              <li>الإجابة الصحيحة تملأ الخلية بلون الفريق، ويصير الاختيار له.</li>
+              <li>أول فريق يصل جانبيه بسلسلة من خلاياه يفوز بالجولة، والجولات تحسم المباراة.</li>
+            </ol>
+          </details>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -584,7 +612,7 @@ const intro = (() => {
       <div class="title"><h2>من الفكرة إلى المسابقة في دقيقة</h2><p>كل ما تحتاجونه: لابتوب، وبروجكتر أو شاشة كبيرة، وفرق متحمسة.</p></div>
       <ol class="steps">
         <li><b>١</b><h3>اختاروا اللعبة</h3><p>اضغطوا «ابدؤوا اللعب» فتُفتح اللعبة في المتصفح على اللابتوب.</p></li>
-        <li><b>٢</b><h3>جهّزوا الفرق</h3><p>من فريقين إلى ستة (أربعة في دروب). استخدموا الأسئلة الجاهزة أو <a href="#questions">أضيفوا أسئلتكم من ملف</a>.</p></li>
+        <li><b>٢</b><h3>جهّزوا الفرق</h3><p>من فريقين إلى ستة (أربعة في دروب، واثنان في خلية الحروف). استخدموا الأسئلة الجاهزة أو <a href="#questions">أضيفوا أسئلتكم من ملف</a>.</p></li>
         <li><b>٣</b><h3>اعرضوا وتنافسوا</h3><p>اوصلوا اللابتوب بالبروجكتر، والمقدّم يدير اللعب والفرق تجيب.</p></li>
       </ol>
     </div>
@@ -596,7 +624,7 @@ const intro = (() => {
       <ul class="cols" aria-label="أعمدة الملف بالترتيب">
         <li>السؤال</li><li class="key">الخيار 1 (الإجابة)</li><li>الخيار 2</li><li>الخيار 3</li><li>الخيار 4</li><li class="lvl">المستوى</li>
       </ul>
-      <p class="cols-note">هذه عناوين الأعمدة بالترتيب في الصف الأول. عمود «المستوى» لورقات الحظ وحدها.</p>
+      <p class="cols-note">هذه عناوين الأعمدة بالترتيب في الصف الأول. عمود «المستوى» لورقات الحظ وحدها. وخلية الحروف لها ثلاثة أعمدة: الحرف، والسؤال، والإجابة.</p>
       <ul class="rules">
         <li><b>اكتبوا الإجابة الصحيحة في «الخيار 1» دائماً.</b> اللعبة تخلط ترتيب الخيارات عند العرض.</li>
         <li><b>المستوى في ورقات الحظ:</b> 1 (سهل) أو 2 (متوسط) أو 3 (صعب). إذا نقص في أي صف لا يُستورد الملف، وتظهر لكم أرقام الصفوف.</li>
@@ -608,6 +636,8 @@ const intro = (() => {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>قالب سوق المعرفة وحصون المعرفة ودروب وحقل الألغام وصراع المحاربين</a>
         <a class="btn line" href="templates/questions-template-waraqat.csv" download="أسئلتي.csv">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>قالب ورقات الحظ (مع المستوى)</a>
+        <a class="btn line" href="templates/questions-template-khaliya.csv" download="أسئلتي.csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>قالب خلية الحروف (الحرف والسؤال والإجابة)</a>
       </div>
       <p class="cols-note">في كل قالب ثلاثة أسئلة أمثلة تبدأ بكلمة «(مثال)»، فاكتبوا أسئلتكم مكانها.</p>
     </div>
@@ -628,7 +658,7 @@ const intro = (() => {
         <div>
           <a class="btn gold" href="https://github.com/Alghofaily/Musabaqat/archive/refs/heads/main.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>نزّلوا كل الألعاب</a>
-          <small>ملف ZIP بحجم ٤ ميغابايت تقريباً. فيه المستودع كاملاً: الألعاب الست كل واحدة في مجلدها، مع ملفات الشعار وهذه الصفحة.</small>
+          <small>ملف ZIP بحجم ٤ ميغابايت تقريباً. فيه المستودع كاملاً: الألعاب السبع كل واحدة في مجلدها، مع ملفات الشعار وهذه الصفحة.</small>
         </div>
       </div>
     </div>
@@ -640,7 +670,7 @@ const intro = (() => {
       <div class="faq">
         <details><summary>هل نحتاج إلى إنترنت؟</summary><p>نعم لفتح الألعاب من هذا الموقع. أما <a href="#offline">النسخة المنزّلة</a> فتعمل بلا إنترنت.</p></details>
         <details><summary>هل نحتاج إلى تثبيت برنامج أو إنشاء حساب؟</summary><p>لا. تعمل الألعاب في أي متصفح حديث: Chrome أو Edge أو Firefox أو Safari.</p></details>
-        <details><summary>كم فريقاً يمكن أن يلعب؟</summary><p>من فريقين إلى ستة فرق في سوق المعرفة وورقات الحظ وحصون المعرفة وحقل الألغام وصراع المحاربين، ومن فريقين إلى أربعة في دروب، ولكل فريق اسم تختارونه.</p></details>
+        <details><summary>كم فريقاً يمكن أن يلعب؟</summary><p>من فريقين إلى ستة فرق في سوق المعرفة وورقات الحظ وحصون المعرفة وحقل الألغام وصراع المحاربين، ومن فريقين إلى أربعة في دروب، وفريقان في خلية الحروف، ولكل فريق اسم تختارونه.</p></details>
         <details><summary>كيف نضيف أسئلتنا الخاصة؟</summary><p>نزّلوا <a href="#questions">قالب الأسئلة</a> واملؤوه في Excel، واحفظوه بصيغة CSV UTF-8، ثم استوردوه من شاشة «بنك الأسئلة» داخل اللعبة بإضافته إلى الأسئلة الحالية أو استبدالها.</p></details>
         <details><summary>هل تُحفظ أسئلتنا وإعداداتنا؟</summary><p>نعم، في المتصفح نفسه على الجهاز نفسه. على جهاز أو متصفح آخر استوردوا الملف مرة أخرى.</p></details>
         <details><summary>ما أفضل طريقة للعرض؟</summary><p>لابتوب موصول ببروجكتر أو شاشة كبيرة. المقدّم يدير اللعبة من اللابتوب والفرق تشاهد وتجيب.</p></details>
@@ -661,6 +691,7 @@ const intro = (() => {
         <li><a class="copper" href="duroob/"><img src="duroob/assets/favicon.svg" alt=""><b>دروب</b><span>ابدؤوا اللعب</span></a></li>
         <li><a class="olive" href="haql-al-alghaam/"><img src="haql-al-alghaam/assets/favicon.svg" alt=""><b>حقل الألغام</b><span>ابدؤوا اللعب</span></a></li>
         <li><a class="carnelian" href="sira-al-muharibin/"><img src="sira-al-muharibin/assets/favicon.svg" alt=""><b>صراع المحاربين</b><span>ابدؤوا اللعب</span></a></li>
+        <li><a class="honey" href="khaliyat-al-huroof/"><img src="khaliyat-al-huroof/assets/favicon.svg" alt=""><b>خلية الحروف</b><span>ابدؤوا اللعب</span></a></li>
       </ul>
       <p class="phone-note">صُمّمت للعرض من لابتوب موصول بشاشة كبيرة، وشاشة الجوال تضيق بها.</p>
     </div>

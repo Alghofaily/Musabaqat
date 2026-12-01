@@ -1,0 +1,1068 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: does a board where every cell is a route (block the rival, or build your own chain) make a two-team quiz more tense than plain points? -->
+<!-- Date: 2026-12-01 -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>خلية الحروف</title>
+<style>
+  @font-face { font-family: 'Plex'; font-weight: 500; src: url(vendor/plex-arabic-500.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex'; font-weight: 700; src: url(vendor/plex-arabic-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: 'Plex'; font-weight: 500; src: url(vendor/plex-latin-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Plex'; font-weight: 700; src: url(vendor/plex-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  /* Tokens (temporary look, phase 6 redoes it). Wood #2b1d12, wax #f6e8c8, honey #d9821e / #f0a53a, sky blue #3a8fd0. Restyle here only. */
+  .dark { --bg: #2b1d12; --panel: #3a2918; --panel2: #47331f; --line: #6b5036; --text: #f6e8c8; --muted: #c9b48f; --accent: #f0a53a; --onaccent: #2b1d12; --hover: #56402a;
+    --good: #7fcf9a; --goodbg: rgba(127,207,154,.14); --bad: #ff8575; --cell: #3f2c19; --band-o: #d9821e; --band-b: #3a8fd0;
+    --wax1: #f6e8c8; --wax2: #dcc08a; --waxline: #9a7a45; --ink: #2b1d12; --frame: #1d130a; --frame2: #4a3622; --hexbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.43' height='96' viewBox='0 0 55.43 96'%3E%3Cg fill='none' stroke='rgb(246,232,200)' stroke-opacity='.08' stroke-width='1.5'%3E%3Cpolygon points='27.71,0.00 55.42,16.00 55.42,48.00 27.71,64.00 0.00,48.00 0.00,16.00'/%3E%3Cpolygon points='0.00,48.00 27.71,64.00 27.71,96.00 0.00,112.00 -27.71,96.00 -27.71,64.00'/%3E%3Cpolygon points='55.43,48.00 83.14,64.00 83.14,96.00 55.43,112.00 27.72,96.00 27.72,64.00'/%3E%3Cpolygon points='0.00,-48.00 27.71,-32.00 27.71,0.00 0.00,16.00 -27.71,0.00 -27.71,-32.00'/%3E%3Cpolygon points='55.43,-48.00 83.14,-32.00 83.14,0.00 55.43,16.00 27.72,0.00 27.72,-32.00'/%3E%3C/g%3E%3C/svg%3E"); }
+  .light { --bg: #f3e6c8; --panel: #fbf3de; --panel2: #efe0bd; --line: #c9b185; --text: #2b1d12; --muted: #6b5240; --accent: #b86a0e; --onaccent: #ffffff; --hover: #e6d3a6;
+    --good: #1d6d3c; --goodbg: rgba(29,109,60,.12); --bad: #a8281e; --cell: #fffaf0; --band-o: #d9821e; --band-b: #3a8fd0;
+    --wax1: #fff7df; --wax2: #e6c98c; --waxline: #a8834a; --ink: #2b1d12; --frame: #7a5632; --frame2: #5e4020; --hexbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.43' height='96' viewBox='0 0 55.43 96'%3E%3Cg fill='none' stroke='rgb(122,86,50)' stroke-opacity='.14' stroke-width='1.5'%3E%3Cpolygon points='27.71,0.00 55.42,16.00 55.42,48.00 27.71,64.00 0.00,48.00 0.00,16.00'/%3E%3Cpolygon points='0.00,48.00 27.71,64.00 27.71,96.00 0.00,112.00 -27.71,96.00 -27.71,64.00'/%3E%3Cpolygon points='55.43,48.00 83.14,64.00 83.14,96.00 55.43,112.00 27.72,96.00 27.72,64.00'/%3E%3Cpolygon points='0.00,-48.00 27.71,-32.00 27.71,0.00 0.00,16.00 -27.71,0.00 -27.71,-32.00'/%3E%3Cpolygon points='55.43,-48.00 83.14,-32.00 83.14,0.00 55.43,16.00 27.72,0.00 27.72,-32.00'/%3E%3C/g%3E%3C/svg%3E"); }
+  :root { --orange: #d9821e; --blue: #3a8fd0; --onteam: #1d1208; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  * { scrollbar-color: var(--line) transparent; scrollbar-width: thin; }
+  ::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+  body { font-family: 'Plex', Tahoma, 'Segoe UI', 'DejaVu Sans', Arial, sans-serif; font-weight: 500; font-variant-numeric: tabular-nums; }
+  #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; background: var(--bg); color: var(--text); --hh: 60px; }
+  #ui { position: absolute; inset: 0; direction: rtl; }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 6px; color: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input, select { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; outline: none; min-height: 40px; box-sizing: border-box; }
+  input:focus, select:focus { border-color: var(--accent); }
+  .num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .up { color: var(--good); } .down { color: var(--bad); } .muted { color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .ph { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); font-weight: bold; font-size: 16px; gap: 10px; }
+  .btn { padding: 10px 18px; min-height: 44px; font-weight: 700; font-size: 16px; background: var(--panel2); border: 1px solid var(--line); }
+  .btn:hover { background: var(--hover); }
+  .btn.pri { background: var(--accent); color: var(--onaccent); border-color: transparent; }
+  .btn.no { background: var(--bad); color: #fff; border-color: transparent; }
+  .dark .btn.no { color: #2a0a06; }
+  .btn.ghost { background: transparent; color: var(--muted); }
+  .btn.ghost:hover { color: var(--text); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .seg { display: inline-flex; flex-wrap: wrap; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 3px; gap: 3px; }
+  .seg button { padding: 7px 14px; min-height: 38px; background: transparent; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .seg button.on { background: var(--accent); color: var(--onaccent); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 4px; background: var(--panel2); border: 1px solid var(--line); font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .status { font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; padding: 0 4px; }
+  .hexdot { display: inline-block; flex: none; width: 18px; height: 20px; background: var(--c); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  @keyframes flash { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+  .card { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .card .body { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
+  .card.turn { border-color: var(--team); box-shadow: inset 0 0 0 1px var(--team); }
+  .card.turn > .ph { background: color-mix(in srgb, var(--team) 20%, var(--panel)); border-bottom-color: color-mix(in srgb, var(--team) 50%, var(--line)); }
+  .q { font-size: 54px; font-weight: 700; line-height: 1.4; flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .answer { padding: 12px 14px; border-radius: 6px; background: var(--goodbg); border: 1px solid var(--good); font-weight: bold; font-size: 24px; line-height: 1.4; }
+  .ring { position: relative; width: 84px; height: 84px; flex: none; }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; }
+  .lettile { flex: none; width: 74px; height: 82px; display: grid; place-items: center; background: var(--accent); color: var(--onaccent); font-size: 46px; font-weight: 700; line-height: 1; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .vbs { display: grid; gap: 8px; }
+  .vb { min-height: 58px; font-size: 22px; font-weight: 700; border: 2px solid transparent; }
+  .vb.t1 { background: var(--orange); color: var(--onteam); } .vb.t2 { background: var(--blue); color: var(--onteam); }
+  .vb.t0 { background: var(--panel2); color: var(--text); border-color: var(--line); }
+  .vb:disabled { opacity: .35; cursor: default; }
+  .pickline { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 10px 0; }
+  .pickline .nm { font-size: 34px; font-weight: 700; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; }
+  .winbox { display: grid; gap: 6px; padding: 14px; text-align: center; border-radius: 8px; border: 3px solid var(--c); background: color-mix(in srgb, var(--c) 18%, var(--panel)); }
+  .winbox .wt { font-size: 28px; font-weight: 700; line-height: 1.3; }
+  .note { padding: 10px 14px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); font-size: 17px; font-weight: 700; line-height: 1.5; }
+  .pvmsg { min-height: 24px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .undo { position: relative; overflow: hidden; }
+  .undo::after { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--text); transform-origin: right; animation: drain var(--d) linear forwards; }
+  @keyframes drain { to { transform: scaleX(0); } }
+  .toast { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 18px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.35); font-weight: 700; font-size: 16px; }
+  .ov { position: absolute; inset: 0; background: rgba(10,8,6,.66); display: flex; align-items: center; justify-content: center; z-index: 20; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px 26px; min-width: 380px; max-width: calc(100% - 24px); box-sizing: border-box; display: grid; gap: 14px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
+
+  /* title, setup, bank, results */
+  .screen { position: absolute; inset: 0; padding: 8px 40px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; overflow-y: auto; }
+  .field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .box { padding: 8px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; min-width: 0; }
+  .box > .seg { justify-self: start; }
+  .box h3 { margin: 0; font-size: 16px; }
+  .banklist { overflow: auto; flex: 1; min-height: 0; }
+  .bq { display: grid; grid-template-columns: 60px 1fr 220px 70px; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .bq .lt { font-size: 22px; font-weight: 700; color: var(--accent); text-align: center; }
+  .setup { overflow: hidden; padding: 12px 40px 16px; gap: 10px; }
+  .setup .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; flex: 1; min-height: 0; }
+  .setup .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+  .setup .box { flex: 1 1 auto; padding: 8px 20px; gap: 6px; align-content: center; }
+  .setup .box h3 { font-size: 19px; }
+  .setup .seg button { min-height: 40px; padding: 4px 18px; font-size: 18px; }
+  .setup .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+  .setup .row > .lab { min-width: 78px; color: var(--muted); font-weight: 700; font-size: 13px; }
+  .setup input.num-in { width: 64px; min-height: 34px; padding: 3px 6px; direction: ltr; text-align: center; font-weight: 700; font-size: 15px; }
+  .setup .hintline { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .tname { display: flex; gap: 8px; align-items: center; }
+  .tname input { flex: 1; min-width: 0; font-size: 21px; font-weight: 700; min-height: 40px; padding: 4px 10px; }
+  /* host key and host menu */
+  .keymodal { width: 760px; max-width: calc(100% - 24px); justify-items: center; }
+  .keywarn { font-size: 19px; font-weight: 700; color: var(--bad); line-height: 1.6; max-width: 640px; }
+  .qrbox { background: #fff; padding: 10px; border-radius: 8px; line-height: 0; width: 400px; height: 400px; max-width: 100%; display: grid; place-items: center; overflow: hidden; color: #333; }
+  .qrbox svg { width: 100%; height: 100%; transition: filter .25s ease-out; }
+  .qrbox.veiled svg { filter: blur(16px); }
+  .codeview { display: grid; gap: 10px; justify-items: center; width: 100%; padding: 8px 0; }
+  .bigcode { font: 700 54px/1.1 ui-monospace, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; letter-spacing: 4px; color: var(--accent); }
+  .codeview .addr { font-size: 22px; font-weight: 700; direction: ltr; unicode-bidi: isolate; word-break: break-all; }
+  .keybtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .chip.keychip { font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .chip.keychip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.keychip b { color: var(--text); letter-spacing: 1px; }
+  .hostmenu { position: absolute; left: 12px; z-index: 40; min-width: 300px; padding: 10px; display: grid; gap: 4px; }
+  .hostmenu .seg { justify-self: start; }
+  .hostmenu .btn.menurow { justify-content: flex-start; text-align: start; min-height: 44px; font-size: 16px; width: 100%; }
+  /* intro: THE HIVE FILLS IN. Outer cells scale up round the centre, letters fade in, the centre lights in honey, the name writes right to left. Every timing is a share of --t (config introTime). The build ends at .58 and the full logo holds until .88 (1 s at 3.5 s, the user's ask 2026-12-01), then fades. */
+  #intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; background: var(--bg); animation: intro-out var(--t) linear both; }
+  #intro.i-skip { animation: intro-skip .2s linear both; }
+  #intro .i-lk { width: min(84vw, 960px); height: auto; display: block; overflow: visible; }
+  #intro .i-cell, #intro .i-ctr { transform-box: fill-box; transform-origin: 50% 50%; }
+  #intro .i-cell { animation: i-cell calc(var(--t) * .09) calc(var(--t) * (.02 + var(--i) * .05)) cubic-bezier(.34, 1.56, .64, 1) both; }
+  #intro .i-let { animation: i-fade calc(var(--t) * .07) calc(var(--t) * (.07 + var(--i) * .05)) ease-out both; }
+  #intro .i-ctr { animation: i-ctr calc(var(--t) * .12) calc(var(--t) * .36) cubic-bezier(.16, 1, .3, 1) both; }
+  #intro .i-name { animation: i-write calc(var(--t) * .16) calc(var(--t) * .42) cubic-bezier(.65, 0, .35, 1) both; }
+  @keyframes intro-out { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes intro-skip { to { opacity: 0; } }
+  @keyframes i-cell { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes i-fade { from { opacity: 0; } }
+  @keyframes i-ctr { from { transform: scale(.4); opacity: 0; filter: none; } 55% { transform: scale(1.12); opacity: 1; filter: drop-shadow(0 4px 16px var(--accent)); } to { transform: none; opacity: 1; filter: none; } }
+  @keyframes i-write { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { #intro, #intro * { animation: none !important; } }
+  /* Musabaqat family link */
+  .family { position: absolute; top: 20px; left: 26px; z-index: 2; display: block; height: 62px; padding: 6px; box-sizing: border-box; border-radius: 10px; line-height: 0; }
+  .family svg { height: 100%; width: auto; }
+  .family.end { top: auto; bottom: 18px; }
+  .family.hdr { position: static; height: 44px; padding: 4px; }
+  .family:hover { background: color-mix(in srgb, var(--mq-name) 9%, transparent); }
+  .family:focus-visible { outline: 3px solid var(--mq-y); outline-offset: 2px; }
+  .dark { --mq-name: #f7f3ea; --mq-g: #16c784; --mq-y: #f6c343; --mq-b: #4f7fd8; }
+  .light { --mq-name: #0b1220; --mq-g: #0b8a5a; --mq-y: #b97f06; --mq-b: #2c56a8; }
+  header { display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header .sp { flex: 1; }
+  .chip.score { font-size: 17px; padding: 5px 12px; gap: 8px; border-color: var(--c); }
+  .chip.score b { font-size: 22px; }
+  .chip.score.pick { background: color-mix(in srgb, var(--c) 25%, var(--panel2)); }
+  .ib { width: 48px; height: 48px; flex: none; display: inline-grid; place-items: center; padding: 0; border-radius: 8px; background: transparent; color: var(--text); border: 1px solid var(--line); cursor: pointer; }
+  .ib svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .ib svg .fl { fill: currentColor; stroke: none; }
+  .ib:hover:not(:disabled) { background: var(--hover); border-color: var(--accent); }
+  .ib[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .il { display: inline-flex; align-items: center; gap: 10px; } .il .gi svg { width: 24px; height: 24px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* play screen: the board is the hero (right in RTL), the question panel sits left */
+  #app { position: absolute; inset: 0; display: grid; grid-template-rows: var(--hh) 1fr; }
+  main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 480px; grid-template-rows: minmax(0, 1fr); gap: 8px; padding: 8px; min-height: 0; }
+  main > #bd { grid-column: 1; grid-row: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
+  main > .card { grid-column: 2; grid-row: 1; }
+  main > #bd { flex-direction: column; background: var(--frame); border: 2px solid var(--frame2); border-radius: 14px; padding: 8px 14px 14px; box-sizing: border-box; box-shadow: 0 10px 28px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.07);
+    background-image: repeating-linear-gradient(98deg, transparent 0 14px, rgba(0,0,0,.08) 14px 15px, transparent 15px 37px); }
+  .pickbar { flex: none; height: 54px; display: flex; align-items: center; justify-content: center; color: var(--wax1); font-size: 24px; font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 26px; border-radius: 999px; background: linear-gradient(180deg, var(--c1), var(--c2)); color: var(--onteam); font-size: 30px; font-weight: 700; line-height: 1.3; animation: pill-in .35s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes pill-in { from { opacity: 0; transform: translateY(-8px); } }
+  #board { flex: 1 1 0; min-height: 0; width: 100%; display: block; }
+  .band { fill: none; stroke-width: 44; stroke-linejoin: round; stroke-linecap: round; opacity: .95; }
+  .band.o { stroke: var(--band-o); } .band.b { stroke: var(--band-b); }
+  .hxw { fill: url(#g-wax); stroke: var(--waxline); stroke-width: 3; }
+  .hxr { fill: none; stroke: var(--waxline); stroke-opacity: .4; stroke-width: 2; pointer-events: none; }
+  .hxf { stroke-width: 3; pointer-events: none; }
+  .hxf.o { fill: url(#g-o); stroke: #7a4308; } .hxf.b { fill: url(#g-b); stroke: #164a73; }
+  #board .cell text { fill: var(--ink); font-family: 'Plex', sans-serif; font-weight: 700; font-size: 74px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  #board .cell.click { cursor: pointer; }
+  #board .cell.open.click:hover .hxw { stroke: var(--accent); stroke-width: 7; filter: brightness(1.06); }
+  #board .cell.pour .hxf { animation: pour .45s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes pour { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  #board .cell.chosen .hxw { fill: url(#g-waxhot); stroke: var(--accent); stroke-width: 8; animation: cpulse 1.1s ease-in-out infinite; }
+  @keyframes cpulse { 0%, 100% { stroke-width: 6; filter: drop-shadow(0 3px 5px rgba(217,130,30,.5)); } 50% { stroke-width: 11; filter: drop-shadow(0 4px 16px rgba(240,165,58,.95)); } }
+  #board .cell.lit .hxf { stroke: #fff6d8; stroke-width: 9; filter: drop-shadow(0 3px 10px #fff6d8); }
+  .pausebox { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { #board .cell.chosen .hxw { animation: none; stroke-width: 9; } #board .cell.pour .hxf { animation: none; } }
+  table.lb { border-collapse: collapse; font-size: 18px; }
+  .logrow { display: grid; grid-template-columns: 76px auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 15px; text-align: start; }
+  .final { display: grid; gap: 14px; justify-items: center; text-align: center; margin: auto; }
+  .final .big { font-size: 54px; font-weight: 700; line-height: 1.3; }
+  .final .sc { display: flex; gap: 56px; align-items: center; }
+  .hexsc { display: grid; justify-items: center; gap: 10px; font-size: 26px; font-weight: 700; }
+  .hexsc .hx { width: calc(var(--s) * 1px); height: calc(var(--s) * 1.1547px); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(180deg, var(--c1), var(--c2)); display: grid; place-items: center; color: var(--onteam); font-size: calc(var(--s) * .46px); font-weight: 700; line-height: 1; }
+  .title { background-image: radial-gradient(ellipse 46% 34% at 50% 40%, color-mix(in srgb, var(--bg) 70%, transparent), transparent), var(--hexbg); } /* the pattern runs everywhere, fainter behind the logo and name (user, 2026-12-01) */
+  .title .t-lk svg { width: 720px; height: auto; display: block; }
+  .mini { width: 100px; height: 82px; display: block; }
+  .setup .srow { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .startbtn { width: 100%; min-height: 68px; flex: none; font-size: 32px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .startbtn:hover { filter: brightness(1.06); }
+  /* how-to-play scenes: drawn from the game's own parts; an element's plain style is its END state (reduced motion shows it); stagger with e1..e8 */
+  .helpstep { font-size: 19px; line-height: 1.9; max-width: 640px; min-height: 84px; }
+  .hs { position: relative; width: 704px; height: 300px; max-width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: var(--frame); }
+  .hs .in { position: absolute; inset: 0; animation: hs-cycle var(--d) linear infinite both; }
+  .hs svg.sc { width: 100%; height: 100%; display: block; }
+  .hs text { font-family: 'Plex', sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: var(--ink); }
+  .hs .fb, .hs .ev { transform-box: fill-box; transform-origin: 50% 50%; }
+  .hs .e1 { animation: hs-e1 var(--d) infinite both; } .hs .e2 { animation: hs-e2 var(--d) infinite both; } .hs .e3 { animation: hs-e3 var(--d) infinite both; } .hs .e4 { animation: hs-e4 var(--d) infinite both; }
+  .hs .e5 { animation: hs-e5 var(--d) infinite both; } .hs .e6 { animation: hs-e6 var(--d) infinite both; } .hs .e7 { animation: hs-e7 var(--d) infinite both; } .hs .e8 { animation: hs-e8 var(--d) infinite both; }
+  @keyframes hs-cycle { 0% { opacity: 0; } 3%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hs-e1 { 0%, 4% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 12%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e2 { 0%, 10% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 18%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e3 { 0%, 16% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 24%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e4 { 0%, 22% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 30%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e5 { 0%, 30% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 38%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e6 { 0%, 38% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 46%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e7 { 0%, 50% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 58%, 100% { opacity: 1; transform: none; } }
+  @keyframes hs-e8 { 0%, 70% { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 78%, 100% { opacity: 1; transform: none; } }
+  .hs .hc text { font-size: 74px; }
+  .hs .tg .hxw { fill: url(#g-waxhot); stroke: var(--accent); stroke-width: 7; animation: hs-pulse var(--d) infinite both; }
+  @keyframes hs-pulse { 0%, 40% { fill: url(#g-wax); stroke: var(--waxline); stroke-width: 3; } 42% { fill: url(#g-waxhot); stroke: var(--accent); stroke-width: 5; } 58% { stroke-width: 10; } 74% { stroke-width: 5; } 90%, 100% { stroke-width: 9; } }
+  .hs .ptr { transform: translate(var(--tx), var(--ty)); animation: hs-ptr var(--d) infinite both; }
+  @keyframes hs-ptr { 0%, 4% { transform: translate(calc(var(--tx) + 190px), calc(var(--ty) + 140px)); opacity: 0; } 10% { opacity: 1; } 34%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 1; } }
+  .hs .tap { animation: hs-tap var(--d) infinite both; }
+  @keyframes hs-tap { 0%, 33% { transform: none; } 37% { transform: scale(.82); } 43%, 100% { transform: none; } }
+  .hs .ring-run { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 239; stroke-dashoffset: 120; transform: rotate(-90deg); transform-box: fill-box; transform-origin: 50% 50%; animation: hs-ring var(--d) infinite both; }
+  @keyframes hs-ring { 0%, 14% { stroke-dashoffset: 0; } 80%, 100% { stroke-dashoffset: 120; } }
+  .hs .r1 { animation: hs-r1 var(--d) infinite both; } .hs .r2 { animation: hs-r2 var(--d) infinite both; }
+  @keyframes hs-r1 { 0%, 18% { opacity: .4; } 26%, 40% { opacity: 1; } 48%, 60% { opacity: .4; } 68%, 100% { opacity: 1; } }
+  @keyframes hs-r2 { 0%, 30% { opacity: .4; } 38%, 52% { opacity: 1; } 58%, 76% { opacity: .4; } 84%, 100% { opacity: 1; } }
+  .hs .press { animation: hs-press var(--d) infinite both; }
+  @keyframes hs-press { 0%, 24% { transform: none; filter: none; } 28% { transform: scale(.92); filter: brightness(1.2); } 36%, 100% { transform: none; filter: none; } }
+  .hs .pourf { animation: hs-pour var(--d) infinite both; }
+  @keyframes hs-pour { 0%, 30% { clip-path: inset(0 0 100% 0); } 44%, 100% { clip-path: inset(0); } }
+  .hs .btn-o { fill: var(--orange); } .hs .btn-b { fill: var(--blue); } .hs .btn-n { fill: var(--panel2); stroke: var(--line); stroke-width: 2; } .hs .btn-n + text { fill: var(--text); }
+  .hs .glw { fill: none; stroke: #fff6d8; stroke-width: 9; filter: drop-shadow(0 3px 8px #fff6d8); }
+  .hs .oldn { opacity: 0; animation: hs-old var(--d) infinite both; } .hs .newn { animation: hs-new var(--d) infinite both; }
+  @keyframes hs-old { 0%, 40% { opacity: 1; } 45%, 100% { opacity: 0; } }
+  @keyframes hs-new { 0%, 42% { opacity: 0; transform: scale(.5); } 52%, 100% { opacity: 1; transform: none; } }
+  .hs .grow { transform: scale(1.2); animation: hs-grow var(--d) infinite both; }
+  @keyframes hs-grow { 0%, 40% { transform: none; } 50% { transform: scale(1.3); } 60%, 100% { transform: scale(1.2); } }
+  @media (prefers-reduced-motion: reduce) { .hs, .hs * { animation: none !important; } }
+</style>
+</head>
+<body class="dark">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="g-wax" cx=".5" cy=".46" r=".62"><stop offset=".6" style="stop-color:var(--wax1)"/><stop offset="1" style="stop-color:var(--wax2)"/></radialGradient>
+<radialGradient id="g-waxhot" cx=".5" cy=".46" r=".62"><stop offset=".5" stop-color="#fbd98f"/><stop offset="1" stop-color="#f0a53a"/></radialGradient>
+<linearGradient id="g-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a53a"/><stop offset="1" stop-color="#d9821e"/></linearGradient>
+<linearGradient id="g-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55a8e6"/><stop offset="1" stop-color="#3a8fd0"/></linearGradient>
+</defs></svg>
+<div id="stage"><div id="ui"></div></div>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script src="rules.js"></script>
+<script src="csv.js"></script>
+<script src="order.js"></script>
+<script src="pack.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>
+'use strict';
+// خلية الحروف: a host-run Arabic letters contest on a hexagon board. Two teams: orange links the left and right sides, blue the
+// top and bottom. A right answer fills the chosen cell with the team's colour; the first chain wins the round. All the rules live
+// in rules.js (KhaliyaRules), the question order in order.js; this file is the host's screens around them. Design: brief.md.
+const params = new URLSearchParams(location.search);
+const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // live: tune.undoTime is CONFIG.undoTime.value
+const STEP = 1 / 60;
+let W = 1280, H = 720;
+const TITLE = 'خلية الحروف';
+// Shared icon set: 24-unit grid, one 2px round stroke, currentColor. No cross or plus shapes.
+const ICONS = {
+  pause: '<path d="M8.5 5v14M15.5 5v14"/>',
+  play: '<path d="M7.5 4.8v14.4L19 12z"/>',
+  sound: '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z"/><path d="M15.6 9.2a4 4 0 010 5.6M18.4 6.6a8 8 0 010 10.8"/>',
+  mute: '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z"/><path d="M4 3.5l16.5 17"/>',
+  undo: '<path d="M4 4.5V10h5.5"/><path d="M5.2 14.5A8 8 0 109 6.2L4 10"/>',
+  back: '<path d="M15 6.5l5 4.8-5 4.8"/><path d="M20 11.3H10a6 6 0 00-6 6v1.2"/>',
+  help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.6a2.7 2.7 0 115 1.4c-.9 1-2.4 1.4-2.4 3"/><path d="M12 17.4h.01"/>',
+  menu: '<circle class="fl" cx="5" cy="12" r="2"/><circle class="fl" cx="12" cy="12" r="2"/><circle class="fl" cx="19" cy="12" r="2"/>'
+};
+const iconSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+/** Icon-only button. `on` (boolean) makes it a toggle: aria-pressed shows the state, `label` names the action. */
+const iconBtn = (name, label, onClick, o = {}) => h('button', { class: 'ib', type: 'button', id: o.id, title: label, 'aria-label': label, 'aria-pressed': o.on == null ? null : String(!!o.on), 'aria-haspopup': o.haspopup, 'aria-expanded': o.expanded, disabled: o.disabled, html: iconSvg(name), onclick: () => { sfx.click(); onClick(); } });
+const withIcon = (name, text) => h('span', { class: 'il' }, h('span', { class: 'gi', html: iconSvg(name) }), text);
+const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 };
+const R = KhaliyaRules, O = KhaliyaOrder, CSV = KhaliyaCSV, K = KhaliyaKey;
+let seed;
+function rng() { // mulberry32; every gameplay random call reads this, never Math.random
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const events = [];
+
+// ---- Screen: the stage is always 1280 x 720 or wider; the page scales it ----------------------
+const stage = document.getElementById('stage');
+const ui = document.getElementById('ui');
+function fit() {
+  const vw = innerWidth, vh = innerHeight, a = vw / vh;
+  if (a >= 16 / 9) { H = 720; W = Math.round(720 * a); } else { W = 1280; H = Math.round(1280 / a); }
+  const s = Math.min(vw / W, vh / H);
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  stage.style.transform = `translate(${Math.round((vw - W * s) / 2)}px, ${Math.round((vh - H * s) / 2)}px) scale(${s})`;
+}
+addEventListener('resize', fit);
+fit();
+addEventListener('pointerdown', () => startAudio());
+
+// ---- Audio --------------------------------------------------------------------------------
+let audio = null, muted = false;
+function startAudio() {
+  if (!audio) {
+    const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)();
+    const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume; out.connect(ac.destination); audio = { ac, out };
+  }
+  if (audio.ac.state === 'suspended') audio.ac.resume();
+}
+function setMuted(m) { muted = m; store.set('khaliya.muted', m); if (audio) audio.out.gain.value = m ? 0 : tune.volume; if (scene === 'play') renderHeader(); }
+function tone(freq, dur, type = 'sine', vol = 0.25, delay = 0) {
+  if (!audio || muted) return;
+  const t = audio.ac.currentTime + delay, o = audio.ac.createOscillator(), g = audio.ac.createGain();
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(audio.out); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  click: () => tone(880, 0.05, 'triangle', 0.12),
+  tick: () => tone(1200, 0.035, 'square', 0.1),
+  bad: () => tone(240, 0.14, 'square', 0.12),
+  pick: () => { tone(520, 0.08, 'triangle', 0.2); tone(780, 0.12, 'triangle', 0.18, 0.06); },
+  fill: () => [392, 523, 659].forEach((f, i) => tone(f, 0.16, 'triangle', 0.22, i * 0.07)),
+  link: () => tone(660, 0.07, 'sine', 0.14),
+  roundWin: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.22, i * 0.11)),
+  win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.22, 'triangle', 0.22, i * 0.12)),
+};
+
+// ---- Helpers ---------------------------------------------------------------------------
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function qCount(n) { // Arabic number agreement: سؤال واحد، سؤالان، 3 أسئلة، 11 سؤالاً، 100 سؤال
+  if (n === 1) return 'سؤال واحد';
+  if (n === 2) return 'سؤالان';
+  const r = n % 100;
+  return `${fmt(n)} ${r >= 3 && r <= 10 ? 'أسئلة' : r >= 11 ? 'سؤالاً' : 'سؤال'}`;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const toNum = s => parseInt(String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d-]/g, ''), 10);
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const B = (label, cls, fn, extra = {}) => h('button', { class: 'btn ' + cls, onclick: () => { sfx.click(); fn(); }, ...extra }, label);
+const N = v => h('span', { class: 'num' }, v);
+const TC = ['var(--line)', 'var(--orange)', 'var(--blue)']; // team 1 orange, team 2 blue (index = team number)
+const dot = t => h('span', { class: 'hexdot', style: `--c:${TC[t]}`, 'aria-hidden': 'true' });
+const TEAM_HEX = ['#6b5036', '#d9821e', '#3a8fd0'];
+function ring(left, total, size = 84) { // countdown ring: accent, then red in the last seconds
+  const r = size / 2 - 6, c = 2 * Math.PI * r, f = clamp(left / total, 0, 1);
+  const col = left <= tune.tickWarn ? 'var(--bad)' : 'var(--accent)';
+  return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg);display:block"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - f)).toFixed(2)}"/></svg>`;
+}
+const logoSrc = (kind = 'symbol-small') => `assets/logo/masters/${kind}-color-dark.svg`; // the master art is wax on wood: it sits on a wood tile in both themes
+const LOGO = (px = 36, kind = 'symbol-small') => h('img', { src: logoSrc(kind), alt: '', style: `width:${px}px;height:auto;display:block;background:#2b1d12;border-radius:8px;padding:${Math.round(px / 10)}px;box-sizing:content-box`, onerror: e => { e.target.style.visibility = 'hidden'; } });
+const store = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- The question bank: the host's own copy in localStorage 'khaliya.bank', rows [letter, question, answer] ----------
+function loadBank() {
+  const b = store.get('khaliya.bank', null);
+  return Array.isArray(b) && b.length && b.every(r => Array.isArray(r) && r.length === 3 && R.LETTERS.includes(r[0]) && typeof r[1] === 'string' && typeof r[2] === 'string' && r[1] && r[2]) ? b : DEFAULT_BANK.map(r => r.slice());
+}
+let bank = loadBank();
+const saveBank = () => store.set('khaliya.bank', bank);
+let bankMsg = null;
+const WHY = { missing: 'خانة فارغة', letter: 'حرف غير معروف', long: 'نص أطول من ' + CSV.MAX_CELL + ' حرف', limit: 'تجاوز ' + CSV.MAX_ROWS + ' سؤال' };
+const whyList = sk => sk.slice(0, 5).map(x => `السطر ${x.line} (${WHY[x.why]})`).join('، ') + (sk.length > 5 ? ` و${sk.length - 5} غيرها` : '');
+async function importCSV(file) { // the host's file: الحرف، السؤال، الإجابة
+  const say = (text, good) => { bankMsg = { text, good }; go('bank'); };
+  if (!/\.(csv|txt)$/i.test(file.name)) return say('اختر ملفاً بصيغة CSV', false);
+  if (file.size > 2e6) return say('الملف أكبر من 2 ميغابايت', false);
+  const buf = await file.arrayBuffer();
+  let text; // Excel's "CSV UTF-8" is UTF-8; its plain "CSV" saves Arabic as Windows-1256
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { text = new TextDecoder('windows-1256').decode(buf); }
+  const { questions, skipped } = CSV.questionsFromCSV(text, R.normLetter);
+  if (!questions.length) return say('لم أجد أسئلة صالحة في الملف' + (skipped.length ? ': ' + whyList(skipped) : '. تأكد من الأعمدة الثلاثة.'), false);
+  const apply = replace => {
+    bank = replace ? questions : questions.concat(bank);
+    const saved = saveBank();
+    say(`${replace ? 'استُبدلت الأسئلة بـ' : 'أُضيف'} ${qCount(questions.length)} من "${file.name}"` + (skipped.length ? ` · تُجوهل ${skipped.length}: ${whyList(skipped)}` : '')
+      + (saved ? '' : ' · تنبيه: تعذر الحفظ في المتصفح، ستبقى الأسئلة حتى إغلاق الصفحة فقط'), saved);
+  };
+  const close = () => document.getElementById('importask')?.remove();
+  close();
+  ui.append(h('div', { class: 'ov', id: 'importask' }, h('div', { class: 'modal', style: 'max-width:560px' },
+    h('b', { style: 'font-size:20px' }, `في الملف ${qCount(questions.length)}`),
+    skipped.length ? h('div', { class: 'down', style: 'font-size:13px' }, `سيُتجاهل ${skipped.length}: ${whyList(skipped)}`) : null,
+    h('div', { class: 'muted' }, `في البنك الآن ${qCount(bank.length)}. ماذا تريد أن تفعل بالجديدة؟`),
+    h('div', { style: 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap' },
+      B('إضافتها إلى الأسئلة الحالية', 'pri', () => { close(); apply(false); }, { 'data-primary': '1' }),
+      B('استبدال الأسئلة الحالية', '', () => { close(); apply(true); }),
+      B('إلغاء', '', close)))));
+}
+function downloadTemplate() {
+  const a = h('a', { href: URL.createObjectURL(new Blob([CSV.TEMPLATE], { type: 'text/csv;charset=utf-8' })), download: 'questions-template.csv' });
+  document.body.append(a); a.click(); a.remove();
+}
+
+// ---- Settings: two team names, board size, rounds, answer time, host screen ------------------------------------
+function loadSettings() {
+  const st = store.get('khaliya.settings', {});
+  const s = R.cleanSettings(Object.assign({ size: tune.size, rounds: tune.rounds, answerTime: tune.answerTime }, st));
+  s.hostScreen = ['phone', 'window', 'none'].includes(st.hostScreen) ? st.hostScreen : 'phone';
+  return s;
+}
+let settings = loadSettings();
+const hostMode = (s = settings) => s.hostScreen;
+// A match in progress survives a refresh or a closed tab: saved on every render of the play scene, cleared at the end.
+// It resumes only with the same bank (its match code), or the fixed question order would not hold.
+const saveGame = () => { if (scene === 'play' && !state.final) store.set('khaliya.game', { seed, settings, state }); };
+const clearGame = () => { try { localStorage.removeItem('khaliya.game'); } catch {} };
+function savedGame() {
+  const g = store.get('khaliya.game', null);
+  return g && g.state && g.state.r && Array.isArray(g.state.r.cells) && g.settings && g.state.code === O.matchCode(bank, g.state.seed0) ? g : null;
+}
+function resumeGame(g) {
+  seed = g.seed; settings = Object.assign(loadSettings(), g.settings); state = g.state; undo = null; refs.chain = null; state.keyAsk = null;
+  go('play'); state.paused = true; renderHeader();
+}
+addEventListener('beforeunload', e => { if (scene === 'play') { saveGame(); e.preventDefault(); e.returnValue = ''; } });
+let theme = store.get('khaliya.theme', 'dark') === 'light' ? 'light' : 'dark'; // wood by default
+muted = !!store.get('khaliya.muted', false);
+function setTheme(t) { theme = t; document.body.classList.remove('dark', 'light'); document.body.classList.add(t); store.set('khaliya.theme', t); }
+setTheme(theme);
+
+// ---- Game state -------------------------------------------------------------------------------
+// phase: 'pick' (the host chooses a cell) -> 'question' (clock and verdict) -> 'reveal' (the answer, the cell filled) -> 'pick' ...
+// A round win (state.r.winner) shows in 'reveal' or 'pick' and offers the next round or the final result.
+let scene, state;
+let undo = null; // { state, seed, until }: the state just before the last verdict, for tune.undoTime seconds
+let refs = {};
+const T = t => state.names[t - 1];
+function reset() {
+  seed = Number(params.get('seed')) || CONFIG.seed || (Date.now() | 0); // seed 0: a new game every time
+  const seed0 = seed, s = settings;
+  state = {
+    t: 0, paused: false, names: s.names.slice(), wins: [0, 0], roundNo: 1, r: R.newRound(s.size, rng, R.firstPicker(0)),
+    phase: 'pick', cell: -1, q: null, timer: 0, ticked: -1, timeUp: false, verdictTeam: null, msg: '', log: [], final: null, edit: null,
+    asked: {}, seed0, code: O.matchCode(bank, seed0), keyAsk: hostMode() === 'phone' ? { step: 1, view: null } : null,
+  };
+  undo = null; refs.chain = null; poured.clear();
+}
+// the next question for a letter: the k-th question asked on it so far, from the fixed order; undefined in the order = used up
+function nextQ(letter) {
+  const k = state.asked[letter] || 0, bi = O.letterOrder(bank, letter, state.seed0)[k];
+  return bi == null ? { own: true, letter, n: k + 1 } : { letter, n: k + 1, text: bank[bi][1], answer: bank[bi][2] };
+}
+function setPhase(p) { state.phase = p; state.msg = ''; events.push({ phase: p }); renderAll(); }
+const canAct = () => scene === 'play' && !state.paused && !state.keyAsk && !document.querySelector('.ov');
+function startQuestion(q) {
+  state.q = q; state.timer = settings.answerTime; state.ticked = -1; state.timeUp = false; state.verdictTeam = null; undo = null;
+  setPhase('question');
+}
+function chooseCell(i) {
+  if (!canAct() || state.phase !== 'pick' || state.r.winner || state.r.cells[i] !== 0) return;
+  state.cell = i; sfx.pick(); startQuestion(nextQ(state.r.letters[i]));
+}
+function randomCell() {
+  if (!canAct() || state.phase !== 'pick' || state.r.winner) return;
+  const i = R.randomOpenCell(state.r.cells, rng);
+  if (i < 0) { state.msg = 'لا حرف مفتوح على اللوحة'; sfx.bad(); return renderAll(); }
+  chooseCell(i);
+}
+function cancelPick() { if (state.phase !== 'question' || !canAct()) return; state.cell = -1; state.q = null; setPhase('pick'); }
+function giveVerdict(team) { // 0 لا أحد, 1 orange, 2 blue
+  if (state.phase !== 'question' || !canAct()) return;
+  const pre = { state: structuredClone(state), seed, until: state.t + tune.undoTime }, r = state.r, i = state.cell, letter = r.letters[i];
+  if (!R.verdict(r, i, team).ok) { sfx.bad(); return; }
+  undo = pre; state.asked[letter] = (state.asked[letter] || 0) + 1; state.verdictTeam = team;
+  state.log.push({ r: state.roundNo, team, letter, text: team ? `${T(team)} أخذ حرف ${R.showLetter(letter)}` : `لا أحد: حرف ${R.showLetter(letter)} ما زال مفتوحاً` });
+  if (team) { sfx.fill(); if (r.winner) { state.wins[r.winner.team - 1]++; startChain(); sfx.roundWin(); } }
+  else sfx.bad();
+  events.push({ verdict: team });
+  setPhase('reveal');
+}
+function undoLast() {
+  if (!undo || !canAct()) return;
+  const u = undo; undo = null; state = u.state; seed = u.seed; refs.chain = null;
+  sfx.click(); events.push({ undo: true }); renderAll();
+}
+function anotherQ() { if (state.phase !== 'reveal' || state.verdictTeam !== 0 || !canAct()) return; startQuestion(nextQ(state.r.letters[state.cell])); }
+function backToPick() { if (state.phase !== 'reveal' || !canAct()) return; state.cell = -1; setPhase('pick'); }
+const matchDone = () => R.matchOver(state.wins, settings.rounds);
+function nextRound() {
+  if (!state.r.winner || !canAct()) return;
+  if (matchDone()) return endMatch();
+  state.roundNo++; state.r = R.newRound(settings.size, rng, R.firstPicker(state.roundNo - 1)); state.cell = -1; state.q = null; state.edit = null; undo = null; refs.chain = null;
+  setPhase('pick');
+}
+function endMatch() {
+  clearGame(); closeOv('confirm');
+  state.final = { wins: state.wins.slice(), result: R.matchResult(state.wins) }; state.edit = null;
+  go('results');
+}
+// the winning chain lights up cell by cell: refs.chain.n cells are lit; a restored game shows it all lit
+function startChain() { refs.chain = { n: 0, t: 0 }; }
+const litCount = () => state.r.winner ? (refs.chain ? refs.chain.n : state.r.winner.path.length) : 0;
+// Host override: set any cell to open, orange or blue; the win is checked again and the round point follows it.
+function editCell(i) {
+  const r = state.r, v = state.edit, before = r.winner ? r.winner.team : 0;
+  if (r.cells[i] === v || !R.setCell(r, i, v).ok) return;
+  const after = r.winner ? r.winner.team : 0;
+  if (before !== after) { if (before) state.wins[before - 1]--; if (after) { state.wins[after - 1]++; startChain(); sfx.roundWin(); } else refs.chain = null; }
+  undo = null; sfx.click();
+  state.log.push({ r: state.roundNo, team: v, letter: r.letters[i], text: `تعديل يدوي: حرف ${R.showLetter(r.letters[i])} ${v ? 'إلى ' + T(v) : 'مفتوح'}` });
+  renderAll();
+}
+
+// ---- Scenes ---------------------------------------------------------------------------------------------
+// The Musabaqat family lockup, inlined so the game stays offline; its colours follow the theme.
+const FAMILY_URL = 'https://alghofaily.github.io/Musabaqat/';
+const FAMILY_MARK = '<svg aria-hidden="true" focusable="false" viewBox="0 0 686 256"><path fill="var(--mq-name)" transform="matrix(0.11905 0 0 0.11905 25.02 163.24)" d="M496 -332Q472 -332 455 -349Q438 -366 438 -390Q438 -414 455 -431Q472 -448 496 -448Q520 -448 537 -431Q554 -414 554 -390Q554 -366 537 -349Q520 -332 496 -332ZM323 -332Q299 -332 282 -349Q265 -366 265 -390Q265 -414 282 -431Q299 -448 323 -448Q347 -448 364 -431Q381 -414 381 -390Q381 -366 364 -349Q347 -332 323 -332ZM25 -0L109 -140L685 -140L685 -0L25 -0ZM605 -0L605 -140L685 -140L685 -309L825 -340L825 -23Q825 -11 815 -6Q805 -1 795 -0.5Q785 -0 785 -0L605 -0ZM915 -0Q915 -0 905 -0.5Q895 -1 885 -6Q875 -11 875 -23L875 -769L1015 -800L1015 -140L1095 -140L1095 -0L915 -0ZM1391 -542Q1367 -542 1350 -559Q1333 -576 1333 -600Q1333 -624 1350 -641Q1367 -658 1391 -658Q1415 -658 1432 -641Q1449 -624 1449 -600Q1449 -576 1432 -559Q1415 -542 1391 -542ZM1218 -542Q1194 -542 1177 -559Q1160 -576 1160 -600Q1160 -624 1177 -641Q1194 -658 1218 -658Q1242 -658 1259 -641Q1276 -624 1276 -600Q1276 -576 1259 -559Q1242 -542 1218 -542ZM1415 -0L1415 -140L1595 -140L1595 -0L1415 -0ZM1055 -0L1055 -140L1335 -140L1335 -268L1475 -340L1475 -23Q1475 -11 1465 -6Q1455 -1 1445 -0.5Q1435 -0 1435 -0L1055 -0ZM1306.3 -170Q1259.5 -170 1220.8 -193Q1182 -216 1158.5 -254.8Q1135 -293.6 1135 -339.8Q1135 -387 1158.5 -425.7Q1182 -464.4 1221 -487.2Q1260 -510 1306.5 -510Q1353 -510 1391 -487Q1429 -464 1452 -425.7Q1475 -387.3 1475 -340Q1475 -293 1452 -254.5Q1429 -216 1391 -193Q1353 -170 1306.3 -170ZM1306 -310Q1319 -310 1327 -318.7Q1335 -327.4 1335 -340Q1335 -352.6 1327 -361.3Q1319 -370 1306 -370Q1293 -370 1284 -361.3Q1275 -352.6 1275 -340Q1275 -327.4 1284 -318.7Q1293 -310 1306 -310ZM1658 208Q1634 208 1617 191Q1600 174 1600 150Q1600 126 1617 109Q1634 92 1658 92Q1682 92 1699 109Q1716 126 1716 150Q1716 174 1699 191Q1682 208 1658 208ZM1555 -0L1555 -140L1635 -140L1635 -309L1775 -340L1775 -23Q1775 -11 1765 -6Q1755 -1 1745 -0.5Q1735 -0 1735 -0L1555 -0ZM1865 -0Q1865 -0 1855 -0.5Q1845 -1 1835 -6Q1825 -11 1825 -23L1825 -769L1965 -800L1965 -140L2045 -140L2045 -0L1865 -0ZM2005 -0L2005 -140L2085 -140L2085 -309L2225 -340L2225 -140L2285 -140L2285 -359L2425 -390L2425 -140L2485 -140L2485 -409L2625 -440L2625 -140L2745 -140L2745 -0L2005 -0ZM2705 -0L2705 -140L2905 -140L2952 -0L2705 -0ZM2949.3 -0Q2902.5 -0 2863.8 -23Q2825 -46 2801.5 -84.8Q2778 -123.6 2778 -169.8Q2778 -217 2801.5 -255.7Q2825 -294.4 2864 -317.2Q2903 -340 2949.5 -340Q2996 -340 3034 -317Q3072 -294 3095 -255.7Q3118 -217.3 3118 -170Q3118 -123 3095 -84.5Q3072 -46 3034 -23Q2996 -0 2949.3 -0ZM2949 -140Q2962 -140 2970 -148.7Q2978 -157.4 2978 -170Q2978 -182.6 2970 -191.3Q2962 -200 2949 -200Q2936 -200 2927 -191.3Q2918 -182.6 2918 -170Q2918 -157.4 2927 -148.7Q2936 -140 2949 -140Z"/><g transform="translate(419.03 0)"><path fill="var(--mq-g)" d="M128 40.4L178.91 91.32L128 142.23L77.09 91.32Z"/><path fill="var(--mq-y)" d="M187.91 107.77L238.82 158.68L187.91 209.6L137 158.68Z"/><path fill="var(--mq-b)" d="M68.09 107.77L119 158.68L68.09 209.6L17.18 158.68Z"/></g></svg>';
+const familyLink = (at = '') => h('a', { class: at ? `family ${at}` : 'family', href: FAMILY_URL, target: '_blank', rel: 'noopener noreferrer', title: 'ألعاب مسابقات',
+  'aria-label': 'ألعاب مسابقات: تفتح صفحة الألعاب في نافذة جديدة', html: FAMILY_MARK, onclick: e => e.currentTarget.blur() });
+function go(name) { if (hostMenuOpen) { hostMenuOpen = false; document.removeEventListener('pointerdown', menuOutside, true); } if (name !== scene) document.getElementById('toast')?.remove(); scene = name; state.paused = false; ui.replaceChildren(); (scenes[name].enter || (() => {}))(); events.push({ scene: name }); }
+function renderAll() { if (scene !== 'play') return; renderHeader(); renderPanel(); renderBoard(); renderHostKey(); tellPresenter(); saveGame(); }
+function themeSeg(after) {
+  return h('div', { class: 'seg' }, h('button', { class: theme === 'light' ? 'on' : '', onclick: () => { setTheme('light'); after(); } }, 'فاتح'),
+    h('button', { class: theme === 'dark' ? 'on' : '', onclick: () => { setTheme('dark'); after(); } }, 'داكن'));
+}
+let hostMenuOpen = false;
+const menuOutside = e => { if (!e.target.closest('#hostmenu, #menubtn')) closeHostMenu(); };
+const togglePause = () => { state.paused = !state.paused; renderHeader(); renderBoard(); };
+function closeHostMenu() { hostMenuOpen = false; document.getElementById('hostmenu')?.remove(); document.removeEventListener('pointerdown', menuOutside, true); document.getElementById('menubtn')?.setAttribute('aria-expanded', 'false'); }
+function toggleHostMenu() { if (hostMenuOpen) return closeHostMenu(); hostMenuOpen = true; document.addEventListener('pointerdown', menuOutside, true); renderHeader(); }
+function renderHostMenu() {
+  document.getElementById('hostmenu')?.remove();
+  if (!hostMenuOpen || scene !== 'play') return;
+  const row = (label, fn, cls = '', extra = {}) => B(label, 'ghost menurow ' + cls, fn, extra);
+  const canEdit = state.phase !== 'question';
+  const menu = h('div', { id: 'hostmenu', class: 'panel hostmenu', role: 'menu', style: `top:${refs.header.offsetHeight + 4}px` },
+    themeSeg(renderAll),
+    hostMode() === 'window' ? row(presenterOpen() ? 'شاشة المقدّم: متصلة' : 'افتح شاشة المقدّم', openPresenter) : null,
+    hostMode() === 'phone' ? row('مفتاح الإجابات على الجوال', () => { closeHostMenu(); openKey(); }) : null,
+    row('تعديل الخلايا يدوياً', () => { closeHostMenu(); state.edit = 1; renderAll(); }, '', { disabled: !canEdit }),
+    row('سجل الخلايا', () => { closeHostMenu(); showLog(); }),
+    row(withIcon(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت'), () => setMuted(!muted)),
+    row(withIcon(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت'), () => { closeHostMenu(); togglePause(); }),
+    row(withIcon('help', 'شرح اللعبة'), () => { closeHostMenu(); showHelp(); }),
+    row('إنهاء المباراة', () => { closeHostMenu(); confirmEnd(); }, 'danger'));
+  (document.getElementById('app') || ui).append(menu);
+}
+function renderHeader() {
+  const picker = state.phase === 'pick' && !state.r.winner ? state.r.picker : 0;
+  const score = t => h('span', { class: 'chip score' + (picker === t ? ' pick' : ''), style: `--c:${TC[t]}`, id: 'score' + t }, dot(t), state.names[t - 1], h('b', {}, N(state.wins[t - 1])));
+  const fid = refs.header.contains(document.activeElement) && document.activeElement.matches(':focus-visible') ? document.activeElement.id : ''; // keyboard focus only
+  refs.header.replaceChildren(...[
+    LOGO(30), h('b', { class: 'ttl', style: 'font-size:20px' }, TITLE),
+    score(1), score(2),
+    h('span', { class: 'chip', id: 'roundchip' }, 'الجولة ', N(settings.rounds ? `${Math.min(state.roundNo, settings.rounds)} / ${settings.rounds}` : String(state.roundNo))),
+    hostMode() === 'phone' ? keyChip() : null,
+    h('span', { class: 'sp' }),
+    iconBtn(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت', togglePause, { id: 'ib-pause', on: state.paused }),
+    iconBtn(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت', () => setMuted(!muted), { id: 'ib-mute', on: muted }),
+    iconBtn('help', 'شرح اللعبة', showHelp, { id: 'ib-help' }),
+    familyLink('hdr'),
+    iconBtn('menu', 'قائمة المقدّم', toggleHostMenu, { id: 'menubtn', haspopup: 'menu', expanded: String(hostMenuOpen) })].filter(Boolean));
+  if (fid) document.getElementById(fid)?.focus({ preventScroll: true });
+  if (hostMenuOpen) renderHostMenu();
+}
+const undoBtn = () => undo ? B(withIcon('undo', 'تراجع'), 'undo', undoLast, { style: `--d:${Math.max(0, undo.until - state.t).toFixed(2)}s`, title: 'إلغاء آخر حكم واستعادة الحالة قبله' }) : null;
+/** Biggest question size that fits its box (54 px down to 22 px), so a short question is read from the back and a long one still fits. */
+function fitQ() {
+  const e = document.getElementById('qtext'); if (!e) return;
+  let px = 54; e.style.fontSize = px + 'px';
+  while (px > 22 && e.scrollHeight > e.clientHeight + 1) { px -= 2; e.style.fontSize = px + 'px'; }
+}
+function renderPanel() {
+  const p = state.phase, c = refs.card, r = state.r, w = r.winner, q = state.q;
+  const head = (title, right) => h('div', { class: 'ph' }, h('span', {}, title), right || '');
+  const teamNow = p === 'pick' && !w ? r.picker : 0;
+  c.classList.toggle('turn', teamNow > 0); c.style.setProperty('--team', TC[teamNow]);
+  c.dataset.size = '';
+  if (state.edit != null && p !== 'question') { // host override: choose a value, then press cells on the board
+    c.replaceChildren(head('تعديل الخلايا يدوياً'), h('div', { class: 'body' },
+      h('div', { class: 'muted', style: 'font-size:17px;line-height:1.7' }, 'اختر القيمة ثم اضغط الخلايا على اللوحة. تُعاد مراجعة الفوز بعد كل تعديل.'),
+      h('div', { class: 'seg', id: 'editseg' }, ...[[1, T(1)], [2, T(2)], [0, 'فارغة']].map(([v, l]) => h('button', { class: state.edit === v ? 'on' : '', onclick: () => { sfx.click(); state.edit = v; renderPanel(); renderBoard(); } }, l))),
+      w ? h('div', { class: 'note' }, `${T(w.team)} يربط جانبيه الآن`) : null,
+      h('div', { style: 'margin-top:auto' }, B('تم', 'pri', () => { state.edit = null; renderAll(); }, { 'data-primary': '1', style: 'width:100%' }))));
+    return;
+  }
+  const winBox = () => h('div', { class: 'winbox', style: `--c:${TC[w.team]}`, role: 'status', id: 'winbox' },
+    h('div', { class: 'wt' }, `${T(w.team)} يفوز بالجولة`), h('div', { class: 'muted' }, 'الجولة ', N(state.roundNo), ' · النتيجة ', N(`${state.wins[0]} : ${state.wins[1]}`)),
+    matchDone() ? B('النتيجة النهائية', 'pri', endMatch, { 'data-primary': '1', style: 'margin-top:6px' }) : B('الجولة التالية', 'pri', nextRound, { 'data-primary': '1', style: 'margin-top:6px' }));
+  if (p === 'pick') {
+    c.replaceChildren(head(w ? 'انتهت الجولة' : 'اختيار الحرف'), h('div', { class: 'body' },
+      w ? winBox() : h('div', { class: 'pickline' }, h('div', { class: 'muted', style: 'font-size:20px' }, 'يختار:'), dot(r.picker), h('div', { class: 'nm', id: 'pickname' }, T(r.picker)),
+        h('div', { class: 'muted', style: 'font-size:18px;line-height:1.6' }, 'اضغط حرفاً على اللوحة، أو اترك الاختيار للحظ')),
+      state.msg ? h('div', { class: 'pvmsg down' }, state.msg) : null,
+      h('div', { style: 'margin-top:auto;display:grid;gap:8px' }, w ? null : B('حرف عشوائي', 'pri', randomCell, { 'data-primary': '1', id: 'randombtn', style: 'min-height:56px;font-size:21px' }), undoBtn())));
+    return;
+  }
+  const letter = r.letters[state.cell];
+  const long = Math.max((q.text || '').length, 0);
+  c.dataset.size = long > 110 ? 'l' : long > 70 ? 'm' : '';
+  if (p === 'question') {
+    const timed = settings.answerTime > 0;
+    const qText = q.own ? h('div', { class: 'q', style: 'font-size:28px' }, 'انتهت أسئلة هذا الحرف', h('div', { class: 'muted', style: 'font-size:18px;margin-top:6px;font-weight:500' }, 'اطرح سؤالك أنت على الفريقين، ثم احكم.')) : h('div', { class: 'q', id: 'qtext' }, q.text);
+    c.replaceChildren(head('السؤال', h('span', { class: 'chip' }, 'سؤال الحرف ', N(q.n))), h('div', { class: 'body' },
+      h('div', { style: 'display:flex;gap:14px;align-items:center' }, h('div', { class: 'lettile', id: 'letter' }, R.showLetter(letter)),
+        h('div', { style: 'flex:1' }, state.timeUp ? h('b', { class: 'down', id: 'timeup', style: 'font-size:22px' }, 'انتهى الوقت') : timed ? null : h('span', { class: 'muted' }, 'بلا مؤقت')),
+        timed ? h('div', { class: 'ring' }, h('span', { id: 'ringsvg', html: ring(state.timer, settings.answerTime, 84) }), h('b', { id: 'ringnum' }, N(Math.ceil(state.timer)))) : null),
+      qText,
+      h('div', { class: 'vbs' },
+        h('button', { class: 'btn vb t1', 'data-v': '1', id: 'v1', onclick: () => giveVerdict(1) }, T(1)),
+        h('button', { class: 'btn vb t2', 'data-v': '2', id: 'v2', onclick: () => giveVerdict(2) }, T(2)),
+        h('button', { class: 'btn vb t0', 'data-v': '0', id: 'v0', onclick: () => giveVerdict(0) }, 'لا أحد'),
+        B('إلغاء اختيار الحرف', 'ghost', cancelPick, { id: 'cancelpick' }))));
+    fitQ(); document.fonts?.ready.then(fitQ);
+    return;
+  }
+  // reveal: the answer, what happened to the cell, and what comes next
+  const vt = state.verdictTeam;
+  c.replaceChildren(head('الإجابة', h('span', { class: 'chip' }, 'حرف ', R.showLetter(letter))), h('div', { class: 'body' },
+    q.own ? h('div', { class: 'note' }, 'سؤال المقدّم: الإجابة عندك') : h('div', {}, h('div', { class: 'q', style: 'font-size:22px;margin-bottom:10px;font-weight:500;flex:none' }, q.text), h('div', { class: 'answer', id: 'answer' }, q.answer)),
+    h('div', { class: vt ? '' : 'muted', style: 'font-size:20px;font-weight:700;display:flex;gap:8px;align-items:center', id: 'verdictline' }, vt ? [dot(vt), `${T(vt)} أخذ الحرف`] : 'لم يأخذ أحد الحرف: ما زال مفتوحاً'),
+    w ? winBox() : null,
+    h('div', { style: 'margin-top:auto;display:grid;gap:8px' },
+      w ? null : vt ? B('التالي', 'pri', backToPick, { 'data-primary': '1', id: 'nextbtn', style: 'min-height:56px;font-size:21px' })
+        : [B('سؤال آخر لنفس الحرف', 'pri', anotherQ, { 'data-primary': '1', id: 'anotherbtn', style: 'min-height:56px;font-size:21px' }), B('اختيار حرف آخر', '', backToPick, { 'data-second': '1', id: 'otherbtn' })],
+      undoBtn())));
+}
+// ---- The board: pointy-top hexagons, odd rows half a cell to the LEFT (rules.js), orange bands left and right, blue top and bottom ----
+const hexPts = (x, y, rad) => [0, 1, 2, 3, 4, 5].map(k => { const a = (-90 + 60 * k) * Math.PI / 180; return (x + rad * Math.cos(a)).toFixed(1) + ',' + (y + rad * Math.sin(a)).toFixed(1); }).join(' ');
+/** Geometry of an n x n hive at hex radius 100: cell centres, the four team bands (SVG) and the viewBox. Shared by the board, the setup preview and the help scenes. */
+function hiveFrame(n) {
+  const Rr = 100, w = Math.sqrt(3) * Rr, hr = Rr * 0.93;
+  const cx = i => (i % n) * w + w / 2 + (Math.floor(i / n) % 2 ? -w / 2 : 0), cy = i => Math.floor(i / n) * 1.5 * Rr + Rr;
+  const line = pts => `<polyline points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`;
+  const left = [], right = [], top = [], bottom = [];
+  for (let row = 0; row < n; row++) {
+    const a = row * n, z = row * n + n - 1;
+    left.push([cx(a) - w / 2, cy(a) - Rr / 2], [cx(a) - w / 2, cy(a) + Rr / 2]); right.push([cx(z) + w / 2, cy(z) - Rr / 2], [cx(z) + w / 2, cy(z) + Rr / 2]);
+  }
+  for (let c = 0; c < n; c++) {
+    const a = c, z = (n - 1) * n + c;
+    top.push([cx(a) - w / 2, cy(a) - Rr / 2], [cx(a), cy(a) - Rr], [cx(a) + w / 2, cy(a) - Rr / 2]); bottom.push([cx(z) - w / 2, cy(z) + Rr / 2], [cx(z), cy(z) + Rr], [cx(z) + w / 2, cy(z) + Rr / 2]);
+  }
+  let x0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < n * n; i++) { x0 = Math.min(x0, cx(i) - w / 2); x1 = Math.max(x1, cx(i) + w / 2); y1 = Math.max(y1, cy(i) + Rr); }
+  const pad = 34, v = [Math.round(x0 - pad), -pad, Math.round(x1 - x0 + 2 * pad), Math.round(y1 + 2 * pad)];
+  return { hr, cx, cy, vb: v.join(' '), v, bands: `<g class="band o">${line(left)}${line(right)}</g><g class="band b">${line(top)}${line(bottom)}</g>` };
+}
+const waxCell = (f, i) => `<polygon class="hxw" points="${hexPts(f.cx(i), f.cy(i), f.hr)}"/><polygon class="hxr" points="${hexPts(f.cx(i), f.cy(i), f.hr * .82)}"/>`;
+/** A small static hive (setup preview): bands and wax cells, no letters. */
+const miniHive = n => { const f = hiveFrame(n); return `<svg class="mini" viewBox="${f.vb}" aria-hidden="true">${f.bands}${Array.from({ length: n * n }, (_, i) => waxCell(f, i)).join('')}</svg>`; };
+const poured = new Set(); // "round:cell" of fills that already poured in, so a re-render does not replay them
+function renderBoard() {
+  const r = state.r, n = r.size, f = hiveFrame(n), lit = new Set(r.winner ? r.winner.path.slice(0, litCount()) : []);
+  const pickable = state.phase === 'pick' && !r.winner && !state.paused, editing = state.edit != null && state.phase !== 'question';
+  const fs = n === 6 ? 66 : 74;
+  const cells = r.cells.map((v, i) => {
+    const key = state.roundNo + ':' + i, pour = v && !poured.has(key);
+    if (v) poured.add(key);
+    const cls = ['cell', v ? 't' + v : 'open', pour ? 'pour' : '', (pickable && v === 0) || editing ? 'click' : '', i === state.cell && state.phase === 'question' ? 'chosen' : '', lit.has(i) ? 'lit' : ''].filter(Boolean).join(' ');
+    return `<g class="${cls}" data-i="${i}">${waxCell(f, i)}${v ? `<polygon class="hxf ${v === 1 ? 'o' : 'b'}" points="${hexPts(f.cx(i), f.cy(i), f.hr)}"/>` : ''}<text x="${f.cx(i).toFixed(1)}" y="${f.cy(i).toFixed(1)}" style="font-size:${fs}px">${R.showLetter(r.letters[i])}</text></g>`;
+  }).join('');
+  const bar = state.phase === 'pick' && !r.winner
+    ? h('span', { class: 'pill', id: 'pickpill', style: `--c1:${r.picker === 1 ? '#f0a53a' : '#55a8e6'};--c2:${r.picker === 1 ? '#d9821e' : '#3a8fd0'}` }, 'يختار: ', T(r.picker))
+    : state.phase === 'question' ? h('span', {}, 'الفريقان يتسابقان على الحرف ', R.showLetter(r.letters[state.cell])) : null;
+  refs.bd.replaceChildren(h('div', { class: 'pickbar', 'aria-live': 'polite' }, bar), h('div', { style: 'display:contents', html: `<svg id="board" viewBox="${f.vb}" role="group" aria-label="لوحة الحروف">${f.bands}${cells}</svg>` }));
+  const svg = refs.bd.querySelector('svg');
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (!g) return; const i = +g.dataset.i; if (!canAct()) return;
+    if (state.edit != null && state.phase !== 'question') editCell(i); else chooseCell(i); });
+}
+const HELP = [
+  ['اختر حرفاً', 'يضغط المقدّم خلية مفتوحة على اللوحة، أو «حرف عشوائي». تنبض الخلية المختارة ويظهر سؤال جوابه يبدأ بذلك الحرف.'],
+  ['السؤال للفريقين', 'يظهر الحرف والسؤال ومؤقت الإجابة، ويتسابق الفريقان معاً. من يجب أولاً وصحيحاً يأخذ الخلية.'],
+  ['حكم المقدّم', 'يضغط المقدّم اسم الفريق الذي أجاب، فتمتلئ الخلية بلونه ثم يختار ذلك الفريق الحرف التالي. «لا أحد» تُبقي الخلية مفتوحة، و«تراجع» يلغي آخر حكم.'],
+  ['صِل جانبيك', 'البرتقالي يصل الجانب الأيمن بالأيسر، والأزرق يصل الأعلى بالأسفل. حين تتصل خلايا فريقه المتجاورة بين جانبيه تضيء السلسلة ويفوز بالجولة.'],
+  ['الفوز بالمباراة', 'كل جولة تمنح فريقها نقطة. تنتهي المباراة حين يحسمها فريق بحسب عدد الجولات المختار، أو حين يضغط المقدّم «إنهاء المباراة» من ⋯.'],
+];
+/** One looping motion graphic per HELP step, drawn from the game's own parts. e1..e8 are shared stagger keyframes (no animation-delay). */
+function helpScene(i) {
+  const svg = body => `<div class="hs" aria-hidden="true" style="--d:6s"><div class="in"><svg class="sc" viewBox="0 0 704 300">${body}</svg></div></div>`;
+  const ev = (k, inner) => `<g class="ev e${k}">${inner}</g>`;
+  // a hive of n x n placed in a box of the scene; cellFn(i, frame) gives each cell's markup; map(i) gives the cell centre in scene coordinates
+  const hive = (n, x, y, hgt, cellFn) => {
+    const f = hiveFrame(n), k = hgt / f.v[3], wd = f.v[2] * k, ox = x - wd / 2;
+    return { f, map: j => [ox + (f.cx(j) - f.v[0]) * k, y + (f.cy(j) - f.v[1]) * k], k,
+      svg: `<svg x="${ox.toFixed(1)}" y="${y}" width="${wd.toFixed(1)}" height="${hgt}" viewBox="${f.vb}" overflow="visible">${f.bands}${Array.from({ length: n * n }, (_, j) => cellFn(j, f)).join('')}</svg>` };
+  };
+  const L = [...'قمسرنكتلبدوحجهعف'].map(R.showLetter), cellTxt = (f, j) => `<text x="${f.cx(j).toFixed(1)}" y="${f.cy(j).toFixed(1)}" style="font-size:74px">${L[j % L.length]}</text>`;
+  const plain = (j, f) => `<g class="hc">${waxCell(f, j)}${cellTxt(f, j)}</g>`;
+  const fill = (cls, j, f) => `${waxCell(f, j)}<polygon class="hxf ${cls}" points="${hexPts(f.cx(j), f.cy(j), f.hr)}"/>${cellTxt(f, j)}`;
+  if (i === 0) {
+    const H = hive(3, 352, 20, 260, (j, f) => j === 4 ? `<g class="hc tg">${waxCell(f, j)}${cellTxt(f, j)}</g>` : plain(j, f)), [tx, ty] = H.map(4);
+    return svg(H.svg + `<g class="ptr" style="--tx:${(tx + 6).toFixed(0)}px;--ty:${(ty + 14).toFixed(0)}px"><g class="tap"><path d="M0 0L0 34L9 26L16 40L23 37L16 23L28 23Z" fill="#fff6d8" stroke="#2b1d12" stroke-width="2.5" stroke-linejoin="round"/></g></g>`);
+  }
+  if (i === 1) {
+    return svg(
+      ev(1, `<polygon points="${hexPts(600, 100, 62)}" fill="url(#g-o)" stroke="#7a4308" stroke-width="3"/><text x="600" y="102" style="font-size:62px">ق</text>`) +
+      ev(2, `<rect x="170" y="48" width="370" height="104" rx="12" class="hxw"/><text x="355" y="100" style="font-size:25px">سؤال جوابه يبدأ بهذا الحرف</text>`) +
+      ev(3, `<circle cx="95" cy="100" r="38" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring-run" cx="95" cy="100" r="38"/>`) +
+      ev(4, `<g class="fb r1"><rect x="388" y="196" width="240" height="64" rx="32" class="btn-o"/><text x="508" y="229" style="font-size:26px">البرتقالي</text></g>`) +
+      ev(5, `<g class="fb r2"><rect x="76" y="196" width="240" height="64" rx="32" class="btn-b"/><text x="196" y="229" style="font-size:26px">الأزرق</text></g>`));
+  }
+  if (i === 2) {
+    return svg(
+      ev(1, `<g transform="translate(352 96)"><polygon points="${hexPts(0, 0, 66)}" class="hxw"/><polygon class="hxf b pourf" points="${hexPts(0, 0, 66)}"/><text x="0" y="3" style="font-size:66px">ك</text></g>`) +
+      ev(2, `<rect x="32" y="190" width="200" height="60" rx="10" class="btn-n"/><text x="132" y="221" style="font-size:25px">لا أحد</text>`) +
+      ev(3, `<g class="fb press"><rect x="252" y="190" width="200" height="60" rx="10" class="btn-b"/><text x="352" y="221" style="font-size:25px">الأزرق</text></g>`) +
+      ev(4, `<rect x="472" y="190" width="200" height="60" rx="10" class="btn-o"/><text x="572" y="221" style="font-size:25px">البرتقالي</text>`) +
+      ev(7, `<g><rect x="232" y="256" width="240" height="38" rx="19" fill="url(#g-b)"/><text x="352" y="276" style="font-size:22px">يختار: الأزرق</text></g>`));
+  }
+  if (i === 3) {
+    const chain = [4, 5, 6, 7], blue = [1, 10, 13], H = hive(4, 352, 12, 276, (j, f) => chain.includes(j) ? plain(j, f) : blue.includes(j) ? fill('b', j, f) : plain(j, f));
+    const o = chain.map((j, k) => { const [x, y] = H.map(j), r = H.f.hr * H.k; return ev(k + 1, `<polygon points="${hexPts(x, y, r)}" class="hxw"/><polygon points="${hexPts(x, y, r)}" class="hxf o"/><text x="${x}" y="${y}" style="font-size:${74 * H.k}px">${L[j]}</text>`); }).join('');
+    const g = chain.map((j, k) => ev(k + 5, `<polygon class="glw" points="${hexPts(...H.map(j), H.f.hr * H.k)}"/>`)).join('');
+    return svg(H.svg + o + g);
+  }
+  const hx = (x, y, r, grad, stroke, num, old, cls) => `<g class="fb ${cls}"><polygon points="${hexPts(x, y, r)}" fill="url(#${grad})" stroke="${stroke}" stroke-width="3"/>${old != null ? `<text class="oldn" x="${x}" y="${y + 3}" style="font-size:${r}px">${old}</text>` : ''}<text class="newn fb" x="${x}" y="${y + 3}" style="font-size:${r}px">${num}</text></g>`;
+  return svg(
+    ev(1, hx(200, 108, 70, 'g-b', '#164a73', 0, null, '')) +
+    ev(2, hx(504, 108, 70, 'g-o', '#7a4308', 2, 1, 'grow')) +
+    ev(3, `<text x="200" y="214" style="font-size:24px;fill:var(--wax1)">الأزرق</text><text x="504" y="214" style="font-size:24px;fill:var(--wax1)">البرتقالي</text>`) +
+    ev(8, `<rect x="404" y="244" width="200" height="38" rx="19" fill="url(#g-o)"/><text x="504" y="263" style="font-size:20px">يفوز بالمباراة</text>`));
+}
+function showHelp(i = 0) {
+  document.getElementById('help')?.remove();
+  const last = i === HELP.length - 1, close = () => document.getElementById('help')?.remove();
+  ui.append(h('div', { class: 'ov', id: 'help' }, h('div', { class: 'modal', style: 'max-width:760px;justify-items:center;gap:10px' },
+    h('div', { class: 'muted', style: 'font-size:14px' }, 'شرح اللعبة · ', N(`${i + 1} / ${HELP.length}`)),
+    h('div', { style: 'display:contents', html: helpScene(i) }),
+    h('b', { style: 'font-size:26px' }, HELP[i][0]), h('div', { class: 'helpstep' }, HELP[i][1]),
+    h('div', { style: 'display:flex;gap:10px;justify-content:center' }, B('السابق', '', () => showHelp(i - 1), { disabled: i === 0 }),
+      B(last ? 'إغلاق' : 'التالي', 'pri', last ? close : () => showHelp(i + 1), { 'data-primary': '1' }), last ? null : B('إغلاق', '', close)))));
+}
+function confirmBox(title, text, yes, onYes, no) {
+  if (document.getElementById('confirm')) return;
+  const close = () => document.getElementById('confirm')?.remove();
+  ui.append(h('div', { class: 'ov', id: 'confirm' }, h('div', { class: 'modal', style: 'max-width:520px' }, h('b', { style: 'font-size:20px' }, title),
+    h('div', { class: 'muted', style: 'line-height:1.7' }, text),
+    h('div', { style: 'display:flex;gap:10px;justify-content:center' }, B(yes, 'no', () => { close(); onYes(); }), B(no, '', close)))));
+}
+const confirmEnd = () => confirmBox('إنهاء المباراة الآن؟', 'تظهر النتيجة بحسب الجولات التي فاز بها كل فريق الآن. إن تساوى الفريقان فالفوز مشترك.', 'نعم، أنهِ المباراة', endMatch, 'متابعة اللعب');
+function toast(text, onUndo) {
+  document.getElementById('toast')?.remove(); clearTimeout(toast.timer);
+  const el = h('div', { class: 'toast', id: 'toast', role: 'status' }, text,
+    B('تراجع', 'undo', () => { el.remove(); clearTimeout(toast.timer); onUndo(); }, { style: `--d:${tune.undoTime}s;min-height:40px;padding:6px 14px;font-size:15px` }));
+  stage.append(el); toast.timer = setTimeout(() => el.remove(), tune.undoTime * 1000);
+}
+const closeOv = id => document.getElementById(id)?.remove();
+function showLog() {
+  closeOv('logbox');
+  const rows = state.log.slice(-tune.logLines).reverse();
+  ui.append(h('div', { class: 'ov', id: 'logbox' }, h('div', { class: 'modal', style: 'min-width:560px;max-width:660px;justify-items:stretch' },
+    h('b', { style: 'font-size:22px;text-align:center' }, 'سجل الخلايا'),
+    rows.length ? h('div', {}, ...rows.map(e => h('div', { class: 'logrow' }, h('span', { class: 'muted' }, 'الجولة ', N(e.r)), dot(e.team), h('span', {}, e.text)))) : h('div', { class: 'muted', style: 'text-align:center;padding:16px' }, 'لا خلايا بعد'),
+    B('إغلاق', 'pri', () => closeOv('logbox'), { 'data-primary': '1', style: 'justify-self:center' }))));
+}
+
+const scenes = {
+  title: {
+    enter() {
+      const game = savedGame();
+      ui.append(familyLink());
+      ui.append(h('div', { class: 'screen title', style: 'align-items:center;justify-content:center;gap:26px;text-align:center' },
+        h('div', { class: 't-lk', html: INTRO_SVG.replace('class="i-lk" aria-hidden="true"', 'role="img" aria-label="خلية الحروف"') }), // the intro's inline lockup: follows the theme, no tile, so the pattern runs behind it
+        h('div', { class: 'muted', style: 'font-size:24px' }, 'مسابقة الحروف على خلية العسل: فريقان يتسابقان على وصل جانبي اللوحة'),
+        h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center' }, ...(game ? [B('متابعة المباراة السابقة', 'pri', () => resumeGame(game), { 'data-primary': '1', id: 'resumebtn', style: 'padding:14px 34px;font-size:20px' }),
+          B('مباراة جديدة', '', () => confirmBox('بدء مباراة جديدة؟', 'المباراة السابقة لم تنتهِ، وتُحذف عند بدء مباراة جديدة.', 'نعم، مباراة جديدة', () => go('setup'), 'رجوع'), { style: 'padding:14px 26px;font-size:18px' })]
+          : [B('مباراة جديدة', 'pri', () => go('setup'), { 'data-primary': '1', id: 'newbtn', style: 'padding:14px 34px;font-size:20px' })]),
+          B('بنك الأسئلة', '', () => go('bank'), { id: 'bankbtn', style: 'padding:14px 26px;font-size:18px' }),
+          B('شرح اللعبة', '', () => showHelp(), { style: 'padding:14px 26px;font-size:18px' })),
+        game ? h('div', { class: 'muted', style: 'font-size:17px;margin-top:-10px' }, 'مباراة لم تنتهِ: الجولة ', N(game.state.roundNo), ' · النتيجة ', N(`${game.state.wins[0]} : ${game.state.wins[1]}`)) : null,
+        themeSeg(() => go('title')),
+        h('div', { class: 'muted', style: 'font-size:14px' }, qCount(bank.length), ' في البنك')));
+    },
+  },
+  setup: {
+    enter() {
+      const s = settings;
+      const seg = (key, opts, after) => h('div', { class: 'seg', id: 'seg-' + key }, ...opts.map(([v, l]) => h('button', { class: s[key] === v ? 'on' : '', onclick: () => { sfx.click(); s[key] = v; if (after) after(v); go('setup'); } }, l)));
+      const timed = s.answerTime > 0;
+      const names = h('div', { style: 'display:grid;grid-template-columns:minmax(0,1fr);gap:8px' }, ...[1, 2].map(t => h('div', { class: 'tname' }, dot(t),
+        h('input', { id: 'name' + t, value: s.names[t - 1], maxlength: '20', 'aria-label': `اسم الفريق ${t}`, oninput: e => { s.names[t - 1] = e.target.value.trim().slice(0, 20) || R.cleanSettings({}).names[t - 1]; } }))));
+      ui.append(h('div', { class: 'screen setup' },
+        h('div', { style: 'display:flex;align-items:center;gap:12px' }, LOGO(30), h('b', { style: 'font-size:24px' }, 'إعداد المباراة'), h('span', { style: 'flex:1' }), themeSeg(() => go('setup')),
+          B('رجوع', '', () => go('title'))),
+        h('div', { class: 'cols' },
+          h('div', { class: 'col' },
+            h('div', { class: 'panel box' }, h('h3', {}, 'الفريقان'), names,
+              h('div', { class: 'hintline' }, 'البرتقالي (الأول) يصل الجانبين الأيمن والأيسر، والأزرق (الثاني) يصل الأعلى والأسفل.')),
+            h('div', { class: 'panel box' }, h('h3', {}, 'حجم اللوحة'), h('div', { class: 'srow' }, seg('size', [[4, '4×4'], [5, '5×5'], [6, '6×6']]), h('span', { html: miniHive(s.size) })),
+              h('div', { class: 'hintline' }, s.size === 6 ? '36 خلية: تظهر ثمانية حروف مرتين.' : s.size === 4 ? '16 خلية: جولات قصيرة.' : '25 خلية: الحجم المعتاد.')),
+            h('div', { class: 'panel box' }, h('h3', {}, 'الجولات'), seg('rounds', [[1, 'جولة واحدة'], [3, 'أفضل من 3'], [5, 'أفضل من 5'], [0, 'بلا حد']]),
+              h('div', { class: 'hintline' }, s.rounds ? 'تنتهي المباراة حين يحسمها فريق، وللمقدّم أن ينهيها من ⋯ في أي وقت.' : 'تستمر الجولات حتى يضغط المقدّم «إنهاء المباراة» من ⋯.'))),
+          h('div', { class: 'col' },
+            h('div', { class: 'panel box' }, h('h3', {}, 'وقت الإجابة'), h('div', { class: 'seg' }, h('button', { class: timed ? '' : 'on', onclick: () => { s.answerTime = 0; go('setup'); } }, 'بلا مؤقت'), h('button', { class: timed ? 'on' : '', onclick: () => { s.answerTime = tune.answerTime; go('setup'); } }, 'بمؤقت')),
+              timed ? h('div', { class: 'row' }, h('span', { class: 'lab' }, 'الثواني'), h('input', { class: 'num-in', id: 'atime', value: String(s.answerTime), inputmode: 'numeric', 'aria-label': 'ثواني الإجابة', onchange: e => { const v = toNum(e.target.value); s.answerTime = clamp(Number.isNaN(v) ? tune.answerTime : v, CONFIG.answerTime.min, CONFIG.answerTime.max); e.target.value = s.answerTime; } }),
+                h('span', { class: 'muted', style: 'font-size:13px' }, '(', N(CONFIG.answerTime.min), ' إلى ', N(CONFIG.answerTime.max), ')')) : null),
+            h('div', { class: 'panel box' }, h('h3', {}, 'شاشة المقدّم'), seg('hostScreen', [['phone', 'على جوالي'], ['window', 'نافذة هنا'], ['none', 'بدون']]),
+              h('div', { class: 'hintline' }, s.hostScreen === 'window' ? 'اضبط العرض على «توسيع» (Win+P)؛ تفتح نافذة فيها الإجابة، أبقها على شاشة الحاسوب.' : s.hostScreen === 'phone' ? 'يظهر رمز تصوّره بجوالك فترى الإجابات مرتبة بحسب الحرف. أخفِ جهاز العرض قبل إظهاره.' : 'بلا شاشة للإجابات: تظهر الإجابة على الشاشة بعد الحكم فقط.')),
+            h('div', { class: 'panel box' }, h('h3', {}, 'الصوت'), h('div', { class: 'seg' }, h('button', { class: muted ? '' : 'on', onclick: () => { setMuted(false); go('setup'); } }, 'يعمل'), h('button', { class: muted ? 'on' : '', onclick: () => { setMuted(true); go('setup'); } }, 'مكتوم'))))),
+        B('ابدأ', 'pri startbtn', () => { settings = Object.assign(s, R.cleanSettings(s)); store.set('khaliya.settings', settings); if (hostMode(settings) === 'window') openPresenter(); reset(); go('play'); }, { 'data-primary': '1', id: 'startbtn' })));
+    },
+  },
+  bank: {
+    enter() {
+      const f = {}; const inp = (k, label) => h('label', { class: 'field' }, label, (f[k] = h('input', { maxlength: '300', style: 'width:100%;box-sizing:border-box;direction:rtl;text-align:right;font-size:15px' })));
+      const err = h('span', { class: 'down', style: 'font-size:13px;font-weight:bold' });
+      const fileIn = h('input', { type: 'file', accept: '.csv,text/csv', style: 'display:none' });
+      fileIn.addEventListener('change', () => { const x = fileIn.files[0]; fileIn.value = ''; if (x) importCSV(x); });
+      const letterSel = h('select', { id: 'addletter', style: 'width:100%', 'aria-label': 'الحرف' }, ...R.LETTERS.map(l => h('option', { value: l }, R.showLetter(l))));
+      const add = () => {
+        const row = [letterSel.value, f.q.value.trim(), f.a.value.trim()];
+        if (row.some(v => !v)) { err.textContent = 'املأ كل الحقول'; sfx.bad(); return; }
+        bank.unshift(row); saveBank(); go('bank');
+      };
+      const list = h('div', { class: 'panel banklist' }), filt = h('select', { id: 'filtletter', 'aria-label': 'الحرف', style: 'min-width:120px' }, h('option', { value: '' }, 'كل الحروف'), ...R.LETTERS.map(l => h('option', { value: l }, R.showLetter(l))));
+      const fill = () => {
+        const want = search.value.trim(), L = filt.value, shown = [];
+        bank.forEach((r, i) => { if ((!L || r[0] === L) && (!want || r[1].includes(want) || r[2].includes(want))) shown.push(i); });
+        list.replaceChildren(...shown.slice(0, 150).map(i => { const r = bank[i]; return h('div', { class: 'bq' }, h('span', { class: 'lt' }, R.showLetter(r[0])), h('span', {}, r[1]),
+          h('span', { class: 'up', style: 'font-weight:bold' }, r[2]), B('حذف', '', () => { if (bank.length > 1) { const [row] = bank.splice(i, 1); saveBank(); go('bank');
+            toast('حُذف السؤال', () => { bank.splice(Math.min(i, bank.length), 0, row); saveBank(); if (scene === 'bank') go('bank'); }); } }, { style: 'padding:5px 10px;font-size:14px' })); }));
+        if (shown.length > 150) list.append(h('div', { class: 'muted', style: 'padding:12px' }, `يظهر 150 من ${shown.length}: ضيّق البحث لترى الباقي`));
+        if (!shown.length) list.append(h('div', { class: 'muted', style: 'padding:14px' }, 'لا سؤال يطابق البحث'));
+      };
+      const search = h('input', { type: 'search', placeholder: 'ابحث في الأسئلة والإجابات', 'aria-label': 'ابحث في الأسئلة والإجابات', style: 'flex:1;box-sizing:border-box;direction:rtl;font-size:16px', oninput: fill });
+      filt.addEventListener('change', fill);
+      ui.append(h('div', { class: 'screen' },
+        h('div', { style: 'display:flex;align-items:center;gap:12px' }, h('b', { style: 'font-size:26px' }, 'بنك الأسئلة'), h('span', { class: 'chip' }, qCount(bank.length)), h('span', { style: 'flex:1' }),
+          B('استعادة الأسئلة الأصلية', '', () => confirmBox('استعادة الأسئلة الأصلية؟', `يُحذف ما في البنك الآن (${qCount(bank.length)})، وتعود الأسئلة الأصلية (${qCount(DEFAULT_BANK.length)}).`, 'نعم، استعدها',
+            () => { bank = DEFAULT_BANK.map(r => r.slice()); saveBank(); go('bank'); }, 'إلغاء')), B('رجوع', '', () => go('title'), { 'data-primary': '1' })),
+        h('div', { style: 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px' },
+          h('div', { class: 'panel box' }, h('h3', {}, 'إضافة سؤال'),
+            h('div', { style: 'display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1fr);gap:8px' }, h('label', { class: 'field' }, 'الحرف', letterSel), inp('q', 'نص السؤال'), inp('a', 'الإجابة')),
+            h('div', { style: 'display:flex;gap:12px;align-items:center' }, B('إضافة إلى البنك', 'pri', add), err)),
+          h('div', { class: 'panel box' }, h('h3', {}, 'استيراد من ملف CSV'),
+            h('div', { class: 'muted', style: 'font-size:13px;line-height:1.7' }, 'الأعمدة بالترتيب: ', h('b', { style: 'color:var(--text)' }, CSV.HEADERS.join('، ')),
+              h('br'), 'الحرف واحد من 28 حرفاً، وتبدأ الإجابة به. الأسطر الخاطئة تُذكر برقمها وسببها.'),
+            h('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' },
+              B('استيراد أسئلة من ملف', 'pri', () => fileIn.click()), B('تنزيل نموذج', '', downloadTemplate), fileIn))),
+        bankMsg ? h('div', { id: 'bankmsg', class: 'panel', style: `padding:10px 14px;font-size:14px;font-weight:bold;color:var(--${bankMsg.good ? 'good' : 'bad'})` }, bankMsg.text) : null,
+        h('div', { class: 'panel', style: 'padding:8px 12px;display:flex;gap:10px' }, filt, search),
+        list));
+      bankMsg = null; fill();
+    },
+  },
+  play: {
+    enter() {
+      refs = { chain: refs.chain };
+      refs.header = h('header');
+      refs.bd = h('section', { id: 'bd' });
+      refs.card = h('section', { class: 'panel card' });
+      refs.main = h('main', {}, refs.card, refs.bd);
+      ui.append(h('div', { id: 'app' }, refs.header, refs.main));
+      renderAll();
+    },
+    update(dt) {
+      if (state.paused || state.keyAsk) return;
+      if (undo && state.t > undo.until) { undo = null; renderPanel(); }
+      if (refs.chain && state.r.winner && refs.chain.n < state.r.winner.path.length) {
+        refs.chain.t += dt;
+        const len = state.r.winner.path.length, want = still() || !(tune.chainStep > 0) ? len : Math.min(len, Math.floor(refs.chain.t / tune.chainStep) + 1);
+        if (want !== refs.chain.n) { refs.chain.n = want; sfx.link(); renderBoard(); }
+      }
+      if (state.phase === 'question' && settings.answerTime > 0 && !state.timeUp) {
+        state.timer -= dt;
+        const s = Math.ceil(state.timer);
+        if (s <= tune.tickWarn && s > 0 && s !== state.ticked) { state.ticked = s; sfx.tick(); }
+        if (state.timer <= 0) { state.timer = 0; state.timeUp = true; sfx.bad(); renderPanel(); tellPresenter(); }
+      }
+    },
+    draw() {
+      const rs = document.getElementById('ringsvg');
+      if (rs) { rs.innerHTML = ring(state.timer, settings.answerTime, 84); document.getElementById('ringnum').textContent = Math.ceil(state.timer); }
+      const ov = document.getElementById('pause');
+      if (state.paused && !ov) ui.append(h('div', { id: 'pause', class: 'ov', onclick: () => { state.paused = false; renderHeader(); renderBoard(); } }, h('div', { class: 'modal pausebox' }, h('b', { style: 'font-size:26px' }, 'إيقاف مؤقت'), h('span', { class: 'muted' }, 'اضغط للمتابعة'))));
+      if (!state.paused && ov) ov.remove();
+    },
+  },
+  results: {
+    enter() {
+      ui.append(familyLink('end'));
+      const f = state.final || (state.final = { wins: state.wins.slice(), result: R.matchResult(state.wins) });
+      const line = f.result === 0 ? 'تعادل: الفوز مشترك' : 'الفائز: ' + T(f.result);
+      ui.append(h('div', { class: 'screen', style: 'align-items:center;justify-content:center' }, h('div', { class: 'final' },
+        h('div', { class: 'muted', style: 'font-size:24px' }, 'النتيجة النهائية'),
+        h('div', { class: 'big', id: 'finalline', style: '' }, line),
+        h('div', { class: 'sc' }, ...[1, 2].map(t => h('div', { class: 'hexsc', style: `--s:${f.result === t ? 230 : f.result === 0 ? 180 : 150};--c1:${t === 1 ? '#f0a53a' : '#55a8e6'};--c2:${t === 1 ? '#d9821e' : '#3a8fd0'}` }, h('div', { class: 'hx' }, N(f.wins[t - 1])), T(t)))),
+        h('div', { class: 'muted', style: 'font-size:18px' }, state.roundNo > 1 || f.wins[0] + f.wins[1] ? `بعد ${f.wins[0] + f.wins[1]} جولة محسومة` : ''),
+        h('div', { style: 'display:flex;gap:12px;margin-top:10px' }, B('مباراة جديدة بنفس الإعدادات', 'pri', () => { reset(); go('play'); }, { 'data-primary': '1', id: 'againbtn' }), B('الشاشة الرئيسية', '', () => go('title'))))));
+      sfx.win();
+    },
+  },
+};
+
+// ---- Loop: fixed step, frame time clamped ---------------------------------------------
+function step() { state.t += STEP; if (scenes[scene].update) scenes[scene].update(STEP); }
+let last, acc = 0;
+function tick() {
+  const now = clock.now();
+  acc += Math.min(now - last, 0.25); last = now;
+  while (acc >= STEP) { step(); acc -= STEP; }
+  drawFrame();
+}
+function drawFrame() { if (scenes[scene].draw) scenes[scene].draw(); }
+function frame() { tick(); requestAnimationFrame(frame); }
+function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
+
+// ---- The host's answer key on a phone (setup: شاشة المقدّم → على جوالي; projector duplicates the laptop) ----
+// The key screen comes at Start and from the header chip. Step 1 asks the host to hide the projector; step 2 shows one QR code
+// of key.html whose #hash carries the next keyPerLetter questions of every letter that still fit (pack.js), or the typed code
+// (the phone rebuilds every question from the built-in bank and the seed). The key is grouped by letter on the phone.
+const KEY_PAGE = params.get('keybase') || (location.protocol.startsWith('http') ? new URL('key.html', location.href).href
+  : 'https://alghofaily.github.io/Musabaqat/khaliyat-al-huroof/key.html');
+let keyBuilt = null;
+function keyRows(per) { // rows [letter, n, question start, answer]; n = 1-based position in that letter's order, from the questions not yet asked
+  const rows = [];
+  for (const L of R.LETTERS) {
+    const ord = O.letterOrder(bank, L, state.seed0), from = state.asked[L] || 0;
+    for (let j = from; j < Math.min(ord.length, from + per); j++) rows.push([L, j + 1, K.cut(bank[ord[j]][1], tune.keyQuestionChars), K.cut(bank[ord[j]][2], tune.keyAnswerChars)]);
+  }
+  return rows;
+}
+async function buildKey() { // the largest per-letter count (up to keyPerLetter) whose QR fits keyMaxVersion
+  for (let per = tune.keyPerLetter; per >= 1; per--) {
+    const rows = keyRows(per);
+    if (!rows.length) return null;
+    const url = KEY_PAGE + '#' + await K.pack({ code: state.code, rows });
+    for (let t = 1; t <= tune.keyMaxVersion; t++) {
+      try { const q = qrcode(t, 'L'); q.addData(url, 'Byte'); q.make(); return { per, count: rows.length, svg: q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }) }; } catch (e) { /* too long for version t */ }
+    }
+  }
+  return null;
+}
+const ownBank = () => O.matchCode(bank, 0) !== O.matchCode(DEFAULT_BANK, 0);
+const codeOK = () => Number.isInteger(state.seed0) && state.seed0 === (state.seed0 | 0) && !ownBank();
+const typedCode = () => { const c = O.keyCode('K', DEFAULT_BANK, state.seed0); return c.slice(0, 3) + '-' + c.slice(3); };
+function holdToShowCode() { // pointer only: the code shows while the button is held
+  const real = typedCode(), mask = real.replace(/[^-]/g, '•'), el = h('div', { class: 'bigcode', id: 'typedcode' }, mask);
+  const on = v => { el.textContent = v ? real : mask; };
+  const btn = B('اضغط مطوّلاً لإظهار رمز المفتاح', '', () => {}, { id: 'holdcode', style: 'user-select:none;touch-action:none',
+    onpointerdown: e => { e.currentTarget.setPointerCapture?.(e.pointerId); on(true); }, onpointerup: () => on(false), onpointercancel: () => on(false),
+    onpointerleave: () => on(false), onlostpointercapture: () => on(false), onblur: () => on(false), oncontextmenu: e => e.preventDefault() });
+  return [el, btn];
+}
+const keyAddress = () => KEY_PAGE.replace(/^https?:\/\//, '').replace(/#.*$/, '');
+const openKey = () => { state.keyAsk = { step: 1, view: null }; keyBuilt = null; renderAll(); };
+function keyChip() {
+  return h('button', { class: 'chip keychip', id: 'keychip', title: 'مفتاح الإجابات للمقدّم على الجوال', onclick: () => { sfx.click(); openKey(); } }, 'رمز المطابقة ', h('b', { class: 'num' }, state.code));
+}
+function renderHostKey() {
+  const ask = state.keyAsk, old = document.getElementById('hostkey');
+  if (!ask) { old?.remove(); keyBuilt = null; return; }
+  if (old && old.dataset.step === String(ask.step) && old.dataset.view === (ask.view || '')) return;
+  old?.remove();
+  const close = () => { state.keyAsk = null; renderAll(); };
+  const box = h('div', { class: 'qrbox' + (ask.step === 1 ? ' veiled' : '') }, h('span', { class: 'muted' }, 'جارٍ تجهيز الرمز…'));
+  const show = B('جهاز العرض مخفي: أظهر الرمز', 'pri', () => { state.keyAsk.step = 2; renderAll(); }, { disabled: true, id: 'keyshow' });
+  const modal = h('div', { class: 'modal keymodal' });
+  if (ask.step === 1) {
+    modal.append(h('b', { style: 'font-size:24px' }, 'مفتاح الإجابات للمقدّم'),
+      h('div', { class: 'keywarn' }, 'أخفِ شاشة العرض أولاً: زر الإخفاء في جهاز العرض، أو Win+P ثم «شاشة الكمبيوتر فقط». في الرمز إجابات الأسئلة القادمة، ومن يصوّره من الجمهور يراها.'),
+      box, h('div', { class: 'keybtns' }, show, B('لاحقاً', '', close, { id: 'keylater' })));
+  } else {
+    const typed = ask.view === 'code' && codeOK();
+    const shown = typed ? h('div', { class: 'codeview' }, ...holdToShowCode(), h('div', { class: 'addr', id: 'keyaddr' }, keyAddress()),
+      h('div', {}, 'رمز المطابقة ', h('b', { class: 'num', style: 'letter-spacing:3px' }, state.code))) : box;
+    modal.append(...[h('div', { style: 'font-size:18px', id: 'keyrange' }, typed ? 'افتح هذا العنوان على جوالك واكتب رمز المفتاح:' : 'جارٍ تجهيز الرمز…'), shown,
+      h('div', { class: 'keybtns' },
+        B('تم المسح: أكمل المباراة', 'pri', close, { 'data-primary': '1', disabled: !typed, id: 'keydone' }),
+        codeOK() ? B(typed ? 'أظهر QR' : 'أظهر رمز المفتاح بدل QR', '', () => { state.keyAsk.view = typed ? null : 'code'; renderAll(); }, { id: 'keyview' }) : null,
+        B(withIcon('back', 'رجوع'), 'ghost', () => { state.keyAsk.step = 1; renderAll(); })),
+      ownBank() ? h('div', { class: 'muted', style: 'font-size:14px' }, 'الرمز المكتوب يعمل مع أسئلة اللعبة الأصلية فقط؛ مع أسئلتك استعمل رمز QR.') : null].filter(Boolean));
+  }
+  if (!(ask.step === 2 && ask.view === 'code' && codeOK())) (keyBuilt ? Promise.resolve(keyBuilt) : buildKey()).then(k => {
+    if (state.keyAsk !== ask || !modal.isConnected) return;
+    if (!k) { box.replaceChildren(h('b', { style: 'color:#333;line-height:1.5;padding:10px' }, 'تعذّر صنع الرمز. ارفع keyMaxVersion أو أنقص keyPerLetter في config.js.')); return; }
+    keyBuilt = k; box.innerHTML = k.svg;
+    if (ask.step === 1) { show.disabled = false; return; }
+    document.getElementById('keyrange').replaceChildren(`امسح الرمز بجوالك: أول ${k.per} من أسئلة كل حرف (${fmt(k.count)} سؤالاً) · رمز المطابقة `, h('b', { class: 'num', style: 'letter-spacing:3px' }, state.code));
+    document.getElementById('keydone').disabled = false;
+  });
+  ui.append(h('div', { class: 'ov', id: 'hostkey', 'data-step': String(ask.step), 'data-view': ask.view || '', role: 'dialog', 'aria-label': 'مفتاح الإجابات للمقدّم' }, modal));
+}
+
+// ---- The host window (setup: شاشة المقدّم → نافذة هنا; projector set to Extend) ----
+// presenter.html stays on the laptop screen and shows the letter, the question and the answer; this window is the only holder of the
+// game. It sends a full snapshot on every render and every second; the host window sends back the same actions as the buttons here.
+let presenter = null;
+const presenterOpen = () => !!presenter && !presenter.closed;
+function openPresenter() {
+  closeHostMenu();
+  if (presenterOpen()) { presenter.focus(); return; }
+  presenter = window.open('presenter.html', 'khaliya-presenter', 'popup,width=960,height=720');
+  if (!presenter) setTimeout(() => { if (scene === 'play') { state.msg = 'منع المتصفح نافذة المقدّم. اسمح بالنوافذ المنبثقة لهذه الصفحة، ثم اضغط «افتح شاشة المقدّم» من ⋯ في الأعلى.'; renderAll(); } }, 0);
+  else if (scene === 'play') renderHeader();
+}
+let adoptAsk = null;
+function adoptPresenter() { const w = adoptAsk; adoptAsk = null; if (w && !w.closed) { presenter = w; tellPresenter(); } }
+addEventListener('pointerdown', () => { if (adoptAsk && !presenterOpen()) adoptPresenter(); }, true);
+function tellPresenter() {
+  if (!presenterOpen()) return;
+  const playing = scene === 'play' && state, p = playing ? state.phase : '', q = playing && state.q, asking = (p === 'question' || p === 'reveal') && q;
+  const label = sel => { const b = ui.querySelector(sel + ':not([disabled])'); return b ? b.textContent.trim() : ''; };
+  const w = playing && state.r.winner;
+  presenter.postMessage({ type: 'state', scene, phase: p, paused: playing ? state.paused : false, round: playing ? state.roundNo : 0,
+    names: playing ? state.names : [], colors: TEAM_HEX, wins: playing ? state.wins : [0, 0], picker: playing && p === 'pick' && !w ? state.r.picker : 0,
+    letter: asking ? R.showLetter(state.r.letters[state.cell]) : '', q: asking ? { n: q.n, text: q.text || '', answer: q.answer || '', own: !!q.own } : null,
+    done: p === 'reveal', verdict: p === 'reveal' ? state.verdictTeam : null, winner: w ? w.team : 0, timeUp: playing ? state.timeUp : false,
+    undo: undo && p === 'reveal' ? Math.max(0, Math.ceil(undo.until - state.t)) : 0,
+    timer: asking && p === 'question' && settings.answerTime ? Math.ceil(state.timer) : null,
+    primary: label('[data-primary]'), second: label('[data-second]'), judge: p === 'question' && !state.paused && !state.keyAsk && !document.querySelector('.ov') }, '*');
+}
+setInterval(() => {
+  tellPresenter();
+  if (scene === 'play' && hostMode() === 'window') {
+    const b = [...(refs.header?.querySelectorAll('button') || [])].find(x => x.textContent.includes('شاشة المقدّم'));
+    if (b && b.textContent !== (presenterOpen() ? 'شاشة المقدّم: متصلة' : 'افتح شاشة المقدّم')) renderHeader();
+  }
+}, 1000);
+addEventListener('message', e => {
+  const m = e.data || {};
+  if (m.type === 'hello' && !presenterOpen()) { try { if (e.source && e.source !== window && e.source.name === 'khaliya-presenter') adoptAsk = e.source; } catch { if (location.protocol === 'file:') adoptAsk = e.source; } return; }
+  if (!presenterOpen() || e.source !== presenter) return;
+  if (m.type === 'hello') return tellPresenter();
+  if (m.type !== 'cmd' || scene !== 'play') return;
+  if (m.cmd === 'pause') { state.paused = !state.paused; renderHeader(); return; }
+  if (state.paused) return;
+  if (m.cmd === 'primary') ui.querySelector('[data-primary]:not([disabled])')?.click();
+  else if (m.cmd === 'second') ui.querySelector('[data-second]:not([disabled])')?.click();
+  else if (m.cmd === 'judge' && [0, 1, 2].includes(m.v)) giveVerdict(m.v);
+  else if (m.cmd === 'undo') undoLast();
+});
+
+// ---- What a check can read (players never see it) ----
+window.game = { get scene() { return scene; }, get state() { return state; }, get settings() { return settings; }, get events() { return events; } };
+
+// ---- Intro: the logo for introTime seconds on load (config.js); a click or tap skips it ----
+const INTRO_SVG = `<svg viewBox="0 0 1143.58 320" class="i-lk" aria-hidden="true"><g class="i-cell" style="--i:0"><path class="i-ring" fill="var(--text)" fill-rule="evenodd" d="M1021.69 53L1057.2 73.5L1057.2 114.5L1021.69 135L986.18 114.5L986.18 73.5ZM1021.69 59.5L1051.57 76.75L1051.57 111.25L1021.69 128.5L991.81 111.25L991.81 76.75Z"/><path class="i-let" fill="var(--text)" fill-rule="evenodd" d="M1030.23 78.85Q1028.89 78.85 1027.93 77.9Q1026.98 76.95 1026.98 75.6Q1026.98 74.26 1027.93 73.31Q1028.89 72.36 1030.23 72.36Q1031.57 72.36 1032.53 73.31Q1033.48 74.26 1033.48 75.6Q1033.48 76.95 1032.53 77.9Q1031.57 78.85 1030.23 78.85ZM1020.54 78.85Q1019.2 78.85 1018.25 77.9Q1017.29 76.95 1017.29 75.6Q1017.29 74.26 1018.25 73.31Q1019.2 72.36 1020.54 72.36Q1021.89 72.36 1022.84 73.31Q1023.79 74.26 1023.79 75.6Q1023.79 76.95 1022.84 77.9Q1021.89 78.85 1020.54 78.85ZM1021.33 115.64Q1017.91 115.64 1015.44 114.55Q1012.97 113.46 1011.41 111.7Q1009.85 109.93 1009.12 107.86Q1008.39 105.79 1008.39 103.88Q1008.39 100.19 1009.68 97.25Q1010.97 94.31 1012.98 92.52Q1013.09 93.58 1013.35 94.56Q1013.6 95.54 1012.81 96.6Q1013.26 96.55 1014.05 97.25Q1014.83 97.95 1015.11 99.52Q1013.93 99.35 1013.37 99.43Q1012.81 99.52 1012.2 99.91Q1011.41 100.41 1011.02 101.45Q1010.63 102.48 1010.63 103.88Q1010.63 106.01 1011.78 107.83Q1012.93 109.65 1014.97 110.77Q1017.01 111.89 1019.65 111.89Q1023.96 111.89 1025.55 109.79Q1027.15 107.69 1027.15 103.04V99.24L1034.99 94.08V100.8Q1034.99 101.7 1034.79 103.46Q1034.6 105.23 1033.9 107.3Q1033.2 109.37 1031.71 111.28Q1030.23 113.18 1027.71 114.41Q1025.19 115.64 1021.33 115.64ZM1025.53 103.6Q1022.93 103.6 1020.79 102.32Q1018.64 101.03 1017.38 98.87Q1016.12 96.72 1016.12 94.08Q1016.12 91.43 1017.38 89.29Q1018.64 87.14 1020.79 85.85Q1022.93 84.56 1025.53 84.56Q1028.14 84.56 1030.28 85.85Q1032.41 87.14 1033.7 89.29Q1034.99 91.43 1034.99 94.08Q1034.99 96.72 1033.7 98.87Q1032.41 101.03 1030.28 102.32Q1028.14 103.6 1025.53 103.6ZM1025.52 95.82Q1026.25 95.82 1026.79 95.32Q1027.32 94.81 1027.32 94.08Q1027.32 93.36 1026.8 92.85Q1026.28 92.35 1025.53 92.35Q1024.8 92.35 1024.29 92.85Q1023.79 93.35 1023.79 94.08Q1023.79 94.81 1024.29 95.32Q1024.8 95.82 1025.52 95.82Z"/></g><g class="i-cell" style="--i:1"><path class="i-ring" fill="var(--text)" fill-rule="evenodd" d="M1059.79 119L1095.3 139.5L1095.3 180.5L1059.79 201L1024.29 180.5L1024.29 139.5ZM1059.79 125.5L1089.67 142.75L1089.67 177.25L1059.79 194.5L1029.92 177.25L1029.92 142.75Z"/><path class="i-let" fill="var(--text)" fill-rule="evenodd" d="M1059.79 147.96Q1058.45 147.96 1057.5 147.01Q1056.55 146.06 1056.55 144.71Q1056.55 143.37 1057.5 142.42Q1058.45 141.46 1059.79 141.46Q1061.14 141.46 1062.09 142.42Q1063.04 143.37 1063.04 144.71Q1063.04 146.06 1062.09 147.01Q1061.14 147.96 1059.79 147.96ZM1059.4 178.54Q1057.33 178.54 1055.34 177.84Q1053.35 177.14 1051.76 175.71Q1050.16 174.28 1049.24 172.15Q1048.31 170.02 1048.31 167.11Q1048.31 164.65 1049.35 162.41Q1050.39 160.17 1052.01 158.4Q1053.63 156.64 1055.37 155.52Q1055.48 156.58 1055.2 157.62Q1054.92 158.66 1054.25 159.55Q1054.87 159.83 1055.29 160.67Q1055.71 161.51 1055.87 162.41Q1056.04 163.3 1055.87 163.86Q1055.31 163.42 1054.75 163.19Q1054.19 162.97 1053.63 162.97Q1052.4 162.97 1051.51 164.17Q1050.61 165.38 1050.61 167.11Q1050.61 169.58 1051.56 171.23Q1052.51 172.88 1054.03 173.66Q1055.54 174.45 1057.22 174.45Q1059.01 174.45 1060.63 173.58Q1062.26 172.71 1063.29 171Q1064.33 169.3 1064.33 166.78Q1064.33 165.54 1063.97 164.34Q1063.6 163.14 1063.07 162.02Q1062.54 160.9 1061.98 160.06L1065.79 152.44Q1067.91 155.02 1069.59 158.46Q1071.27 161.9 1071.27 166.83Q1071.27 170.64 1069.54 173.27Q1067.8 175.9 1065.09 177.22Q1062.37 178.54 1059.4 178.54Z"/></g><g class="i-cell" style="--i:2"><path class="i-ring" fill="var(--text)" fill-rule="evenodd" d="M1021.69 185L1057.2 205.5L1057.2 246.5L1021.69 267L986.18 246.5L986.18 205.5ZM1021.69 191.5L1051.57 208.75L1051.57 243.25L1021.69 260.5L991.81 243.25L991.81 208.75Z"/><path class="i-let" fill="var(--text)" fill-rule="evenodd" d="M1018.1 240.29Q1015.7 239.51 1013.88 237.49Q1012.06 235.48 1012.06 232.4Q1012.06 230.33 1012.62 228.84Q1013.18 227.36 1014.07 226.13Q1012.39 224.56 1011.8 222.6Q1011.22 220.64 1011.58 218.62Q1011.94 216.61 1013.09 214.93Q1014.24 213.25 1016.03 212.21Q1017.82 211.17 1020.12 211.17Q1022.02 211.17 1023.4 212.1Q1024.77 213.02 1025.58 214.28Q1026.39 215.54 1026.5 216.55Q1025.1 215.49 1023.82 215.07Q1022.53 214.65 1021.46 214.87Q1020.51 214.98 1019.76 215.85Q1019 216.72 1019 217.67Q1019 218.62 1019.62 219.43Q1020.23 220.25 1021.44 220.75Q1022.64 221.25 1024.49 221.25H1030.26L1026.9 229.09H1023.37Q1022.7 229.09 1021.74 229.51Q1020.79 229.93 1020.09 230.8Q1019.39 231.67 1019.39 233.13Q1019.39 234.92 1020.34 236.01Q1021.3 237.1 1022.78 237.58Q1024.26 238.05 1025.97 238.11Q1027.68 238.17 1029.28 237.94Q1030.87 237.72 1031.94 237.33Q1030.98 238.5 1029.3 239.29Q1027.62 240.07 1025.64 240.46Q1023.65 240.85 1021.69 240.83Q1019.73 240.8 1018.1 240.29Z"/></g><g class="i-cell" style="--i:3"><path class="i-ring" fill="var(--text)" fill-rule="evenodd" d="M945.48 185L980.99 205.5L980.99 246.5L945.48 267L909.97 246.5L909.97 205.5ZM945.48 191.5L975.36 208.75L975.36 243.25L945.48 260.5L915.6 243.25L915.6 208.75Z"/><path class="i-let" fill="var(--text)" fill-rule="evenodd" d="M958.36 214.07Q957.01 214.07 956.06 213.12Q955.11 212.17 955.11 210.82Q955.11 209.48 956.06 208.53Q957.01 207.58 958.36 207.58Q959.7 207.58 960.65 208.53Q961.61 209.48 961.61 210.82Q961.61 212.17 960.65 213.12Q959.7 214.07 958.36 214.07ZM923.08 244.42L926.44 236.58H946.04V244.42ZM944.36 244.42V236.58H960.04V229.42L967.88 225.38V243.14Q967.88 243.81 967.32 244.09Q966.76 244.37 966.2 244.4Q965.64 244.42 965.64 244.42ZM958.43 234.9Q955.81 234.9 953.64 233.62Q951.47 232.33 950.15 230.15Q948.84 227.98 948.84 225.4Q948.84 222.75 950.16 220.58Q951.47 218.42 953.66 217.14Q955.84 215.86 958.44 215.86Q961.05 215.86 963.17 217.15Q965.3 218.44 966.59 220.59Q967.88 222.73 967.88 225.38Q967.88 228.02 966.59 230.17Q965.3 232.33 963.17 233.62Q961.05 234.9 958.43 234.9ZM958.41 227.06Q959.14 227.06 959.59 226.58Q960.04 226.09 960.04 225.38Q960.04 224.68 959.59 224.19Q959.14 223.7 958.41 223.7Q957.69 223.7 957.18 224.19Q956.68 224.68 956.68 225.38Q956.68 226.09 957.18 226.58Q957.69 227.06 958.41 227.06Z"/></g><g class="i-cell" style="--i:4"><path class="i-ring" fill="var(--text)" fill-rule="evenodd" d="M907.37 119L942.88 139.5L942.88 180.5L907.37 201L871.87 180.5L871.87 139.5ZM907.37 125.5L937.25 142.75L937.25 177.25L907.37 194.5L877.5 177.25L877.5 142.75Z"/><path class="i-let" fill="var(--text)" fill-rule="evenodd" d="M906.81 156.08H911.29V146.62L919.13 144.88V156.08H922.49V146.62L930.33 144.88V162.63Q930.33 163.3 929.77 163.58Q929.21 163.86 928.65 163.89Q928.09 163.92 928.09 163.92H906.81ZM895.11 175.12Q891.69 175.12 889.57 173.89Q887.44 172.66 886.32 170.81Q885.2 168.96 884.81 167.08Q884.41 165.21 884.41 163.92Q884.41 161.46 885.45 159.22Q886.49 156.98 888.11 155.21Q889.73 153.45 891.47 152.33Q891.58 153.39 891.36 154.34Q891.13 155.3 890.35 156.36Q890.97 156.64 891.39 157.45Q891.81 158.26 891.97 159.16Q892.14 160.06 891.97 160.73Q891.08 159.89 890.18 159.86Q889.29 159.83 888.5 160.34Q887.72 160.9 887.21 161.71Q886.71 162.52 886.71 163.98Q886.71 166.16 887.72 167.95Q888.73 169.74 890.41 170.84Q892.09 171.93 894.1 171.93Q896.29 171.93 897.6 170.67Q898.92 169.41 899.51 167.08Q900.09 164.76 900.09 161.68V146.62L907.93 144.88V163.92Q907.93 167.06 906.48 169.6Q905.02 172.15 902.19 173.64Q899.37 175.12 895.11 175.12Z"/></g><g class="i-cell" style="--i:5"><path class="i-ring" fill="var(--text)" fill-rule="evenodd" d="M945.48 53L980.99 73.5L980.99 114.5L945.48 135L909.97 114.5L909.97 73.5ZM945.48 59.5L975.36 76.75L975.36 111.25L945.48 128.5L915.6 111.25L915.6 76.75Z"/><path class="i-let" fill="var(--text)" fill-rule="evenodd" d="M937.5 106.04Q939.96 106.71 941.56 106.54Q943.15 106.37 944.05 105.59Q944.95 104.81 945.28 103.6Q945.62 102.4 945.62 101V80.33L953.46 78.6V101Q953.46 103.97 952.2 105.84Q950.94 107.72 948.92 108.59Q946.91 109.45 944.69 109.4Q942.48 109.34 940.55 108.47Q938.62 107.61 937.5 106.04Z"/></g><path class="i-ctr" fill="var(--accent)" fill-rule="evenodd" d="M983.58 119L1019.09 139.5L1019.09 180.5L983.58 201L948.08 180.5L948.08 139.5ZM970.95 189.06Q966.42 187.69 963.06 183.48Q959.69 179.27 959.69 171.9Q959.69 169.48 960.53 166.74Q961.37 164 963.06 161.42Q964.74 158.84 967.16 156.95Q965.48 155.26 963.85 153.37Q962.21 151.47 960.85 149.42Q959.48 147.37 958.42 145.47L965.37 132Q969.27 137.9 974 142.74Q978.74 147.58 983.27 150.42Q987.79 153.26 991.06 153.26H1008.74L1002.43 168H979.9Q978.64 168 976.85 168.79Q975.06 169.58 973.74 171.21Q972.43 172.84 972.43 175.58Q972.43 178.95 974.21 181Q976 183.06 978.85 183.95Q981.69 184.85 984.9 184.95Q988.11 185.06 991.11 184.64Q994.11 184.21 996.11 183.48Q993.69 186.32 989.27 188Q984.85 189.69 979.9 189.95Q974.95 190.21 970.95 189.06Z"/><path class="i-name" fill="var(--text)" d="M148.93 114.16Q144.47 114.16 141.32 111Q138.16 107.85 138.16 103.39Q138.16 98.94 141.32 95.78Q144.47 92.63 148.93 92.63Q153.38 92.63 156.54 95.78Q159.69 98.94 159.69 103.39Q159.69 107.85 156.54 111Q153.38 114.16 148.93 114.16ZM32 214.75L43.14 188.77H108.1V214.75ZM102.53 214.75V188.77H154.5V165.01L180.48 151.65V210.48Q180.48 212.71 178.62 213.64Q176.77 214.57 174.91 214.66Q173.06 214.75 173.06 214.75ZM149.16 183.2Q140.49 183.2 133.29 178.93Q126.1 174.66 121.74 167.46Q117.38 160.26 117.38 151.69Q117.38 142.92 121.74 135.74Q126.1 128.55 133.34 124.32Q140.58 120.1 149.21 120.1Q157.84 120.1 164.89 124.36Q171.94 128.63 176.21 135.75Q180.48 142.86 180.48 151.65Q180.48 160.37 176.21 167.52Q171.94 174.66 164.89 178.93Q157.84 183.2 149.16 183.2ZM149.11 157.22Q151.53 157.22 153.01 155.6Q154.5 153.99 154.5 151.65Q154.5 149.31 153.01 147.69Q151.53 146.08 149.11 146.08Q146.7 146.08 145.03 147.69Q143.36 149.31 143.36 151.65Q143.36 153.99 145.03 155.6Q146.7 157.22 149.11 157.22ZM196.26 239.25Q206.84 242.04 213.05 240.83Q219.27 239.62 222.24 236.28Q225.21 232.94 226.04 229.51Q226.88 226.07 226.88 224.4V191L252.86 183.2V218.84Q252.86 229.82 248.22 236.76Q243.58 243.71 236.44 246.95Q229.29 250.2 221.4 250.2Q213.52 250.2 206.74 247.32Q199.97 244.45 196.26 239.25ZM252.86 183.2L221.5 151.65Q223.91 151.65 228.36 151.37Q232.82 151.09 237.74 150.07Q242.66 149.05 246.83 146.92Q251.01 144.78 252.86 141.25ZM221.55 214.75Q212.87 214.75 205.68 210.48Q198.48 206.21 194.12 199.01Q189.76 191.81 189.76 183.25Q189.76 174.48 194.12 167.29Q198.49 160.1 205.72 155.88Q212.96 151.65 221.59 151.65Q230.22 151.65 237.27 155.92Q244.33 160.19 248.6 167.3Q252.86 174.41 252.86 183.2Q252.86 191.92 248.6 199.07Q244.33 206.21 237.27 210.48Q230.22 214.75 221.55 214.75ZM221.49 188.77Q223.91 188.77 225.4 187.15Q226.88 185.54 226.88 183.2Q226.88 180.86 225.4 179.25Q223.91 177.63 221.49 177.63Q219.08 177.63 217.41 179.25Q215.74 180.86 215.74 183.2Q215.74 185.54 217.41 187.15Q219.08 188.77 221.49 188.77ZM289.8 214.75V188.77H316.9V214.75ZM241.73 242.59Q249.89 244.82 255.18 244.26Q260.47 243.71 263.44 241.11Q266.41 238.51 267.53 234.52Q268.64 230.53 268.64 225.89V157.4L294.62 151.65V225.89Q294.62 235.72 290.45 241.94Q286.27 248.16 279.59 251.04Q272.91 253.91 265.58 253.73Q258.25 253.54 251.84 250.67Q245.44 247.79 241.73 242.59ZM309.47 214.75V188.77H336.94Q334.53 186.36 332.21 182.92Q329.89 179.49 327.29 175.03L339.54 151.28Q346.41 161.67 354.76 170.21Q363.11 178.75 371.09 183.76Q379.07 188.77 384.83 188.77H435.68L424.54 214.75ZM359.58 184.13Q365.71 183.2 368.49 180.42Q371.28 177.63 371.93 173.27Q372.58 168.91 372.58 163.53V72.03L398.56 66.27V159.07Q398.56 170.21 395.03 176.15Q391.51 182.09 386.03 184.31Q380.56 186.54 374.8 186.54Q370.35 186.54 365.99 185.71Q361.63 184.87 359.58 184.13ZM488.58 203.99Q487.46 208.07 482.73 211.13Q478 214.2 471.59 215.31Q465.19 216.42 459.16 215.03Q453.13 213.64 449.04 209.09Q444.96 204.54 444.96 196.19V72.03L470.94 66.27V196.19Q470.94 200.83 472.99 202.97Q475.03 205.1 478 205.56Q480.97 206.03 483.94 205.38Q486.91 204.73 488.58 203.99ZM532.01 110.44Q527.55 110.44 524.4 107.29Q521.24 104.13 521.24 99.68Q521.24 95.23 524.4 92.07Q527.55 88.92 532.01 88.92Q536.46 88.92 539.62 92.07Q542.77 95.23 542.77 99.68Q542.77 104.13 539.62 107.29Q536.46 110.44 532.01 110.44ZM532.01 142Q527.55 142 524.4 138.84Q521.24 135.69 521.24 131.23Q521.24 126.78 524.4 123.62Q527.55 120.47 532.01 120.47Q536.46 120.47 539.62 123.62Q542.77 126.78 542.77 131.23Q542.77 135.69 539.62 138.84Q536.46 142 532.01 142ZM544.81 214.75L556.88 188.77H593.44V214.75ZM572.28 214.75V177.63H580.45V214.75ZM554.46 147.01V128.82L580.45 118.24V135.69Q578.96 138.66 574.69 141.25Q570.43 143.85 565.04 145.43Q559.66 147.01 554.46 147.01ZM554.46 123.25V72.03L580.45 66.27V112.67ZM580.45 183.2L549.08 151.65Q551.49 151.65 555.95 151.37Q560.4 151.09 565.32 150.07Q570.24 149.05 574.42 146.92Q578.59 144.78 580.45 141.25ZM549.13 214.75Q540.45 214.75 533.26 210.48Q526.07 206.21 521.71 199.01Q517.34 191.81 517.34 183.25Q517.34 174.48 521.71 167.29Q526.07 160.1 533.31 155.88Q540.54 151.65 549.17 151.65Q557.8 151.65 564.86 155.92Q571.91 160.19 576.18 167.3Q580.45 174.41 580.45 183.2Q580.45 191.92 576.18 199.07Q571.91 206.21 564.86 210.48Q557.8 214.75 549.13 214.75ZM549.08 188.77Q551.49 188.77 552.98 187.15Q554.46 185.54 554.46 183.2Q554.46 180.86 552.98 179.25Q551.49 177.63 549.08 177.63Q546.66 177.63 545 179.25Q543.33 180.86 543.33 183.2Q543.33 185.54 545 187.15Q546.66 188.77 549.08 188.77ZM621.09 253.36Q616.64 253.36 613.48 250.2Q610.33 247.05 610.33 242.59Q610.33 238.14 613.48 234.98Q616.64 231.83 621.09 231.83Q625.55 231.83 628.7 234.98Q631.86 238.14 631.86 242.59Q631.86 247.05 628.7 250.2Q625.55 253.36 621.09 253.36ZM588.99 253.36Q584.53 253.36 581.38 250.2Q578.22 247.05 578.22 242.59Q578.22 238.14 581.38 234.98Q584.53 231.83 588.99 231.83Q593.44 231.83 596.6 234.98Q599.75 238.14 599.75 242.59Q599.75 247.05 596.6 250.2Q593.44 253.36 588.99 253.36ZM608.29 214.75V188.77H649.12V214.75ZM586.02 214.75V188.77H600.86V157.4L626.85 151.65V210.48Q626.85 212.71 624.99 213.64Q623.14 214.57 621.28 214.66Q619.42 214.75 619.42 214.75ZM663.97 214.75V188.77H704.8V214.75ZM641.7 214.75V188.77H656.54V72.03L682.53 66.27V210.48Q682.53 212.71 680.67 213.64Q678.82 214.57 676.96 214.66Q675.1 214.75 675.1 214.75ZM732.64 142Q728.19 142 725.03 138.84Q721.88 135.69 721.88 131.23Q721.88 126.78 725.03 123.62Q728.19 120.47 732.64 120.47Q737.09 120.47 740.25 123.62Q743.4 126.78 743.4 131.23Q743.4 135.69 740.25 138.84Q737.09 142 732.64 142ZM697.38 214.75V188.77H724.84Q722.43 186.36 720.11 182.92Q717.79 179.49 715.19 175.03L727.44 151.28Q734.31 161.67 742.66 170.21Q751.01 178.75 759 183.76Q766.98 188.77 772.73 188.77H823.58L812.45 214.75Z"/></svg>`;
+function intro() {
+  if (!tune.introTime || params.get('manual') === '1') return;
+  const el = h('div', { id: 'intro', 'aria-hidden': 'true', style: `--t:${tune.introTime}s`, html: INTRO_SVG });
+  const end = () => { removeEventListener('pointerdown', skip, true); el.remove(); };
+  const skip = e => {
+    if (!el.isConnected) return end();
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (!el.classList.contains('i-skip')) { el.classList.add('i-skip'); setTimeout(end, 200); }
+  };
+  addEventListener('pointerdown', skip, true);
+  setTimeout(end, tune.introTime * 1000);
+  document.body.append(el);
+}
+reset();
+go(params.get('scene') || 'title'); // after INTRO_SVG: the title screen draws the same inline lockup
+last = clock.now();
+intro();
+if (params.get('manual') === '1') drawFrame();
+else { requestAnimationFrame(frame); setInterval(timer, 50); }
+</script>
+</body>
+</html>
