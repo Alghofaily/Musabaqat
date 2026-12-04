@@ -9,7 +9,7 @@
 
 - [<img src="souq-al-marifa/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> سوق المعرفة](https://alghofaily.github.io/Musabaqat/souq-al-marifa/)
 - [<img src="waraqat-al-hazz/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> ورقات الحظ](https://alghofaily.github.io/Musabaqat/waraqat-al-hazz/)
-- [<img src="husun-al-marifa/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> حصون](https://alghofaily.github.io/Musabaqat/husun-al-marifa/)
+- [<img src="husun/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> حصون](https://alghofaily.github.io/Musabaqat/husun/)
 - [<img src="duroob/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> دروب](https://alghofaily.github.io/Musabaqat/duroob/)
 - [<img src="haql-al-alghaam/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> حقل الألغام](https://alghofaily.github.io/Musabaqat/haql-al-alghaam/)
 - [<img src="sira-al-muharibin/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> صراع المحاربين](https://alghofaily.github.io/Musabaqat/sira-al-muharibin/)
@@ -23,7 +23,7 @@
 |:---:|---|---|---|
 | <img src="souq-al-marifa/assets/favicon.svg" width="48" height="48" alt="شعار سوق المعرفة"> | سوق المعرفة | [`souq-al-marifa`](souq-al-marifa/) | مسابقة معلومات للفرق على شاشة تداول أسهم حية: الإجابة الصحيحة تكسب المال، والمال يُستثمر في السوق، والفريق الأغنى يفوز. |
 | <img src="waraqat-al-hazz/assets/favicon.svg" width="48" height="48" alt="شعار ورقات الحظ"> | ورقات الحظ | [`waraqat-al-hazz`](waraqat-al-hazz/) | مسابقة على طريقة البرامج التلفزيونية: اختر مستوى سؤالك، أجب صحيحاً، ثم اقلب ورقة حظ قد تربحك ألف درجة أو تضرب بها الفرق الأخرى. |
-| <img src="husun-al-marifa/assets/favicon.svg" width="48" height="48" alt="شعار حصون"> | حصون | [`husun-al-marifa`](husun-al-marifa/) | حرب معلومات للفرق على خريطة سداسية: الإجابة الصحيحة تكسب المال، والمال يشتري كتائب ومدافع وحصوناً، والمعارك تُحسم بأسئلة متتالية حتى تسقط العواصم. |
+| <img src="husun/assets/favicon.svg" width="48" height="48" alt="شعار حصون"> | حصون | [`husun`](husun/) | حرب معلومات للفرق على خريطة سداسية: الإجابة الصحيحة تكسب المال، والمال يشتري كتائب ومدافع وحصوناً، والمعارك تُحسم بأسئلة متتالية حتى تسقط العواصم. |
 | <img src="duroob/assets/favicon.svg" width="48" height="48" alt="شعار دروب"> | دروب | [`duroob`](duroob/) | سباق معلومات لفريقين إلى أربعة على لوحة بالحواجز: كل إجابة صحيحة تشتري حركة واحدة، خطوة نحو الحافة المقابلة أو حاجزاً في طريق المنافس، وكل عدّاء يعبر يكسب نقطة. |
 | <img src="haql-al-alghaam/assets/favicon.svg" width="48" height="48" alt="شعار حقل الألغام"> | حقل الألغام | [`haql-al-alghaam`](haql-al-alghaam/) | مسابقة معلومات للفرق على حقل ألغام: كل إجابة صحيحة تفتح مربعاً واحداً، فالمربع الآمن يكسب النقاط واللغم يخصمها وينفجر فيكشف ما حوله، والفريق صاحب أعلى رصيد يفوز. |
 | <img src="sira-al-muharibin/assets/favicon.svg" width="48" height="48" alt="شعار صراع المحاربين"> | صراع المحاربين | [`sira-al-muharibin`](sira-al-muharibin/) | مسابقة معلومات للفرق في ساحة قلعة: كل إجابة صحيحة تعطي الفريق حركة واحدة، هجوماً على منافس أو درعاً أو علاجاً لقلب، ومن خسر قلوبه كلها خرج، وآخر فريق يبقى يفوز. |

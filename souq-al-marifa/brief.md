@@ -48,7 +48,7 @@ Trades move prices (Ma3aliSahmuk's impact rule), so others' buys lift your holdi
 - [x] Twists (my pick): sector news (±8–25% to every company in a sector), dividend day (cash per share held), trading halt for that team
 - [x] CSV upload in the bank screen: Arabic column headers السؤال، الخيار 1 (الإجابة)، الخيار 2، الخيار 3، الخيار 4; one import button, then the host is asked to add to the existing questions or replace them; template download; bad rows reported by line
 - [x] Results podium (top 3) + standings; sounds with mute
-- [x] Host features (ported from husun-al-marifa, 2026-11-23): fixed question order with the question number on stage (`order.js`); host screens only in judge mode, either a window on the laptop (`presenter.html`) or an answer key on the host's phone by QR (`key.html`, `pack.js`, `vendor/qrcode.js`); «أسئلتي أنا» own-questions mode; the hold-to-peek answer is removed; a game in progress survives a refresh («متابعة اللعبة السابقة»); the stage fills any screen shape, with a portrait layout; trade buttons show the total and the shortfall
+- [x] Host features (ported from husun, 2026-11-23): fixed question order with the question number on stage (`order.js`); host screens only in judge mode, either a window on the laptop (`presenter.html`) or an answer key on the host's phone by QR (`key.html`, `pack.js`, `vendor/qrcode.js`); «أسئلتي أنا» own-questions mode; the hold-to-peek answer is removed; a game in progress survives a refresh («متابعة اللعبة السابقة»); the stage fills any screen shape, with a portrait layout; trade buttons show the total and the shortfall
 - [x] Logo intro on load, the Musabaqat family link (title and results screens), undo after a verdict or a deleted question
 
 ## Your systems

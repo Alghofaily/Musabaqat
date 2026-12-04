@@ -1,7 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Question: is a quiz that decides who takes land more tense than plain points?
 // Date: 2026-11-22
-// Checks the host's answer key packing. Run: node --test prototypes/husun-al-marifa/pack.test.js
+// Checks the host's answer key packing. Run: node --test prototypes/husun/pack.test.js
 const test = require('node:test');
 const assert = require('node:assert');
 const K = require('./pack.js');

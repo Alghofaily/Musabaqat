@@ -1,7 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Question: is a quiz that decides who takes land more tense than plain points?
 // Date: 2026-11-19
-// Checks the war's rules. Run: node --test prototypes/husun-al-marifa/rules.test.js
+// Checks the war's rules. Run: node --test prototypes/husun/rules.test.js
 const test = require('node:test');
 const assert = require('node:assert');
 const R = require('./rules.js');

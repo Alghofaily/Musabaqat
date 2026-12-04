@@ -1752,7 +1752,7 @@ function timer() { if (document.visibilityState === 'visible' && clock.now() - l
 // answers in its #hash (pack.js), as many as fit the biggest code allowed; "done scanning" resumes.
 // Running from a flash drive (file://), the code points at the published key.html; ?keybase= overrides.
 const KEY_PAGE = params.get('keybase') || (location.protocol.startsWith('http') ? new URL('key.html', location.href).href
-  : 'https://alghofaily.github.io/Musabaqat/husun-al-marifa/key.html');
+  : 'https://alghofaily.github.io/Musabaqat/husun/key.html');
 let keyBuilt = null; // { from, count, svg } for the key screen now up
 function keyRows(from, count) { // the questions the game will ask from position `from`, in its order (rules.js questionOrder)
   return R.questionOrder(bank.length, state.seed0, from, count).map((bi, i) =>

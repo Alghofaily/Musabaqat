@@ -1,7 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Question: is a quiz that decides who takes land more tense than plain points?
 // Date: 2026-11-19
-// Checks the question-file reader. Run: node --test prototypes/husun-al-marifa/csv.test.js
+// Checks the question-file reader. Run: node --test prototypes/husun/csv.test.js
 const test = require('node:test');
 const assert = require('node:assert');
 const { questionsFromCSV, splitCSV, TEMPLATE } = require('./csv.js');

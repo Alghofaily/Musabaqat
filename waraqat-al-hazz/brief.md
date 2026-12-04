@@ -50,7 +50,7 @@ Harder levels pay four times the easy ones, but a wrong answer earns nothing and
 - [x] Podium and standings; sounds with mute
 - [x] Logo intro on load, the Musabaqat family link (title and results screens), undo after a verdict or a deleted question
 - [x] Arabic README, and a row in the games repo's main README
-- [x] Host features (ported from husun-al-marifa, 2026-11-23): fixed question order, one deck per level, with the question number in its level on stage (`order.js`); host screens only in judge mode, either a window on the laptop (`presenter.html`) or an answer key on the host's phone by QR with a block per level (`key.html`, `pack.js`, `vendor/qrcode.js`); «أسئلتي أنا» own-questions mode (the level still sets the points); the hold-to-peek answer is removed; a game in progress survives a refresh («متابعة اللعبة السابقة»); the stage fills any screen shape, with a portrait layout
+- [x] Host features (ported from husun, 2026-11-23): fixed question order, one deck per level, with the question number in its level on stage (`order.js`); host screens only in judge mode, either a window on the laptop (`presenter.html`) or an answer key on the host's phone by QR with a block per level (`key.html`, `pack.js`, `vendor/qrcode.js`); «أسئلتي أنا» own-questions mode (the level still sets the points); the hold-to-peek answer is removed; a game in progress survives a refresh («متابعة اللعبة السابقة»); the stage fills any screen shape, with a portrait layout
 
 ## Your systems
 - luck cards · in the slice
