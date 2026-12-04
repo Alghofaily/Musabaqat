@@ -1,4 +1,4 @@
-# حصون المعرفة — Logo Guidelines
+# حصون — Logo Guidelines
 
 ## 1. The logo
 - **Idea:** an open book whose page tops are battlements. Knowledge is the wall: حصون (fortresses) + المعرفة (knowledge).

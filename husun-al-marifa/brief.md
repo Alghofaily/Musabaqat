@@ -1,4 +1,4 @@
-# Game Brief: حصون المعرفة
+# Game Brief: حصون
 
 ## In your words
 there is a folder called M3arik, that folder has a quiz game … I want to recreate the game using HTML, same as we did with the other quiz games

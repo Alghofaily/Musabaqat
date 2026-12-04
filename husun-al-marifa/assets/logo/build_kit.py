@@ -1,4 +1,4 @@
-"""Generate the Book Wall (حصون المعرفة) master SVGs into kit/masters/.
+"""Generate the Book Wall (حصون) master SVGs into kit/masters/.
 usage: build_kit.py name.json outdir"""
 import json, math, os, sys
 
@@ -7,7 +7,7 @@ out = sys.argv[2]
 os.makedirs(out, exist_ok=True)
 
 NAVY, BRASS, BRASS_DK, PARCH = "#0e1624", "#c9a24a", "#8a6a22", "#f4ecd8"
-TITLE = "حصون المعرفة"
+TITLE = "حصون"
 
 
 def pages(x0, x1, top, notch, outer_bottom, merlons):
