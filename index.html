@@ -29,17 +29,17 @@ document.documentElement.dataset.theme = (() => { try { return localStorage.getI
 :root {
   /* light theme */
   --bg: #fbfaf6; --surface: #fff; --surface-2: #f3f1ea; --line: #e4dfd2; --ink: #0b1220; --muted: #4a5568;
-  --green: #077a4f; --gold: #8a5e00; --blue: #2c56a8; --copper: #9a5c14; --olive: #5c6a12; --carnelian: #b8283a; --honey: #a14f00; --cobalt: #0a6b80;  /* game colours as text, each ≥4.5:1 on paper and surface-2 */
+  --green: #077a4f; --gold: #8a5e00; --blue: #2c56a8; --copper: #9a5c14; --olive: #5c6a12; --carnelian: #b8283a; --honey: #a14f00; --cobalt: #0a6b80; --teal: #13756f;  /* game colours as text, each ≥4.5:1 on paper and surface-2 */
   --beam: #f6c34322; --beam-2: #4f7fd81c; --floor: #0b122010; --head: #fbfaf6d9;
   --lift: 0 14px 28px -16px #0b122040;                            /* one neutral elevation for raised things */
   --lit: 13%;                                                     /* how strong a game's beam is; paper needs less */
   color-scheme: light;
   /* both themes */
-  --on: #0b1220; --fill-green: #16c784; --fill-gold: #f6c343; --fill-blue: #4f7fd8; --fill-copper: #d9822b; --fill-olive: #a8b83c; --fill-carnelian: #d9475a; --fill-honey: #e8962e; --fill-cobalt: #2fb5cf;
+  --on: #0b1220; --fill-green: #16c784; --fill-gold: #f6c343; --fill-blue: #4f7fd8; --fill-copper: #d9822b; --fill-olive: #a8b83c; --fill-carnelian: #d9475a; --fill-honey: #e8962e; --fill-cobalt: #2fb5cf; --fill-teal: #43c2b6;
 }
 :root[data-theme=dark] {
   --bg: #0b1220; --surface: #121b2d; --surface-2: #1a2540; --line: #24304a; --ink: #f7f3ea; --muted: #a9b2c3;
-  --green: #16c784; --gold: #f6c343; --blue: #7ea2e8; --copper: #e9954a; --olive: #c3d15c; --carnelian: #ef7a8a; --honey: #f2a33a; --cobalt: #4cc4dc;
+  --green: #16c784; --gold: #f6c343; --blue: #7ea2e8; --copper: #e9954a; --olive: #c3d15c; --carnelian: #ef7a8a; --honey: #f2a33a; --cobalt: #4cc4dc; --teal: #43c2b6;
   --beam: #f6c34326; --beam-2: #7ea2e81f; --floor: #4f7fd826; --head: #0b1220d9;
   --lift: 0 14px 28px -16px #000c;
   --lit: 26%;
@@ -56,6 +56,7 @@ document.documentElement.dataset.theme = (() => { try { return localStorage.getI
 .carnelian { --c: var(--carnelian); --fill: var(--fill-carnelian); }
 .honey { --c: var(--honey); --fill: var(--fill-honey); }
 .cobalt { --c: var(--cobalt); --fill: var(--fill-cobalt); }
+.teal { --c: var(--teal); --fill: var(--fill-teal); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: Plex, system-ui, sans-serif; font-size: 17px; line-height: 1.75; }
@@ -108,6 +109,7 @@ header nav a:hover { color: var(--ink); }
 .lineup a { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 44px; height: 100%; padding: 16px 12px 14px; border-radius: 18px;
   text-decoration: none; background: var(--surface); border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
 .lineup a:hover { transform: translateY(-3px); border-color: var(--c); }
+.lineup li:last-child:nth-child(4n+1) { grid-column: 1 / -1; justify-self: center; width: 200px; } /* a lone last game sits in the middle */
 .lineup img { width: 44px; height: 44px; border-radius: 11px; margin-bottom: 6px; }
 .lineup b { font: 700 20px/1.35 Kufi, Plex, sans-serif; color: var(--c); }
 .lineup span { font-size: 14px; color: var(--muted); line-height: 1.5; }
@@ -125,13 +127,13 @@ section { scroll-margin-top: 84px; padding: 72px 0; }
 .compare .row { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .compare .row:last-child { border-bottom: 0; }
 .compare h3 { font-size: 17px; color: var(--muted); }
-.scale { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); text-align: center; }
+.scale { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); text-align: center; }
 .scale::before { content: ""; position: absolute; top: 9px; inset-inline: 12%; border-top: 2px dashed var(--line); }
 .scale li { position: relative; font-size: 15px; line-height: 1.4; color: var(--c); }
 .scale li::before { content: ""; display: block; width: 14px; height: 14px; margin: 2px auto 8px; background: var(--fill); transform: rotate(45deg); }
 .scale small { display: block; color: var(--muted); font-size: 13px; }
 .compare .ends { grid-column: 2; display: flex; justify-content: space-between; margin: -6px 0 0; font-size: 13px; color: var(--muted); }
-.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); text-align: center; }
+.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); text-align: center; }
 .wins b { display: block; color: var(--c); font-weight: 500; }
 
 /* Games: each one an on-air moment, its screenshot lit by a beam in its own colour */
@@ -380,8 +382,8 @@ const intro = (() => {
       <img class="mark only-light" src="brand/masters/symbol-light.svg" alt="">
       <span class="on-air">ألعاب مسابقات للفرق</span>
       <h1>جاهزين <span>للمسابقة؟</span></h1>
-      <p class="lead">ثماني مسابقات معلومات لفريقين أو أكثر، تُعرض على البروجكتر ويديرها المقدّم من لابتوب واحد. افتحوا اللعبة في المتصفح وابدؤوا، بلا تثبيت ولا حسابات.</p>
-      <ul class="lineup" aria-label="الألعاب الثماني">
+      <p class="lead">تسع مسابقات معلومات لفريقين أو أكثر، تُعرض على البروجكتر ويديرها المقدّم من لابتوب واحد. افتحوا اللعبة في المتصفح وابدؤوا، بلا تثبيت ولا حسابات.</p>
+      <ul class="lineup" aria-label="الألعاب التسع">
         <li><a class="green" href="#souq"><img src="souq-al-marifa/assets/favicon.svg" alt=""><b>سوق المعرفة</b><span>٣٠–٦٠ دقيقة</span><span>متوسطة</span></a></li>
         <li><a class="gold" href="#waraqa"><img src="waraqat-al-hazz/assets/favicon.svg" alt=""><b>ورقات الحظ</b><span>٢٠–٤٠ دقيقة</span><span>سهلة</span></a></li>
         <li><a class="blue" href="#husun"><img src="husun/assets/favicon.svg" alt=""><b>حصون</b><span>٤٥–٧٥ دقيقة</span><span>متقدمة</span></a></li>
@@ -390,6 +392,7 @@ const intro = (() => {
         <li><a class="carnelian" href="#sira"><img src="sira-al-muharibin/assets/favicon.svg" alt=""><b>صراع المحاربين</b><span>٢٠–٤٥ دقيقة</span><span>سهلة</span></a></li>
         <li><a class="honey" href="#khaliya"><img src="khaliyat-al-huroof/assets/favicon.svg" alt=""><b>خلية الحروف</b><span>٢٠–٤٥ دقيقة</span><span>سهلة</span></a></li>
         <li><a class="cobalt" href="#tadafu"><img src="tadafu/assets/favicon.svg" alt=""><b>تدافُع</b><span>٣٠–٦٠ دقيقة</span><span>متوسطة</span></a></li>
+        <li><a class="teal" href="#ruqaa"><img src="ruqaa/assets/favicon.svg" alt=""><b>رُقعة</b><span>٢٠–٤٥ دقيقة</span><span>سهلة</span></a></li>
       </ul>
       <p class="hero-more">أول مرة؟ <a href="#how">هكذا تجهّزون المسابقة في دقيقة</a></p>
     </div>
@@ -399,12 +402,13 @@ const intro = (() => {
     <div class="wrap">
       <div class="title"><h2>اختاروا لعبة الليلة</h2><p>كلها مسابقات معلومات، ولكل واحدة إيقاعها وطريقتها في الفوز.</p></div>
 
-      <div class="compare" role="group" aria-label="مقارنة سريعة بين الألعاب الثماني">
+      <div class="compare" role="group" aria-label="مقارنة سريعة بين الألعاب التسع">
         <div class="row">
           <h3>الإيقاع</h3>
           <ol class="scale" aria-label="من الأهدأ إلى الأصخب">
             <li class="green">سوق المعرفة<small>حسابات وصفقات</small></li>
             <li class="copper">دروب<small>سباق وحواجز</small></li>
+            <li class="teal">رُقعة<small>ختم وامتداد</small></li>
             <li class="blue">حصون<small>توتر المعارك</small></li>
             <li class="carnelian">صراع المحاربين<small>هجوم ودفاع</small></li>
             <li class="cobalt">تدافُع<small>دفع وسقوط</small></li>
@@ -422,6 +426,7 @@ const intro = (() => {
             <li class="copper">دروب<small>٢٠–٤٥ دقيقة</small></li>
             <li class="carnelian">صراع المحاربين<small>٢٠–٤٥ دقيقة</small></li>
             <li class="honey">خلية الحروف<small>٢٠–٤٥ دقيقة</small></li>
+            <li class="teal">رُقعة<small>٢٠–٤٥ دقيقة</small></li>
             <li class="green">سوق المعرفة<small>٣٠–٦٠ دقيقة</small></li>
             <li class="cobalt">تدافُع<small>٣٠–٦٠ دقيقة</small></li>
             <li class="blue">حصون<small>٤٥–٧٥ دقيقة</small></li>
@@ -435,6 +440,7 @@ const intro = (() => {
             <li class="olive">حقل الألغام<small>سهلة</small></li>
             <li class="carnelian">صراع المحاربين<small>سهلة</small></li>
             <li class="honey">خلية الحروف<small>سهلة</small></li>
+            <li class="teal">رُقعة<small>سهلة</small></li>
             <li class="green">سوق المعرفة<small>متوسطة</small></li>
             <li class="copper">دروب<small>متوسطة</small></li>
             <li class="cobalt">تدافُع<small>متوسطة</small></li>
@@ -453,6 +459,7 @@ const intro = (() => {
             <li class="carnelian"><b>صراع المحاربين</b> آخر فريق يبقى، ومن خسر قلوبه كلها خرج</li>
             <li class="honey"><b>خلية الحروف</b> أول من يصل جانبيه بسلسلة من خلاياه يفوز بالجولة، والجولات تحسم المباراة</li>
             <li class="cobalt"><b>تدافُع</b> أكثر إخراجاً لكرات الخصوم من الهضبة، والملك بثلاث</li>
+            <li class="teal"><b>رُقعة</b> أكثر المربعات حين ينتهي الوقت</li>
           </ul>
         </div>
       </div>
@@ -632,6 +639,28 @@ const intro = (() => {
           </details>
         </div>
       </article>
+
+      <article class="show teal" id="ruqaa">
+        <figure class="screen"><img src="screens/ruqaa.png" width="1280" height="720" loading="lazy" alt="لقطة من رُقعة: لوحة عشرة في عشرة من مربعات الخزف، كثير منها بألوان أربعة فرق وعليها أختام دائرية، وختم قادم يظهر بالأزرق قبل وضعه"></figure>
+        <div class="info">
+          <div class="ep"><img src="ruqaa/assets/favicon.svg" alt="">ختم وامتداد</div>
+          <h3>رُقعة</h3>
+          <p class="desc">مسابقة معلومات على رقعة من مربعات الخزف: كل إجابة صحيحة تعطي الفريق ختماً على مربع فارغ، فيتلوّن المربع وجيرانه الأربعة بلونه، حتى لو كانت لفريق آخر. ومن يملك أكثر المربعات حين ينتهي الوقت يفوز.</p>
+          <ul class="tags"><li>٢٠–٤٥ دقيقة تقريباً</li><li>سهلة</li><li>مربعات ذهبية</li></ul>
+          <p class="bank">٢٬٦٠٢ سؤال جاهز في ثلاثة عشر تصنيفاً، من فريقين إلى ستة فرق. <a href="templates/questions-template.csv" download="أسئلتي.csv">نزّلوا قالب الأسئلة</a></p>
+          <a class="btn play" href="ruqaa/">ابدؤوا اللعب
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <p class="phone-note">صُمّمت للعرض من لابتوب موصول بشاشة كبيرة، وشاشة الجوال تضيق بها.</p>
+          <details class="how"><summary>كيف تُلعب؟</summary>
+            <ol>
+              <li>يُطرح السؤال على الفريق صاحب الدور.</li>
+              <li>الإجابة الصحيحة تعطيه ختماً على مربع فارغ من اللوحة.</li>
+              <li>يتلوّن المربع والمربعات الأربعة المجاورة له بلون الفريق، ولو كانت لفريق آخر.</li>
+              <li>حين ينتهي الوقت يفوز الفريق صاحب أكثر المربعات.</li>
+            </ol>
+          </details>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -686,7 +715,7 @@ const intro = (() => {
         <div>
           <a class="btn gold" href="https://github.com/Alghofaily/Musabaqat/archive/refs/heads/main.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>نزّلوا كل الألعاب</a>
-          <small>ملف ZIP بحجم ١٠ ميغابايت تقريباً. فيه المستودع كاملاً: الألعاب الثماني كل واحدة في مجلدها، مع ملفات الشعار وهذه الصفحة.</small>
+          <small>ملف ZIP بحجم ١٠ ميغابايت تقريباً. فيه المستودع كاملاً: الألعاب التسع كل واحدة في مجلدها، مع ملفات الشعار وهذه الصفحة.</small>
         </div>
       </div>
     </div>
@@ -721,6 +750,7 @@ const intro = (() => {
         <li><a class="carnelian" href="sira-al-muharibin/"><img src="sira-al-muharibin/assets/favicon.svg" alt=""><b>صراع المحاربين</b><span>ابدؤوا اللعب</span></a></li>
         <li><a class="honey" href="khaliyat-al-huroof/"><img src="khaliyat-al-huroof/assets/favicon.svg" alt=""><b>خلية الحروف</b><span>ابدؤوا اللعب</span></a></li>
         <li><a class="cobalt" href="tadafu/"><img src="tadafu/assets/favicon.svg" alt=""><b>تدافُع</b><span>ابدؤوا اللعب</span></a></li>
+        <li><a class="teal" href="ruqaa/"><img src="ruqaa/assets/favicon.svg" alt=""><b>رُقعة</b><span>ابدؤوا اللعب</span></a></li>
       </ul>
       <p class="phone-note">صُمّمت للعرض من لابتوب موصول بشاشة كبيرة، وشاشة الجوال تضيق بها.</p>
     </div>
