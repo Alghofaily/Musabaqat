@@ -1030,7 +1030,7 @@ function renderTeams() {
 const HELP = [
   ['الهدف', 'حقل مربعات مخفي فيه ألغام. كل فريق يجيب عن الأسئلة، ومن يجيب صحيحاً يفتح مربعاً واحداً. أعلى نقاط عند نهاية المسابقة يفوز، وقد تنزل النقاط تحت الصفر.'],
   ['المربع الآمن', 'يعطي الفريق نقاطاً، ويظهر فيه رقم هو عدد الألغام في المربعات الثمانية حوله، وتُرفع عليه راية بلون الفريق الذي فتحه. الصفر يُترك فارغاً ويفتح مربعه وحده فقط.'],
-  ['اللغم', 'يخصم نقاطاً كاملة حتى لو نزل الفريق تحت الصفر، ثم ينفجر فيفتح من حوله عدداً من المربعات المغلقة (٢ أو ٤ أو ٨). المربعات التي فتحها الانفجار لا تعطي نقاطاً لأحد، لكن أرقامها تدل الجميع.'],
+  ['اللغم', 'يخصم نقاطاً كاملة حتى لو نزل الفريق تحت الصفر، ثم ينفجر فيفتح من حوله عدداً من المربعات المغلقة (2 أو 4 أو 8). المربعات التي فتحها الانفجار لا تعطي نقاطاً لأحد، لكن أرقامها تدل الجميع.'],
   ['الإجابة الخاطئة', 'يمرّ الدور بلا مربع. في «الأسرع» يظهر السؤال للجميع ويختار المقدّم الفريق الذي أجاب أولاً.'],
   ['حقل جديد', 'حين تُفتح كل المربعات الآمنة يُطهَّر الحقل وتنكشف الألغام الباقية: في نهاية «عند تطهير الحقل» تنتهي المسابقة، وفي الأنواع الأخرى يُجهَّز حقل جديد وتبقى النقاط.'],
   ['أدوات المقدّم', 'من ⋯ في الأعلى: تعديل النقاط يدوياً، سجل التغييرات، إخفاء النقاط (H)، إيقاف مؤقت (P)، كتم الصوت (M). زر «تراجع» (Z) يلغي آخر حكم أو مربع.'],
@@ -1298,20 +1298,20 @@ const scenes = {
       if (!state.final) { state.final = R.ranking(state.g); }
       const g = state.g, f = state.final.slice().sort((a, b) => a.place - b.place || a.team - b.team);
       const tied = r => f.filter(e => e.place === r).length > 1;
-      const places = [...new Set(f.map(e => e.place))].filter(r => r <= 3);
+      const places = [...new Set(f.map(e => e.place))].slice(0, 3); // the podium's three steps are the top three distinct places (a tie for 2nd makes the next one 4th)
       const flat = f.every(e => e.score === f[0].score) && f[0].score <= 0; // everyone level and nobody ahead of zero: no winner to crown (like a 0 to 0 game)
       const heights = { 1: 120, 2: 90, 3: 66 }, medal = flat ? { 1: 'var(--line)', 2: 'var(--line)', 3: 'var(--line)' } : { 1: 'var(--accent)', 2: 'var(--silver)', 3: '#b8733a' };
       const steps = {};
-      for (const r of places) {
+      places.forEach((r, i) => { const slot = i + 1; // slot: the step's height and medal; r: the place shown
         const who = f.filter(e => e.place === r), tied1 = f.filter(e => e.place === 1).length > 1;
         const w1 = tied1 ? 320 : 240, wd = Math.min(who.length > 1 ? 260 : 190, w1), stepW = r === 1 ? w1 : wd; // a tied step is never wider than the winner's
-        steps[r] = h('div', { class: 'pod', 'data-place': String(r), style: `display:flex;flex-direction:column;align-items:center;gap:4px;width:${stepW}px` },
+        steps[slot] = h('div', { class: 'pod', 'data-place': String(r), style: `display:flex;flex-direction:column;align-items:center;gap:4px;width:${stepW}px` },
           h('div', { style: `display:grid;grid-template-columns:repeat(${who.length > 3 ? 2 : 1}, minmax(0, 1fr));gap:4px 12px;align-items:end;justify-items:center;width:100%` }, ...who.map(e => h('div', { style: `display:flex;${who.length > 1 ? 'flex-direction:row;gap:8px;' : 'flex-direction:column;gap:4px;'}align-items:center;max-width:100%;min-width:0` },
             badge(e.team, who.length > 1 ? 30 : r === 1 ? 46 : 38), h('b', { style: `font-size:${r === 1 && who.length === 1 ? 21 : 17}px;line-height:1.25;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:0` }, T(e.team))))),
           h('span', { class: who[0].score < 0 ? 'neg' : '', style: 'font-weight:bold;font-size:19px;line-height:1.35' }, ptCount(who[0].score)),
-          h('div', { style: `width:100%;height:${heights[r]}px;border-radius:10px 10px 0 0;background:linear-gradient(${medal[r]}, color-mix(in srgb, ${medal[r]} 65%, transparent));display:grid;place-items:center;font-size:48px;font-weight:bold;color:${flat ? 'var(--muted)' : 'var(--night)'}` },
+          h('div', { style: `width:100%;height:${heights[slot]}px;border-radius:10px 10px 0 0;background:linear-gradient(${medal[slot]}, color-mix(in srgb, ${medal[slot]} 65%, transparent));display:grid;place-items:center;font-size:48px;font-weight:bold;color:${flat ? 'var(--muted)' : 'var(--night)'}` },
             h('span', { style: 'display:flex;align-items:center;gap:10px' }, N(r), who.length > 1 ? h('span', { style: 'font-size:20px' }, 'تعادل') : null)));
-      }
+      });
       const top = f.filter(e => e.place === 1).map(e => T(e.team));
       const line = flat ? (f[0].score === 0 ? 'انتهت المسابقة بلا نقاط' : 'تعادل الجميع') : top.length > 1 ? 'تعادل: ' + top.slice(0, -1).join('، ') + ' و' + top[top.length - 1] : 'الفائز: ' + top[0];
       const headline = h('div', { class: 'winner', style: 'font-size:30px;height:64px' }, 'النتائج النهائية');
@@ -1335,7 +1335,7 @@ const scenes = {
         table.style.visibility = 'visible'; if (!flat) sfx.win();
         if (!quiet && !flat) confetti = Array.from({ length: CHEAP ? 0 : 120 }, () => ({ x: vrng() * W, y: -vrng() * H, v: 60 + vrng() * 90, s: 5 + vrng() * 5, c: vrng() < 0.3 ? '#ef6a2e' : TEAM_HEX[(vrng() * state.n) | 0], a: vrng() * 6, w: 1 + vrng() * 3 }));
       };
-      res = { t: 0, n: 0, queue: places.slice().reverse().map(r => () => { steps[r].classList.add('in'); if (r === 1) finale(); else sfx.good(); }) };
+      res = { t: 0, n: 0, queue: places.map((r, i) => i + 1).reverse().map(n => () => { steps[n].classList.add('in'); if (n === 1) finale(); else sfx.good(); }) };
       if (quiet) { res.queue.forEach(fn => fn()); res.queue = []; }
     },
     update(dt) {
