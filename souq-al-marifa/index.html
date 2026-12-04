@@ -1227,18 +1227,18 @@ const scenes = {
       const all = state.final.map(e => e.worth);
       const f = state.final.map(e => ({ ...e, rank: rankOf(e.worth, all) })).sort((a, b) => a.rank - b.rank || a.i - b.i);
       const tied = r => f.filter(e => e.rank === r).length > 1;
-      const places = [...new Set(f.map(e => e.rank))].filter(r => r <= 3); // ascending: 1, then 2 or 3
+      const places = [...new Set(f.map(e => e.rank))].slice(0, 3); // the podium's three steps are the top three distinct places (a tie for 2nd makes the next one 4th) // ascending: 1, then 2 or 3
       const heights = { 1: 140, 2: 105, 3: 78 }, medal = { 1: '#e0a100', 2: '#94a3b8', 3: '#b8733a' };
       const steps = {};
-      for (const r of places) {
+      places.forEach((r, i) => { const slot = i + 1; // slot: the step's height and medal; r: the place shown
         const who = f.filter(e => e.rank === r);
-        steps[r] = h('div', { class: 'pod', style: `display:flex;flex-direction:column;align-items:center;gap:6px;width:${Math.max(210, who.length * 150)}px` },
+        steps[slot] = h('div', { class: 'pod', style: `display:flex;flex-direction:column;align-items:center;gap:6px;width:${Math.max(210, who.length * 150)}px` },
           h('div', { style: 'display:flex;gap:14px;align-items:flex-end' }, ...who.map(e => h('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:4px;max-width:200px' },
             shield(e.i, r === 1 ? 50 : 40), h('b', { style: `font-size:${r === 1 ? 22 : 18}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%` }, state.names[e.i])))),
           h('span', { class: 'num', style: 'font-weight:bold;font-size:18px' }, fmt(who[0].worth)),
-          h('div', { style: `width:100%;height:${heights[r]}px;border-radius:10px 10px 0 0;background:linear-gradient(${medal[r]}, ${medal[r]}aa);display:grid;place-items:center;font-size:54px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #0006` },
+          h('div', { style: `width:100%;height:${heights[slot]}px;border-radius:10px 10px 0 0;background:linear-gradient(${medal[slot]}, ${medal[slot]}aa);display:grid;place-items:center;font-size:54px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #0006` },
             h('span', { style: 'display:flex;align-items:center;gap:10px' }, N(r), who.length > 1 ? h('span', { style: 'font-size:20px' }, 'تعادل') : null)));
-      }
+      });
       const top = f.filter(e => e.rank === 1).map(e => state.names[e.i]);
       const line = top.length > 1 ? 'تعادل: ' + top.slice(0, -1).join('، ') + ' و' + top[top.length - 1] : 'الفائز: ' + top[0];
       const headline = h('div', { class: 'winner', style: 'font-size:32px' }, 'النتائج النهائية');
@@ -1262,7 +1262,7 @@ const scenes = {
         if (!still) confetti = Array.from({ length: CHEAP ? 0 : 120 }, () => ({ x: vrng() * W, y: -vrng() * H, v: 60 + vrng() * 90, s: 5 + vrng() * 5, c: vrng() < 0.3 ? '#e0a100' : TEAM_COLORS[(vrng() * state.n) | 0], a: vrng() * 6, w: 1 + vrng() * 3 }));
       };
       // the podium fills from the lowest place up; tune.revealStep seconds apart, all at once for reduced motion
-      res = { t: 0, n: 0, queue: places.slice().reverse().map(r => () => { steps[r].classList.add('in'); if (r === 1) finale(); else sfx.cash(); }) };
+      res = { t: 0, n: 0, queue: places.map((r, i) => i + 1).reverse().map(n => () => { steps[n].classList.add('in'); if (n === 1) finale(); else sfx.cash(); }) };
       if (still) { res.queue.forEach(fn => fn()); res.queue = []; }
     },
     update(dt) {
