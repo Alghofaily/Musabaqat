@@ -906,7 +906,8 @@ function duelInfo() { // { title, sub } for the bar over the pitch
   const rost = d.lines.map((ln, s) => { const names = (state.ros[teamOf(s)][R.LINES.indexOf(ln)] || '').trim(); return names ? `${LINE_NAMES[ln]} ${TN(s)}: ${names}` : ''; }).filter(Boolean).join(' · ');
   if (d.kind === 'mid') return { title: 'الوسط ضد الوسط', sub: rost || `${TN(0)} ضد ${TN(1)}` };
   if (d.kind === 'attack') return { title: `هجوم ${TN(a)} ضد دفاع ${TN(1 - a)}`, sub: rost };
-  return { title: `${d.kind === 'penalty' ? 'ركلة جزاء' : 'تسديدة'}: مهاجم من ${TN(a)} ضد حارس ${TN(1 - a)}`, sub: ['يختار الهجوم لاعبًا واحدًا يسدّد', rost].filter(Boolean).join(' · ') };
+  if (d.kind === 'penalty') return { title: `ركلة جزاء: لاعب من ${TN(a)} ضد حارس ${TN(1 - a)}`, sub: 'لا يسدّد لاعب مرتين حتى يسدّد كل لاعبي فريقه، والحارس معهم' }; // any player, the keeper included; the host keeps the turns
+  return { title: `تسديدة: مهاجم من ${TN(a)} ضد حارس ${TN(1 - a)}`, sub: ['يختار الهجوم لاعبًا واحدًا يسدّد', rost].filter(Boolean).join(' · ') };
 }
 function renderArena() {
   const g = state.g, m = g.m, p = state.phase;
@@ -915,7 +916,7 @@ function renderArena() {
   if (!m) { refs.bd.hidden = true; return; }
   refs.bd.hidden = false;
   const info = duelInfo(), showPens = m.phase === 'penalties' || m.pens[0].length;
-  const L = leftSide(), d = R.duel(g), chip = (s, side) => h('b', { class: 'pside ' + side, style: `--c:${TC(s)}` }, TN(s), p === 'half' || p === 'matchover' ? '' : ` · ${LINE_NAMES[d.lines[s]]}`);
+  const L = leftSide(), d = R.duel(g), chip = (s, side) => h('b', { class: 'pside ' + side, style: `--c:${TC(s)}` }, TN(s), p === 'half' || p === 'matchover' ? '' : ` · ${d.shooter && d.lines[s] === 'att' ? (d.kind === 'penalty' ? 'المسدّد' : 'المهاجم') : LINE_NAMES[d.lines[s]]}`);
   const wrap = h('div', { class: 'bsvg' }, pitchHost(), chip(L, 'l'), chip(1 - L, 'r'));
   refs.field.replaceChildren(...[h('div', { class: 'dtitle', id: 'dtitle' }, h('b', {}, info.title), info.sub ? h('span', {}, info.sub) : null), showPens ? pensHtml() : null, wrap].filter(Boolean));
   {
@@ -934,7 +935,7 @@ const HELP = [
   ['verdict', 'حكم المقدّم', 'يضغط المقدّم الفريق الذي أجاب أولًا إجابة صحيحة. وإن لم يُجب أحد فيضغط «لا أحد» ويُطرح سؤال آخر في المواجهة نفسها.'],
   ['flow', 'من الوسط إلى المرمى', 'تبدأ الكرة في الوسط: يفوز بالمواجهة فريق يهاجم، فتتقدّم الكرة إلى نصف خصمه، ويواجه هجومه دفاع الخصم. إن تجاوزه صارت تسديدة: يختار الهجوم لاعبًا واحدًا يواجه حارس الخصم. وإن أجاب المدافعون أو الحارس أولًا عادت الكرة إلى الوسط.'],
   ['goal', 'الهدف والنهاية', 'التسديد الصحيح هدف، وبعده تعود الكرة إلى الوسط. تنتهي المباراة بانتهاء وقت الشوطين، أو حين يبلغ فريق عدد الأهداف المحدّد، وفي الشوط الثاني تتبدّل الجهات. وإن انتهت بالتعادل فقد تُلعب ركلات الجزاء.'],
-  ['league', 'ركلات الجزاء والدوري', 'في ركلات الجزاء يواجه مهاجم واحد من كل فريق حارس الآخر بالتناوب، خمس ركلات لكل فريق ثم ركلات حاسمة. ومن ثلاثة فرق إلى ستة تلعب الفرق دوريًا من دور واحد: ثلاث نقاط للفوز ونقطة للتعادل، وقد يلعب الأول والثاني نهائيًا.'],
+  ['league', 'ركلات الجزاء والدوري', 'في ركلات الجزاء يسدّد لاعب واحد من كل فريق على حارس الآخر بالتناوب، ولا يسدّد لاعب مرتين حتى يسدّد كل لاعبي فريقه، والحارس معهم. خمس ركلات لكل فريق ثم ركلات حاسمة. ومن ثلاثة فرق إلى ستة تلعب الفرق دوريًا من دور واحد: ثلاث نقاط للفوز ونقطة للتعادل، وقد يلعب الأول والثاني نهائيًا.'],
 ];
 const helpSteps = () => HELP;
 // the how-to-play scenes: one looping motion graphic per step, drawn from the game's own parts: a mini night pitch (SVG), the line dots,
