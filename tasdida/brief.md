@@ -7,6 +7,7 @@ Answers: ball flow Mids → Atts v Defs → Atts v GK, a defensive win goes to t
 
 Gate 2 (2026-12-04): name «تسديدة» (folder `tasdida`), pitch, loop, endings and the three twists approved.
 Gate 3 (2026-12-04): logo concept A «الزاوية» (an empty goal frame, the ball in its top right corner); kit in `assets/logo/` (night `#111a16`, chalk `#f1f3ec`, grass `#2a8540`, floodlit grass `#7fd65a`).
+Change (2026-12-05, user): the shot and every penalty are one attacker (the attackers nominate) v the keeper, for balance; spec `docs/superpowers/specs/2026-12-05-tasdida-one-attacker-shot-design.md`.
 
 **Name:** «تسديدة» (folder `tasdida`).
 **Pitch:** A host-run football quiz: each team splits into a keeper, defenders, midfielders and attackers, and every question is a duel between two lines. Win the midfield, beat their defence, then beat their keeper to score.

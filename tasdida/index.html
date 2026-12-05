@@ -885,8 +885,8 @@ function pitchHost() {
 }
 function pitchView() {
   const m = state.g.m, d = R.duel(state.g), col = s => getComputedStyle(document.body).getPropertyValue('--t' + teamOf(s)).trim();
-  if (m.phase === 'penalties') return { at: 'box', att: d.att, half: m.half, lines: d.lines, colors: [col(0), col(1)], pen: true };
-  return { at: m.ball.at, att: m.ball.att ?? null, half: m.half, lines: d.lines, colors: [col(0), col(1)] };
+  if (m.phase === 'penalties') return { at: 'box', att: d.att, half: m.half, lines: d.lines, colors: [col(0), col(1)], pen: true, one: !!d.shooter };
+  return { at: m.ball.at, att: m.ball.att ?? null, half: m.half, lines: d.lines, colors: [col(0), col(1)], one: !!d.shooter };
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function pensHtml() {
@@ -906,7 +906,7 @@ function duelInfo() { // { title, sub } for the bar over the pitch
   const rost = d.lines.map((ln, s) => { const names = (state.ros[teamOf(s)][R.LINES.indexOf(ln)] || '').trim(); return names ? `${LINE_NAMES[ln]} ${TN(s)}: ${names}` : ''; }).filter(Boolean).join(' · ');
   if (d.kind === 'mid') return { title: 'الوسط ضد الوسط', sub: rost || `${TN(0)} ضد ${TN(1)}` };
   if (d.kind === 'attack') return { title: `هجوم ${TN(a)} ضد دفاع ${TN(1 - a)}`, sub: rost };
-  return { title: `${d.kind === 'penalty' ? 'ركلة جزاء' : 'تسديدة'}: هجوم ${TN(a)} ضد حارس ${TN(1 - a)}`, sub: rost };
+  return { title: `${d.kind === 'penalty' ? 'ركلة جزاء' : 'تسديدة'}: مهاجم من ${TN(a)} ضد حارس ${TN(1 - a)}`, sub: ['يختار الهجوم لاعبًا واحدًا يسدّد', rost].filter(Boolean).join(' · ') };
 }
 function renderArena() {
   const g = state.g, m = g.m, p = state.phase;
@@ -932,9 +932,9 @@ const HELP = [
   ['pitch', 'الملعب والكرة', 'لكل فريق أربعة خطوط: الحارس والدفاع والوسط والهجوم. يظهر الملعب من الأعلى في خمس مناطق، ومكان الكرة يحدّد أي خطّين يتواجهان الآن، ويضيء الخطّان بلونَي فريقيهما.'],
   ['duel', 'المواجهة سؤال واحد للخطّين', 'يظهر سؤال واحد للخطّين المتواجهين، ويجيب كلاهما بصوت عالٍ. في وضع «أربعة خيارات» يضغط المقدّم «أظهر الإجابة» أولًا، وفي وضع «المقدّم يحكم» يرى الإجابة على شاشته.'],
   ['verdict', 'حكم المقدّم', 'يضغط المقدّم الفريق الذي أجاب أولًا إجابة صحيحة. وإن لم يُجب أحد فيضغط «لا أحد» ويُطرح سؤال آخر في المواجهة نفسها.'],
-  ['flow', 'من الوسط إلى المرمى', 'تبدأ الكرة في الوسط: يفوز بالمواجهة فريق يهاجم، فتتقدّم الكرة إلى نصف خصمه، ويواجه هجومه دفاع الخصم. إن تجاوزه صارت تسديدة ضد حارس الخصم. وإن أجاب المدافعون أو الحارس أولًا عادت الكرة إلى الوسط.'],
+  ['flow', 'من الوسط إلى المرمى', 'تبدأ الكرة في الوسط: يفوز بالمواجهة فريق يهاجم، فتتقدّم الكرة إلى نصف خصمه، ويواجه هجومه دفاع الخصم. إن تجاوزه صارت تسديدة: يختار الهجوم لاعبًا واحدًا يواجه حارس الخصم. وإن أجاب المدافعون أو الحارس أولًا عادت الكرة إلى الوسط.'],
   ['goal', 'الهدف والنهاية', 'التسديد الصحيح هدف، وبعده تعود الكرة إلى الوسط. تنتهي المباراة بانتهاء وقت الشوطين، أو حين يبلغ فريق عدد الأهداف المحدّد، وفي الشوط الثاني تتبدّل الجهات. وإن انتهت بالتعادل فقد تُلعب ركلات الجزاء.'],
-  ['league', 'ركلات الجزاء والدوري', 'في ركلات الجزاء يواجه هجوم كل فريق حارس الآخر بالتناوب، خمس ركلات لكل فريق ثم ركلات حاسمة. ومن ثلاثة فرق إلى ستة تلعب الفرق دوريًا من دور واحد: ثلاث نقاط للفوز ونقطة للتعادل، وقد يلعب الأول والثاني نهائيًا.'],
+  ['league', 'ركلات الجزاء والدوري', 'في ركلات الجزاء يواجه مهاجم واحد من كل فريق حارس الآخر بالتناوب، خمس ركلات لكل فريق ثم ركلات حاسمة. ومن ثلاثة فرق إلى ستة تلعب الفرق دوريًا من دور واحد: ثلاث نقاط للفوز ونقطة للتعادل، وقد يلعب الأول والثاني نهائيًا.'],
 ];
 const helpSteps = () => HELP;
 // the how-to-play scenes: one looping motion graphic per step, drawn from the game's own parts: a mini night pitch (SVG), the line dots,
@@ -983,7 +983,7 @@ function helpScene(key) {
     return scene(pitch(inner, 'left:8px;top:10px;width:600px;height:230px;--dx:220px'), pill('تسديدة', 'e7', 'left:30px;top:20px;font-size:18px'));
   }
   if (key === 'goal') { // the shot under the one light: in the net, «هدف!», the score turns
-    const inner = dots(24, 1, 1) + dots(130, 3, 0) + ball(2, 'shot', '--dx:66px');
+    const inner = dots(24, 1, 1) + dots(130, 1, 0) + ball(2, 'shot', '--dx:66px');
     return scene(pitch(inner, 'left:8px;top:10px;width:600px;height:230px', 60),
       h('div', { class: 'ab e5', style: 'left:0;right:0;top:46px;display:grid;place-items:center' }, h('b', { style: "font-family:'Kufi','Plex',Tahoma,sans-serif;font-size:76px;line-height:1;color:var(--floodlit)" }, 'هدف!')),
       h('div', { class: 'ab e7', style: 'left:0;right:0;top:150px;display:flex;justify-content:center' },

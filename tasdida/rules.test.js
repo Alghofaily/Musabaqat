@@ -32,7 +32,7 @@ test('the zone names the duel: Atts v rival Defs, then Atts v rival GK', () => {
   assert.deepStrictEqual(R.verdict(g, 1), { ok: true, event: 'advance', side: 1 });
   assert.deepStrictEqual(R.duel(g), { kind: 'attack', att: 1, lines: ['def', 'att'] }); // lines are [side 0, side 1]
   assert.deepStrictEqual(R.verdict(g, 1), { ok: true, event: 'advance', side: 1 });
-  assert.deepStrictEqual(R.duel(g), { kind: 'shot', att: 1, lines: ['gk', 'att'] });
+  assert.deepStrictEqual(R.duel(g), { kind: 'shot', att: 1, lines: ['gk', 'att'], shooter: true });
 });
 
 test('a goal scores and restarts at the centre', () => {
@@ -98,7 +98,7 @@ test('full time: a winner is done; a draw goes to penalties when on, else stays 
 
 test('penalties: alternate kicks, Atts v GK, decided early when one side cannot catch up', () => {
   const g = match(); R.fullTime(g);
-  assert.deepStrictEqual(R.duel(g), { kind: 'penalty', att: 0, lines: ['att', 'gk'] });
+  assert.deepStrictEqual(R.duel(g), { kind: 'penalty', att: 0, lines: ['att', 'gk'], shooter: true });
   const out = [];
   for (let i = 0; i < 3; i++) { out.push(R.verdict(g, 0)); out.push(R.verdict(g, 0)); } // 0 scores, 1 misses: 3-0
   assert.deepStrictEqual(out.map(r => r.event), ['scored', 'miss', 'scored', 'miss', 'scored', 'miss']);
@@ -194,4 +194,12 @@ test('a game is plain JSON: a round trip keeps playing the same', () => {
   const c = JSON.parse(JSON.stringify(g));
   assert.deepStrictEqual(R.verdict(g, 0), R.verdict(c, 0));
   assert.deepStrictEqual(g, c);
+});
+
+test('one attacker shoots: only shot and penalty duels carry shooter', () => {
+  const g = match();
+  assert.strictEqual('shooter' in R.duel(g), false);                  // mid
+  R.verdict(g, 0); assert.strictEqual('shooter' in R.duel(g), false); // attack
+  R.verdict(g, 0); assert.strictEqual(R.duel(g).shooter, true);       // shot
+  assert.strictEqual(R.verdict(g, 0).event, 'goal');                  // outcome unchanged
 });

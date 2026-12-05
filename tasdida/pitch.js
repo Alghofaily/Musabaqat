@@ -6,7 +6,7 @@
 // the two lines in the duel as dots in their team colours, the spotlight on a shot, and the goal moment.
 // No text (Arabic stays in the HTML), no input, no rules (rules.js decides; the page passes the state).
 // API (window.TasdidaPitch): await mount(hostEl, {fxTime, goalTime}) · show(view) · goal(side) · stop() · theme() · destroy().
-// view: { at: 'centre'|'half'|'box', att: 0|1|null, half: 1|2, lines: [line0, line1], colors: [css0, css1], pen: bool }.
+// view: { at: 'centre'|'half'|'box', att: 0|1|null, half: 1|2, lines: [line0, line1], colors: [css0, css1], pen: bool, one: bool (shot or penalty: one attacker v the keeper) }.
 // Side 0 attacks toward the left goal in the first half; sides swap at half time. Colours come from the page tokens on <body>.
 (function (root) {
   const H = 300, M = 16;                               // logical height and touchline margin; the length W follows the host's shape
@@ -117,7 +117,7 @@
   }
 
   function dots(side, v, x, big) {
-    const n = DOTS[v.lines[side]] || 1, c = new PIXI.Container(), g = new PIXI.Graphics(), gap = 48;
+    const n = v.one && v.lines[side] === 'att' ? 1 : (DOTS[v.lines[side]] || 1), c = new PIXI.Container(), g = new PIXI.Graphics(), gap = 48;
     const r = (compact() ? 18 : 13) * (big ? 1.25 : 1);
     for (let i = 0; i < n; i++) g.circle(0, (i - (n - 1) / 2) * gap, r).fill(v.colors[side]).stroke({ width: 3, color: css('--chalk', '#f1f3ec') });
     c.addChild(g);

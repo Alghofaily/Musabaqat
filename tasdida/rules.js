@@ -63,11 +63,13 @@
   function duel(g) {
     const m = g.m;
     if (!m) return null;
-    if (m.phase === 'penalties') { const k = penKicker(m); return { kind: 'penalty', att: k, lines: k ? ['gk', 'att'] : ['att', 'gk'] }; }
+    if (m.phase === 'penalties') { const k = penKicker(m); return { kind: 'penalty', att: k, lines: k ? ['gk', 'att'] : ['att', 'gk'], shooter: true }; }
     const b = m.ball;
     if (b.at === 'centre') return { kind: 'mid', att: null, lines: ['mid', 'mid'] };
     const def = b.at === 'half' ? 'def' : 'gk';
-    return { kind: b.at === 'half' ? 'attack' : 'shot', att: b.att, lines: b.att ? [def, 'att'] : ['att', def] };
+    const d = { kind: b.at === 'half' ? 'attack' : 'shot', att: b.att, lines: b.att ? [def, 'att'] : ['att', def] };
+    if (d.kind === 'shot') d.shooter = true; // one attacker, nominated by the attackers, races the keeper
+    return d;
   }
 
   // the host taps the side that answered right first, or null (nobody: another question in the same duel)
