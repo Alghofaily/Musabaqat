@@ -16,6 +16,7 @@
 - [<img src="khaliyat-al-huroof/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> خلية الحروف](https://alghofaily.github.io/Musabaqat/khaliyat-al-huroof/)
 - [<img src="tadafu/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> تدافُع](https://alghofaily.github.io/Musabaqat/tadafu/)
 - [<img src="ruqaa/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> رُقعة](https://alghofaily.github.io/Musabaqat/ruqaa/)
+- [<img src="tasdida/assets/favicon.svg" width="24" height="24" align="absmiddle" alt=""> تسديدة](https://alghofaily.github.io/Musabaqat/tasdida/)
 
 ## الألعاب
 
@@ -32,6 +33,7 @@
 | <img src="khaliyat-al-huroof/assets/favicon.svg" width="48" height="48" alt="شعار خلية الحروف"> | خلية الحروف | [`khaliyat-al-huroof`](khaliyat-al-huroof/) | مسابقة حروف لفريقين على لوحة خلايا العسل: السؤال جوابه يبدأ بالحرف المختار، والفريق الأسرع يأخذ الخلية بلونه، وأول من يصل جانبي اللوحة بسلسلة من خلاياه يفوز بالجولة. |
 | <img src="tadafu/assets/favicon.svg" width="48" height="48" alt="شعار تدافُع"> | تدافُع | [`tadafu`](tadafu/) | مسابقة معلومات لمجموعتين أو ثلاث أو أربع أو ست على هضبة سداسية: كل إجابة صحيحة تعطي حركتين، وصف الكرات يدفع كرات الخصوم نحو الحافة، وكل كرة تسقط نقطة لمن دفعها. |
 | <img src="ruqaa/assets/favicon.svg" width="48" height="48" alt="شعار رُقعة"> | رُقعة | [`ruqaa`](ruqaa/) | مسابقة معلومات من فريقين إلى ستة على رقعة من المربعات: كل إجابة صحيحة تعطي ختماً على مربع فارغ، فيتلوّن المربع وجيرانه الأربعة بلون الفريق حتى لو كانت لخصم، وصاحب أكثر المربعات يفوز. |
+| <img src="tasdida/assets/favicon.svg" width="48" height="48" alt="شعار تسديدة"> | تسديدة | [`tasdida`](tasdida/) | مسابقة معلومات على هيئة مباراة كرة قدم: لكل فريق حارس ودفاع ووسط وهجوم، وكل سؤال مواجهة بين خطّين، والكرة تنتقل من الوسط إلى الهجوم ثم إلى المرمى. مباراة بين فريقين أو دوري حتى ستة فرق. |
 
 </div>
 

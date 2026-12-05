@@ -17,7 +17,7 @@ window.CONFIG = {
   // Setup defaults (the host changes them on the setup screen)
   size: { value: 5, min: 4, max: 6, step: 1 },                   // board is size x size cells
   rounds: { value: 3, min: 0, max: 5, step: 1 },                 // best of N rounds (setup offers 1, 3, 5 or 0: no limit)
-  answerTime: { value: 30, min: 10, max: 60, step: 5 },          // seconds to answer (setup can switch the clock off)
+  answerTime: { value: 30, min: 5, max: 180, step: 5 },          // seconds to answer (the host-settings standard)
 
   // Feel
   tickWarn: { value: 5, min: 0, max: 30, step: 1 },              // seconds left when the ring starts ticking

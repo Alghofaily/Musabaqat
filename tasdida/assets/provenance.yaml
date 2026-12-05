@@ -1,0 +1,860 @@
+# Tasdida logo kit and favicon. Built with the logo-design skill; regenerate everything with assets/logo/build_kit.py.
+- path: assets/favicon.svg
+  origin: ai
+  tool: "derived from the build_kit.py small cut on a rounded #111a16 tile"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/OFL.txt
+  origin: licensed
+  tool: "cp from prototypes/ruqaa/assets/logo/OFL.txt (the Reem Kufi licence text)"
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/GUIDELINES.md
+  origin: ai
+  tool: "written with the logo-design skill (brand-guidelines template), after ruqaa's"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/build_kit.py
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/name.json
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/overview.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/a-lockup-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/a-lockup-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/a-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/a-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/b-lockup-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/b-lockup-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/b-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/b-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/build.py
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/c-lockup-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/c-lockup-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/c-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/c-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/concepts-v1.png
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/concepts-v1.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/concepts-v2.png
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/concepts-v2.svg
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/outline.py
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/w.json
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/r/a-v2.png
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/r/b-v2.png
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/r/c-v2.png
+  origin: ai
+  tool: "concepts/build.py, outline.py (logo-design skill concept_sheet)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/lockups/tasdida-lockup-horizontal-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-mono-111a16-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-mono-111a16.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-mono-2a8540-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-mono-2a8540.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-horizontal-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-mono-111a16-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-mono-111a16.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-mono-2a8540-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-mono-2a8540.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-lockup-stacked-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-black-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-mono-111a16-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-mono-111a16.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-mono-2a8540-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-mono-2a8540.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-white-1200.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/lockups/tasdida-wordmark-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/lockup-horizontal-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/lockup-horizontal-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/lockup-stacked-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/lockup-stacked-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/symbol-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/symbol-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/symbol-small-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/symbol-small-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/wordmark-color-dark.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/masters/wordmark-color-light.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-app-icon-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-app-icon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-app-icon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-black-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-black-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-black.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-favicon-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-favicon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-favicon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-mono-111a16-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-mono-111a16-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-mono-111a16.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-mono-2a8540-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-mono-2a8540-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-mono-2a8540.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-square-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-square-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-square.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-white-1024.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-white-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/symbol/tasdida-symbol-white.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/apple-touch-icon.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/favicon-16.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/favicon-32.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/favicon-48.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/favicon.ico
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/favicon.svg
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/head-snippet.html
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/icon-192.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/icon-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/maskable-512.png
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/web/site.webmanifest
+  origin: ai
+  tool: "build_kit.py / logo-design skill scripts (render_png); geometry computed in Python; the name is Reem Kufi Bold outlined into name.json"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors", product: "Reem Kufi (glyph outlines)", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-04
+  ships: true
+- path: assets/logo/ball.json
+  origin: ai
+  tool: "concepts/ball.py (shapely: light panels cut from a disc), after the user's second reference image; earlier balls kept as ball-v1.py, ball-v2.py"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/ball.py
+  origin: ai
+  tool: "concepts/ball.py (shapely: light panels cut from a disc), after the user's second reference image; earlier balls kept as ball-v1.py, ball-v2.py"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/net.json
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net.py
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net-grid.svg
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net-grid.png
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net-brick.svg
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net-brick.png
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net-preview.svg
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/net-preview.png
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/symbol-net-grid.svg
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/symbol-net-brick.svg
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/symbol-net-try.svg
+  origin: ai
+  tool: "concepts/net.py (shapely: square net strips clipped to the frame, minus a ring round the ball)"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/ball-v1.py
+  origin: ai
+  tool: "the first ball (panels after the user's reference image), replaced by ball.py v2"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: assets/logo/concepts/ball-v2.py
+  origin: ai
+  tool: "the second ball (classic pentagons), replaced by ball.py v3"
+  model: claude-opus-5-5
+  date: 2026-12-04
+  ships: false
+- path: vendor/pixi.min.js
+  origin: licensed
+  tool: "npm pack pixi.js@8.23.0; dist/pixi.min.js (browser global PIXI) with the source-map comment removed; draws the pitch (the user chose PixiJS, 2026-12-04)"
+  source: {vendor: "PixiJS (Goodboy Digital)", product: "pixi.js 8.23.0", url: "https://github.com/pixijs/pixijs"}
+  licence: {id: MIT}
+  date: 2026-12-04
+  ships: true
+- path: vendor/pixi-LICENSE.txt
+  origin: licensed
+  tool: "cp from the pixi.js 8.23.0 npm package"
+  source: {vendor: "PixiJS (Goodboy Digital)", product: "pixi.js 8.23.0", url: "https://github.com/pixijs/pixijs"}
+  licence: {id: MIT}
+  date: 2026-12-04
+  ships: true
+- path: assets/share.png
+  origin: ai
+  tool: "headless Chromium screenshot of masters/lockup-horizontal-color-dark.svg with the tagline in IBM Plex Sans Arabic (link-preview card)"
+  model: claude-opus-5-5
+  source: {vendor: "The Reem Kufi Project Authors; IBM", product: "Reem Kufi (glyph outlines); IBM Plex Sans Arabic", url: "https://github.com/aliftype/reem-kufi"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-05
+  ships: true

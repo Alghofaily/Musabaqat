@@ -186,9 +186,12 @@
   @keyframes i-nm { 0%, 52% { clip-path: inset(0 0 0 100%); animation-timing-function: cubic-bezier(.3, .6, .3, 1); } 82%, 100% { clip-path: inset(0 0 0 0); } }
   @media (prefers-reduced-motion: reduce) { #intro, #intro * { animation: none !important; } }
   /* Musabaqat family link, top-left of the title and results screens */
-  .family { position: absolute; top: 20px; left: 26px; z-index: 2; display: block; height: 62px; padding: 6px; box-sizing: border-box; border-radius: 10px; line-height: 0; }
+  .family { position: absolute; top: 20px; right: 26px; z-index: 2; display: block; height: 62px; padding: 6px; box-sizing: border-box; border-radius: 10px; line-height: 0; }
   .family svg { height: 100%; width: auto; }
   .family.end { top: auto; bottom: 18px; }
+  /* the host's controls: one strip, the same pixels on every screen (theme, sound, help; play adds pause and ⋯ on the inner side) */
+  #tray { position: fixed; top: 6px; left: 14px; z-index: 15; display: flex; gap: 10px; direction: ltr; }
+  .traypad { flex: none; }
   .family:hover { background: color-mix(in srgb, var(--mq-name) 9%, transparent); }
   .family:focus-visible { outline: 3px solid var(--mq-y); outline-offset: 2px; }
   .dark { --mq-name: #f7f3ea; --mq-g: #16c784; --mq-y: #f6c343; --mq-b: #4f7fd8; }
@@ -348,6 +351,8 @@ const ICONS = {
   undo: '<path d="M4 4.5V10h5.5"/><path d="M5.2 14.5A8 8 0 109 6.2L4 10"/>',
   back: '<path d="M15 6.5l5 4.8-5 4.8"/><path d="M20 11.3H10a6 6 0 00-6 6v1.2"/>',
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.6a2.7 2.7 0 115 1.4c-.9 1-2.4 1.4-2.4 3"/><path d="M12 17.4h.01"/>',
+  sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  moon: '<path d="M20 14.6A8.5 8.5 0 019.4 4a8.5 8.5 0 1010.6 10.6z"/>',
   menu: '<circle class="fl" cx="5" cy="12" r="2"/><circle class="fl" cx="12" cy="12" r="2"/><circle class="fl" cx="19" cy="12" r="2"/>'
 };
 const iconSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -401,7 +406,7 @@ function startAudio() {
   }
   if (audio.ac.state === 'suspended') audio.ac.resume();
 }
-function setMuted(m) { muted = m; store.set('ruqaa.muted', m); if (audio) audio.out.gain.value = m ? 0 : tune.volume; if (scene === 'play') renderHeader(); }
+function setMuted(m) { muted = m; store.set('ruqaa.muted', m); if (audio) audio.out.gain.value = m ? 0 : tune.volume; if (scene === 'play') renderHeader(); else renderTray(); }
 addEventListener('tune', () => setMuted(muted));
 function tone(freq, dur, type = 'sine', vol = 0.25, delay = 0) {
   if (!audio || muted) return;
@@ -555,7 +560,7 @@ function loadSettings() {
   const saved = store.get('ruqaa.settings', {}) || {}, s = Object.assign(defaults(saved.teams), saved); // a saved group count brings its own suggested board
   Object.assign(s, R.cleanSettings(s, ruleTune()));
   s.sizePicked = s.sizePicked === true && s.size !== R.suggestedSize(s.teams);
-  const v = Number(s.answerTime); s.answerTime = clamp(Number.isFinite(v) ? Math.floor(v) : tune.answerTime, CONFIG.answerTime.min, CONFIG.answerTime.max);
+  const v = Number(s.answerTime); s.answerTime = v >= CONFIG.answerTime.min && v <= CONFIG.answerTime.max ? Math.floor(v) : tune.answerTime; // an old 0 («no timer») or junk: the default, not the nearest end
   if (!['seq', 'fast'].includes(s.mode)) s.mode = 'seq';
   if (!['choices', 'judge', 'own'].includes(s.qmode)) s.qmode = 'choices';
   if (!['phone', 'window'].includes(s.hostScreen)) s.hostScreen = 'phone';
@@ -732,12 +737,27 @@ const FAMILY_URL = 'https://alghofaily.github.io/Musabaqat/';
 const FAMILY_MARK = '<svg aria-hidden="true" focusable="false" viewBox="0 0 686 256"><path fill="var(--mq-name)" transform="matrix(0.11905 0 0 0.11905 25.02 163.24)" d="M496 -332Q472 -332 455 -349Q438 -366 438 -390Q438 -414 455 -431Q472 -448 496 -448Q520 -448 537 -431Q554 -414 554 -390Q554 -366 537 -349Q520 -332 496 -332ZM323 -332Q299 -332 282 -349Q265 -366 265 -390Q265 -414 282 -431Q299 -448 323 -448Q347 -448 364 -431Q381 -414 381 -390Q381 -366 364 -349Q347 -332 323 -332ZM25 -0L109 -140L685 -140L685 -0L25 -0ZM605 -0L605 -140L685 -140L685 -309L825 -340L825 -23Q825 -11 815 -6Q805 -1 795 -0.5Q785 -0 785 -0L605 -0ZM915 -0Q915 -0 905 -0.5Q895 -1 885 -6Q875 -11 875 -23L875 -769L1015 -800L1015 -140L1095 -140L1095 -0L915 -0ZM1391 -542Q1367 -542 1350 -559Q1333 -576 1333 -600Q1333 -624 1350 -641Q1367 -658 1391 -658Q1415 -658 1432 -641Q1449 -624 1449 -600Q1449 -576 1432 -559Q1415 -542 1391 -542ZM1218 -542Q1194 -542 1177 -559Q1160 -576 1160 -600Q1160 -624 1177 -641Q1194 -658 1218 -658Q1242 -658 1259 -641Q1276 -624 1276 -600Q1276 -576 1259 -559Q1242 -542 1218 -542ZM1415 -0L1415 -140L1595 -140L1595 -0L1415 -0ZM1055 -0L1055 -140L1335 -140L1335 -268L1475 -340L1475 -23Q1475 -11 1465 -6Q1455 -1 1445 -0.5Q1435 -0 1435 -0L1055 -0ZM1306.3 -170Q1259.5 -170 1220.8 -193Q1182 -216 1158.5 -254.8Q1135 -293.6 1135 -339.8Q1135 -387 1158.5 -425.7Q1182 -464.4 1221 -487.2Q1260 -510 1306.5 -510Q1353 -510 1391 -487Q1429 -464 1452 -425.7Q1475 -387.3 1475 -340Q1475 -293 1452 -254.5Q1429 -216 1391 -193Q1353 -170 1306.3 -170ZM1306 -310Q1319 -310 1327 -318.7Q1335 -327.4 1335 -340Q1335 -352.6 1327 -361.3Q1319 -370 1306 -370Q1293 -370 1284 -361.3Q1275 -352.6 1275 -340Q1275 -327.4 1284 -318.7Q1293 -310 1306 -310ZM1658 208Q1634 208 1617 191Q1600 174 1600 150Q1600 126 1617 109Q1634 92 1658 92Q1682 92 1699 109Q1716 126 1716 150Q1716 174 1699 191Q1682 208 1658 208ZM1555 -0L1555 -140L1635 -140L1635 -309L1775 -340L1775 -23Q1775 -11 1765 -6Q1755 -1 1745 -0.5Q1735 -0 1735 -0L1555 -0ZM1865 -0Q1865 -0 1855 -0.5Q1845 -1 1835 -6Q1825 -11 1825 -23L1825 -769L1965 -800L1965 -140L2045 -140L2045 -0L1865 -0ZM2005 -0L2005 -140L2085 -140L2085 -309L2225 -340L2225 -140L2285 -140L2285 -359L2425 -390L2425 -140L2485 -140L2485 -409L2625 -440L2625 -140L2745 -140L2745 -0L2005 -0ZM2705 -0L2705 -140L2905 -140L2952 -0L2705 -0ZM2949.3 -0Q2902.5 -0 2863.8 -23Q2825 -46 2801.5 -84.8Q2778 -123.6 2778 -169.8Q2778 -217 2801.5 -255.7Q2825 -294.4 2864 -317.2Q2903 -340 2949.5 -340Q2996 -340 3034 -317Q3072 -294 3095 -255.7Q3118 -217.3 3118 -170Q3118 -123 3095 -84.5Q3072 -46 3034 -23Q2996 -0 2949.3 -0ZM2949 -140Q2962 -140 2970 -148.7Q2978 -157.4 2978 -170Q2978 -182.6 2970 -191.3Q2962 -200 2949 -200Q2936 -200 2927 -191.3Q2918 -182.6 2918 -170Q2918 -157.4 2927 -148.7Q2936 -140 2949 -140Z"/><g transform="translate(419.03 0)"><path fill="var(--mq-g)" d="M128 40.4L178.91 91.32L128 142.23L77.09 91.32Z"/><path fill="var(--mq-y)" d="M187.91 107.77L238.82 158.68L187.91 209.6L137 158.68Z"/><path fill="var(--mq-b)" d="M68.09 107.77L119 158.68L68.09 209.6L17.18 158.68Z"/></g></svg>';
 const familyLink = (at = '') => h('a', { class: at ? `family ${at}` : 'family', href: FAMILY_URL, target: '_blank', rel: 'noopener noreferrer', title: 'ألعاب مسابقات',
   'aria-label': 'ألعاب مسابقات: تفتح صفحة الألعاب في نافذة جديدة', html: FAMILY_MARK, onclick: e => e.currentTarget.blur() });
-function go(name) { refs.anim = null; if (hostMenuOpen) { hostMenuOpen = false; document.removeEventListener('pointerdown', menuOutside, true); } if (name !== scene) document.getElementById('toast')?.remove(); scene = name; state.paused = false; ui.replaceChildren(); (scenes[name].enter || (() => {}))(); events.push({ scene: name }); }
+function go(name) { refs.anim = null; if (hostMenuOpen) { hostMenuOpen = false; document.removeEventListener('pointerdown', menuOutside, true); } if (name !== scene) document.getElementById('toast')?.remove(); scene = name; state.paused = false; ui.replaceChildren(); (scenes[name].enter || (() => {}))(); renderTray(); events.push({ scene: name }); }
 
 function renderAll() { if (scene !== 'play') return; renderHeader(); renderCard(); renderArena(); renderHostKey(); tellPresenter(); saveGame(); }
-function themeSeg(after) {
-  return h('div', { class: 'seg' }, h('button', { class: theme === 'light' ? 'on' : '', onclick: () => { setTheme('light'); after(); } }, 'فاتح'),
-    h('button', { class: theme === 'dark' ? 'on' : '', onclick: () => { setTheme('dark'); after(); } }, 'داكن'));
+// the header's theme switch: the icon and label name the theme it switches to
+const themeBtn = after => iconBtn(theme === 'light' ? 'moon' : 'sun', theme === 'light' ? 'المظهر الداكن' : 'المظهر الفاتح', () => { setTheme(theme === 'light' ? 'dark' : 'light'); after(); }, { id: 'ib-theme' });
+// The control strip, fixed at the same spot on every screen; a screen's header keeps a .traypad so nothing slides under it.
+function renderTray() {
+  const fid = document.activeElement && document.activeElement.closest && document.activeElement.closest('#tray') && document.activeElement.matches(':focus-visible') ? document.activeElement.id : '';
+  document.getElementById('tray')?.remove();
+  if (!scene) return;
+  const play = scene === 'play' && state;
+  const tray = h('div', { id: 'tray' },
+    themeBtn(() => { if (play) renderAll(); else go(scene); }),
+    iconBtn(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت', () => setMuted(!muted), { id: 'ib-mute', on: muted }),
+    iconBtn('help', 'شرح اللعبة', showHelp, { id: 'ib-help' }),
+    play ? iconBtn(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت', togglePause, { id: 'ib-pause', on: state.paused }) : null,
+    play ? iconBtn('menu', 'قائمة المقدّم', toggleHostMenu, { id: 'menubtn', haspopup: 'menu', expanded: String(hostMenuOpen) }) : null);
+  document.body.append(tray);
+  const edge = tray.getBoundingClientRect().right + 12;
+  document.querySelectorAll('.traypad').forEach(el => { el.style.width = Math.max(0, edge - el.parentElement.getBoundingClientRect().left) + 'px'; });
+  if (fid) document.getElementById(fid)?.focus({ preventScroll: true });
 }
 let hostMenuOpen = false;
 const menuOutside = e => { if (!e.target.closest('#hostmenu, #menubtn')) closeHostMenu(); };
@@ -749,12 +769,8 @@ function renderHostMenu() {
   if (!hostMenuOpen || scene !== 'play') return;
   const row = (label, fn, cls = '') => B(label, 'ghost menurow ' + cls, fn);
   const menu = h('div', { id: 'hostmenu', class: 'panel hostmenu', role: 'menu', style: `top:${refs.header.offsetHeight + 4}px` },
-    themeSeg(renderAll),
     hostMode() === 'window' ? row(presenterOpen() ? 'شاشة المقدّم: متصلة' : 'افتح شاشة المقدّم', openPresenter) : null,
     row('سجل الحركات', () => { closeHostMenu(); showLog(); }),
-    row(withIcon(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت'), () => setMuted(!muted)),
-    row(withIcon(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت'), () => { closeHostMenu(); togglePause(); }),
-    row(withIcon('help', 'شرح اللعبة'), () => { closeHostMenu(); showHelp(); }),
     row('إنهاء المسابقة', () => { closeHostMenu(); confirmEnd(); }, 'danger'));
   (document.getElementById('app') || ui).append(menu);
 }
@@ -771,11 +787,9 @@ function renderHeader() {
     end,
     hostMode() === 'phone' && state ? keyChip() : null,
     h('span', { class: 'sp' }),
-    iconBtn(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت', togglePause, { id: 'ib-pause', on: state.paused }),
-    iconBtn(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت', () => setMuted(!muted), { id: 'ib-mute', on: muted }),
-    iconBtn('help', 'شرح اللعبة', showHelp, { id: 'ib-help' }),
-    iconBtn('menu', 'قائمة المقدّم', toggleHostMenu, { id: 'menubtn', haspopup: 'menu', expanded: String(hostMenuOpen) })].filter(Boolean));
+    h('span', { class: 'traypad' })].filter(Boolean));
   if (fid) document.getElementById(fid)?.focus({ preventScroll: true });
+  renderTray();
   if (hostMenuOpen) renderHostMenu();
 }
 function teamChip(i, on, fn) {
@@ -994,10 +1008,8 @@ const scenes = {
         h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center' }, ...(game ? [B('متابعة اللعبة السابقة', 'pri', () => resumeGame(game), { 'data-primary': '1', style: 'padding:14px 34px;font-size:20px' }),
           B('لعبة جديدة', '', () => confirmBox('بدء لعبة جديدة؟', 'اللعبة السابقة لم تنتهِ، وتُحذف عند بدء لعبة جديدة.', 'نعم، لعبة جديدة', () => go('setup'), 'رجوع'), { style: 'padding:14px 26px;font-size:18px' })]
           : [B('مسابقة جديدة', 'pri', () => go('setup'), { 'data-primary': '1', style: 'padding:14px 34px;font-size:20px' })]),
-          B('بنك الأسئلة', '', () => go('bank'), { style: 'padding:14px 26px;font-size:18px' }),
-          B('شرح اللعبة', '', () => showHelp(), { style: 'padding:14px 26px;font-size:18px' })),
+          B('بنك الأسئلة', '', () => go('bank'), { style: 'padding:14px 26px;font-size:18px' })),
         game ? h('div', { class: 'muted', style: 'font-size:17px;margin-top:-10px' }, 'لعبة لم تنتهِ: الجولة ', N(game.state.round), '، ', game.state.names.length, ' مجموعات') : null,
-        themeSeg(() => go('title')),
         h('div', { class: 'muted', style: 'font-size:14px' }, qCount(bank.length), ' في البنك')));
     },
     update() {}, draw() { backdrop(); },
@@ -1020,12 +1032,12 @@ const scenes = {
       const names = h('div', { class: 'names' }, ...[...Array(s.teams).keys()].map(i => h('span', { style: 'display:flex;gap:6px;align-items:center' }, badge(i, 24),
         h('input', { value: s.names[i], maxlength: '18', style: 'min-width:0;flex:1', 'aria-label': `اسم المجموعة ${i + 1}`, oninput: e => { s.names[i] = e.target.value.trim() || DEF_NAMES[i]; } }))));
       ui.append(h('div', { class: 'screen setup' },
-        h('div', { style: 'display:flex;align-items:center;gap:12px' }, LOGO(44), h('b', { style: 'font-size:24px' }, 'إعداد المسابقة'), h('span', { style: 'flex:1' }), themeSeg(() => go('setup')),
-          B('رجوع', '', () => go('title')), B('ابدأ', 'pri', () => { store.set('ruqaa.settings', s); if (hostMode(s) === 'window') openPresenter(); reset(); go('play'); }, { 'data-primary': '1', id: 'startbtn', style: 'padding:8px 30px;font-size:18px' })),
+        h('div', { style: 'display:flex;align-items:center;gap:12px' }, LOGO(44), h('b', { style: 'font-size:24px' }, 'إعداد المسابقة'), h('span', { style: 'flex:1' }),
+          B('رجوع', '', () => go('title')), B('ابدأ', 'pri', () => { store.set('ruqaa.settings', s); if (hostMode(s) === 'window') openPresenter(); reset(); go('play'); }, { 'data-primary': '1', id: 'startbtn', style: 'padding:8px 30px;font-size:18px' }), h('span', { class: 'traypad' })),
         h('div', { class: 'cols' },
           h('div', { class: 'col' },
             h('div', { class: 'panel box' }, h('h3', {}, 'المجموعات'), h('div', { class: 'row' }, h('span', { class: 'lab' }, 'العدد'), seg('teams', [2, 3, 4, 5, 6].map(n => [n, String(n)]), v => { if (!s.sizePicked) s.size = R.suggestedSize(v); })), names),
-            h('div', { class: 'panel box' }, h('h3', {}, 'الصوت'), h('div', { class: 'seg' }, h('button', { class: muted ? '' : 'on', onclick: () => { setMuted(false); go('setup'); } }, 'يعمل'), h('button', { class: muted ? 'on' : '', onclick: () => { setMuted(true); go('setup'); } }, 'مكتوم')))),
+            ),
           h('div', { class: 'col' },
             h('div', { class: 'panel box' }, h('h3', {}, 'اللوحة'),
               h('div', { class: 'row' }, h('span', { class: 'lab' }, 'الحجم'), seg('size', R.DEFAULT_TUNE.sizes.map(n => [n, `${n} في ${n}`]), () => { s.sizePicked = s.size !== sug; })),
@@ -1074,7 +1086,7 @@ const scenes = {
       ui.append(h('div', { class: 'screen' },
         h('div', { style: 'display:flex;align-items:center;gap:12px' }, h('b', { style: 'font-size:26px' }, 'بنك الأسئلة'), h('span', { class: 'chip' }, qCount(bank.length)), h('span', { style: 'flex:1' }),
           B('استعادة الأسئلة الأصلية', '', () => confirmBox('استعادة الأسئلة الأصلية؟', `يُحذف ما في البنك الآن (${qCount(bank.length)})، وتعود الأسئلة الأصلية (${qCount(DEFAULT_BANK.length)}).`, 'نعم، استعدها',
-            () => { bank = DEFAULT_BANK.map(r => r.slice()); saveBank(); go('bank'); }, 'إلغاء')), B('رجوع', '', () => go('title'), { 'data-primary': '1' })),
+            () => { bank = DEFAULT_BANK.map(r => r.slice()); saveBank(); go('bank'); }, 'إلغاء')), B('رجوع', '', () => go('title'), { 'data-primary': '1' }), h('span', { class: 'traypad' })),
         h('div', { class: 'grid2', style: 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' },
           h('div', { class: 'panel box' }, h('h3', {}, 'إضافة سؤال'),
             h('div', { class: 'addq' }, inp('cat', 'التصنيف'), inp('q', 'نص السؤال')),

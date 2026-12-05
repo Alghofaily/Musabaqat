@@ -299,9 +299,12 @@
   @keyframes intro-write { 0%, 46% { clip-path: inset(0 0 0 100%); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 70%, 100% { clip-path: inset(0); } }
   @media (prefers-reduced-motion: reduce) { #intro, #intro * { animation: none !important; } }
   /* Musabaqat family link, top-left of the title and results screens */
-  .family { position: absolute; top: 20px; left: 26px; z-index: 2; display: block; height: 62px; padding: 6px; box-sizing: border-box; border-radius: 10px; line-height: 0; }
+  .family { position: absolute; top: 20px; right: 26px; z-index: 2; display: block; height: 62px; padding: 6px; box-sizing: border-box; border-radius: 10px; line-height: 0; }
   .family svg { height: 100%; width: auto; }
   .family.end { top: auto; bottom: 18px; }
+  /* the host's controls: one strip, the same pixels on every screen (theme, sound, help; play adds pause and ⋯ on the inner side) */
+  #tray { position: fixed; top: 6px; left: 14px; z-index: 15; display: flex; gap: 10px; direction: ltr; }
+  .traypad { flex: none; }
   .family:hover { background: color-mix(in srgb, var(--mq-name) 9%, transparent); }
   .family:focus-visible { outline: 3px solid var(--mq-y); outline-offset: 2px; }
   .dark { --mq-name: #f7f3ea; --mq-g: #16c784; --mq-y: #f6c343; --mq-b: #4f7fd8; }
@@ -468,6 +471,11 @@
   table.lb th { font-size: 13px; padding: 4px 8px; }
   .neg { color: var(--bad); }
   .gold { color: var(--good); }
+  .ib { width: 48px; height: 48px; flex: none; display: inline-grid; place-items: center; padding: 0; border-radius: 8px; background: transparent; color: var(--text); border: 1px solid var(--line); cursor: pointer; }
+  .ib svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .ib svg .fl { fill: currentColor; stroke: none; }
+  .ib:hover:not(:disabled) { background: var(--hover, transparent); border-color: var(--accent); }
+  .ib[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 </style>
 </head>
 <body class="light">
@@ -551,7 +559,7 @@ function startAudio() {
   }
   if (audio.ac.state === 'suspended') audio.ac.resume();
 }
-function setMuted(m) { muted = m; store.set('haql.muted', m); if (audio) audio.out.gain.value = m ? 0 : tune.volume; if (scene === 'play') renderHeader(); }
+function setMuted(m) { muted = m; store.set('haql.muted', m); if (audio) audio.out.gain.value = m ? 0 : tune.volume; if (scene === 'play') renderHeader(); else renderTray(); }
 addEventListener('tune', () => setMuted(muted));
 function tone(freq, dur, type = 'sine', vol = 0.25, delay = 0) {
   if (!audio || muted) return;
@@ -689,6 +697,7 @@ function defaults() {
 const hostMode = (s = settings) => s.qmode === 'judge' ? s.hostScreen : 'none';
 function loadSettings() {
   const s = Object.assign(defaults(), store.get('haql.settings', {}));
+  if (!(Number(s.answerTime) >= CONFIG.answerTime.min && Number(s.answerTime) <= CONFIG.answerTime.max)) s.answerTime = CONFIG.answerTime.value; // an old 0 («no timer») or junk: the default, not the nearest end
   const lim = { teams: CONFIG.teams, answerTime: CONFIG.answerTime, rounds: CONFIG.rounds, minutes: CONFIG.minutes, safePoints: CONFIG.safePoints, minePenalty: CONFIG.minePenalty };
   for (const [k, c] of Object.entries(lim)) s[k] = clamp(Number(s[k]) || c.value, c.min, c.max);
   s.size = snap(Number(s.size) || 7, SIZES); s.blast = snap(Number(s.blast) || 4, BLASTS);
@@ -841,12 +850,40 @@ const FAMILY_URL = 'https://alghofaily.github.io/Musabaqat/';
 const FAMILY_MARK = '<svg aria-hidden="true" focusable="false" viewBox="0 0 686 256"><path fill="var(--mq-name)" transform="matrix(0.11905 0 0 0.11905 25.02 163.24)" d="M496 -332Q472 -332 455 -349Q438 -366 438 -390Q438 -414 455 -431Q472 -448 496 -448Q520 -448 537 -431Q554 -414 554 -390Q554 -366 537 -349Q520 -332 496 -332ZM323 -332Q299 -332 282 -349Q265 -366 265 -390Q265 -414 282 -431Q299 -448 323 -448Q347 -448 364 -431Q381 -414 381 -390Q381 -366 364 -349Q347 -332 323 -332ZM25 -0L109 -140L685 -140L685 -0L25 -0ZM605 -0L605 -140L685 -140L685 -309L825 -340L825 -23Q825 -11 815 -6Q805 -1 795 -0.5Q785 -0 785 -0L605 -0ZM915 -0Q915 -0 905 -0.5Q895 -1 885 -6Q875 -11 875 -23L875 -769L1015 -800L1015 -140L1095 -140L1095 -0L915 -0ZM1391 -542Q1367 -542 1350 -559Q1333 -576 1333 -600Q1333 -624 1350 -641Q1367 -658 1391 -658Q1415 -658 1432 -641Q1449 -624 1449 -600Q1449 -576 1432 -559Q1415 -542 1391 -542ZM1218 -542Q1194 -542 1177 -559Q1160 -576 1160 -600Q1160 -624 1177 -641Q1194 -658 1218 -658Q1242 -658 1259 -641Q1276 -624 1276 -600Q1276 -576 1259 -559Q1242 -542 1218 -542ZM1415 -0L1415 -140L1595 -140L1595 -0L1415 -0ZM1055 -0L1055 -140L1335 -140L1335 -268L1475 -340L1475 -23Q1475 -11 1465 -6Q1455 -1 1445 -0.5Q1435 -0 1435 -0L1055 -0ZM1306.3 -170Q1259.5 -170 1220.8 -193Q1182 -216 1158.5 -254.8Q1135 -293.6 1135 -339.8Q1135 -387 1158.5 -425.7Q1182 -464.4 1221 -487.2Q1260 -510 1306.5 -510Q1353 -510 1391 -487Q1429 -464 1452 -425.7Q1475 -387.3 1475 -340Q1475 -293 1452 -254.5Q1429 -216 1391 -193Q1353 -170 1306.3 -170ZM1306 -310Q1319 -310 1327 -318.7Q1335 -327.4 1335 -340Q1335 -352.6 1327 -361.3Q1319 -370 1306 -370Q1293 -370 1284 -361.3Q1275 -352.6 1275 -340Q1275 -327.4 1284 -318.7Q1293 -310 1306 -310ZM1658 208Q1634 208 1617 191Q1600 174 1600 150Q1600 126 1617 109Q1634 92 1658 92Q1682 92 1699 109Q1716 126 1716 150Q1716 174 1699 191Q1682 208 1658 208ZM1555 -0L1555 -140L1635 -140L1635 -309L1775 -340L1775 -23Q1775 -11 1765 -6Q1755 -1 1745 -0.5Q1735 -0 1735 -0L1555 -0ZM1865 -0Q1865 -0 1855 -0.5Q1845 -1 1835 -6Q1825 -11 1825 -23L1825 -769L1965 -800L1965 -140L2045 -140L2045 -0L1865 -0ZM2005 -0L2005 -140L2085 -140L2085 -309L2225 -340L2225 -140L2285 -140L2285 -359L2425 -390L2425 -140L2485 -140L2485 -409L2625 -440L2625 -140L2745 -140L2745 -0L2005 -0ZM2705 -0L2705 -140L2905 -140L2952 -0L2705 -0ZM2949.3 -0Q2902.5 -0 2863.8 -23Q2825 -46 2801.5 -84.8Q2778 -123.6 2778 -169.8Q2778 -217 2801.5 -255.7Q2825 -294.4 2864 -317.2Q2903 -340 2949.5 -340Q2996 -340 3034 -317Q3072 -294 3095 -255.7Q3118 -217.3 3118 -170Q3118 -123 3095 -84.5Q3072 -46 3034 -23Q2996 -0 2949.3 -0ZM2949 -140Q2962 -140 2970 -148.7Q2978 -157.4 2978 -170Q2978 -182.6 2970 -191.3Q2962 -200 2949 -200Q2936 -200 2927 -191.3Q2918 -182.6 2918 -170Q2918 -157.4 2927 -148.7Q2936 -140 2949 -140Z"/><g transform="translate(419.03 0)"><path fill="var(--mq-g)" d="M128 40.4L178.91 91.32L128 142.23L77.09 91.32Z"/><path fill="var(--mq-y)" d="M187.91 107.77L238.82 158.68L187.91 209.6L137 158.68Z"/><path fill="var(--mq-b)" d="M68.09 107.77L119 158.68L68.09 209.6L17.18 158.68Z"/></g></svg>';
 const familyLink = (at = '') => h('a', { class: at ? `family ${at}` : 'family', href: FAMILY_URL, target: '_blank', rel: 'noopener noreferrer', title: 'ألعاب مسابقات',
   'aria-label': 'ألعاب مسابقات: تفتح صفحة الألعاب في نافذة جديدة', html: FAMILY_MARK, onclick: e => e.currentTarget.blur() });
-function go(name) { if (hostMenuOpen) { hostMenuOpen = false; document.removeEventListener('pointerdown', menuOutside, true); } if (name !== scene) document.getElementById('toast')?.remove(); scene = name; state.paused = false; ui.replaceChildren(); (scenes[name].enter || (() => {}))(); events.push({ scene: name }); }
+function go(name) { if (hostMenuOpen) { hostMenuOpen = false; document.removeEventListener('pointerdown', menuOutside, true); } if (name !== scene) document.getElementById('toast')?.remove(); scene = name; state.paused = false; ui.replaceChildren(); (scenes[name].enter || (() => {}))(); renderTray(); events.push({ scene: name }); }
 
 function renderAll() { if (scene !== 'play') return; renderHeader(); renderCard(); renderBoard(); renderTeams(); renderHostKey(); tellPresenter(); saveGame(); }
-function themeSeg(after) {
-  return h('div', { class: 'seg' }, h('button', { class: theme === 'light' ? 'on' : '', onclick: () => { setTheme('light'); after(); } }, 'فاتح'),
-    h('button', { class: theme === 'dark' ? 'on' : '', onclick: () => { setTheme('dark'); after(); } }, 'داكن'));
+const ICONS = {
+  pause: '<path d="M8.5 5v14M15.5 5v14"/>',
+  play: '<path d="M7.5 4.8v14.4L19 12z"/>',
+  sound: '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z"/><path d="M15.6 9.2a4 4 0 010 5.6M18.4 6.6a8 8 0 010 10.8"/>',
+  mute: '<path d="M4 9.5h3.5L12 5.8v12.4l-4.5-3.7H4z"/><path d="M4 3.5l16.5 17"/>',
+  help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.6a2.7 2.7 0 115 1.4c-.9 1-2.4 1.4-2.4 3"/><path d="M12 17.4h.01"/>',
+  sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  moon: '<path d="M20 14.6A8.5 8.5 0 019.4 4a8.5 8.5 0 1010.6 10.6z"/>',
+  menu: '<circle class="fl" cx="5" cy="12" r="2"/><circle class="fl" cx="12" cy="12" r="2"/><circle class="fl" cx="19" cy="12" r="2"/>'
+};
+const iconSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+/** Icon-only button. `on` (boolean) makes it a toggle: aria-pressed shows the state, `label` names the action. */
+const iconBtn = (name, label, onClick, o = {}) => h('button', { class: 'ib', type: 'button', id: o.id, title: label, 'aria-label': label, 'aria-pressed': o.on == null ? null : String(!!o.on), 'aria-haspopup': o.haspopup, 'aria-expanded': o.expanded, disabled: o.disabled, html: iconSvg(name), onclick: () => { sfx.click(); onClick(); } });
+// the header's theme switch: the icon and label name the theme it switches to
+const themeBtn = after => iconBtn(theme === 'light' ? 'moon' : 'sun', theme === 'light' ? 'المظهر الداكن' : 'المظهر الفاتح', () => { setTheme(theme === 'light' ? 'dark' : 'light'); after(); }, { id: 'ib-theme' });
+// The control strip, fixed at the same spot on every screen; a screen's header keeps a .traypad so nothing slides under it.
+function renderTray() {
+  const fid = document.activeElement && document.activeElement.closest && document.activeElement.closest('#tray') && document.activeElement.matches(':focus-visible') ? document.activeElement.id : '';
+  document.getElementById('tray')?.remove();
+  if (!scene) return;
+  const play = scene === 'play' && state;
+  const tray = h('div', { id: 'tray' },
+    themeBtn(() => { if (play) renderAll(); else go(scene); }),
+    iconBtn(muted ? 'mute' : 'sound', muted ? 'تشغيل الصوت' : 'كتم الصوت', () => setMuted(!muted), { id: 'ib-mute', on: muted }),
+    iconBtn('help', 'شرح اللعبة', () => { showHelp(); }, { id: 'ib-help' }),
+    play ? iconBtn(state.paused ? 'play' : 'pause', state.paused ? 'متابعة' : 'إيقاف مؤقت', () => { state.paused = !state.paused; renderHeader(); }, { id: 'ib-pause', on: state.paused }) : null,
+    play ? iconBtn('menu', 'قائمة المقدّم', toggleHostMenu, { id: 'menubtn', haspopup: 'menu', expanded: String(hostMenuOpen) }) : null);
+  document.body.append(tray);
+  const edge = tray.getBoundingClientRect().right + 12;
+  document.querySelectorAll('.traypad').forEach(el => { el.style.width = Math.max(0, edge - el.parentElement.getBoundingClientRect().left) + 'px'; });
+  if (fid) document.getElementById(fid)?.focus({ preventScroll: true });
 }
 let hostMenuOpen = false;
 const menuOutside = e => { if (!e.target.closest('#hostmenu, #menubtn')) closeHostMenu(); };
@@ -857,14 +894,10 @@ function renderHostMenu() {
   if (!hostMenuOpen || scene !== 'play') return;
   const row = (label, fn, cls = '') => B(label, 'ghost menurow ' + cls, fn);
   const menu = h('div', { id: 'hostmenu', class: 'panel hostmenu', role: 'menu', style: `top:${refs.header.offsetHeight + 4}px` },
-    themeSeg(renderAll),
     hostMode() === 'window' ? row(presenterOpen() ? 'شاشة المقدّم: متصلة' : 'افتح شاشة المقدّم', openPresenter) : null,
     row(`تعديل النقاط يدوياً (${tune.adjustStep})`, () => { closeHostMenu(); showAdjust(); }),
     row('سجل النقاط', () => { closeHostMenu(); showLog(); }),
     row(state.hide ? 'إظهار النقاط (H)' : 'إخفاء النقاط (H)', () => { state.hide = !state.hide; closeHostMenu(); renderAll(); }),
-    row(muted ? 'تشغيل الصوت (M)' : 'كتم الصوت (M)', () => setMuted(!muted)),
-    row(state.paused ? 'متابعة (P)' : 'إيقاف مؤقت (P)', () => { state.paused = !state.paused; renderHeader(); }),
-    row('شرح اللعبة', () => { closeHostMenu(); showHelp(); }),
     row('إنهاء المسابقة', () => { closeHostMenu(); confirmEnd(); }, 'danger'),
     h('div', { class: 'menukeys' }, h('b', {}, 'الاختصارات'), ...CONTROLS.map(c => h('div', { class: 'muted' }, c))));
   (document.getElementById('app') || ui).append(menu);
@@ -881,7 +914,8 @@ function renderHeader() {
     h('span', { class: 'chip stat', id: 'st-closed' }, 'مربعات مغلقة ', h('b', {}, N(R.closedCount(g)))),
     end,
     hostMode() === 'phone' && state ? keyChip() : null,
-    h('span', { class: 'sp' }), B('⋯', 'ghost', toggleHostMenu, { id: 'menubtn', 'aria-label': 'قائمة المقدّم', 'aria-haspopup': 'menu', 'aria-expanded': String(hostMenuOpen), style: 'font-size:26px;min-width:52px;line-height:1' })].filter(Boolean));
+    h('span', { class: 'sp' }), h('span', { class: 'traypad' })].filter(Boolean));
+  renderTray();
   if (hostMenuOpen) renderHostMenu();
 }
 function teamChip(i, on, fn) {
@@ -1155,10 +1189,8 @@ const scenes = {
         h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center' }, ...(game ? [B('متابعة اللعبة السابقة', 'pri', () => resumeGame(game), { 'data-primary': '1', style: 'padding:14px 34px;font-size:20px' }),
           B('لعبة جديدة', '', () => confirmBox('بدء لعبة جديدة؟', 'اللعبة السابقة لم تنتهِ، وتُحذف عند بدء لعبة جديدة.', 'نعم، لعبة جديدة', () => go('setup'), 'رجوع'), { style: 'padding:14px 26px;font-size:18px' })]
           : [B('مسابقة جديدة', 'pri', () => go('setup'), { 'data-primary': '1', style: 'padding:14px 34px;font-size:20px' })]),
-          B('بنك الأسئلة', '', () => go('bank'), { style: 'padding:14px 26px;font-size:18px' }),
-          B('شرح اللعبة', '', () => showHelp(), { style: 'padding:14px 26px;font-size:18px' })),
+          B('بنك الأسئلة', '', () => go('bank'), { style: 'padding:14px 26px;font-size:18px' })),
         game ? h('div', { class: 'muted', style: 'font-size:17px;margin-top:-10px' }, 'لعبة لم تنتهِ: الحقل ', N(game.state.g.field), '، ', game.state.names.length, ' فرق') : null,
-        themeSeg(() => go('title')),
         h('div', { class: 'panel', style: 'padding:12px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:14px' }, ...CONTROLS.map(c => h('span', { class: 'muted' }, c))),
         h('div', { class: 'muted', style: 'font-size:14px' }, qCount(bank.length), ' في البنك')));
     },
@@ -1181,8 +1213,8 @@ const scenes = {
         else { s.mines = v; setupErr = ''; }
         go('setup'); } });
       ui.append(h('div', { class: 'screen setup' },
-        h('div', { style: 'display:flex;align-items:center;gap:12px' }, LOGO(44), h('b', { style: 'font-size:24px' }, 'إعداد المسابقة'), h('span', { style: 'flex:1' }), themeSeg(() => go('setup')),
-          B('رجوع', '', () => go('title')), B('ابدأ', 'pri', () => { store.set('haql.settings', s); if (hostMode(s) === 'window') openPresenter(); reset(); go('play'); }, { 'data-primary': '1', id: 'startbtn', style: 'padding:8px 30px;font-size:18px' })),
+        h('div', { style: 'display:flex;align-items:center;gap:12px' }, LOGO(44), h('b', { style: 'font-size:24px' }, 'إعداد المسابقة'), h('span', { style: 'flex:1' }),
+          B('رجوع', '', () => go('title')), B('ابدأ', 'pri', () => { store.set('haql.settings', s); if (hostMode(s) === 'window') openPresenter(); reset(); go('play'); }, { 'data-primary': '1', id: 'startbtn', style: 'padding:8px 30px;font-size:18px' }), h('span', { class: 'traypad' })),
         h('div', { class: 'cols' },
           h('div', { class: 'col' },
             h('div', { class: 'panel box' }, h('h3', {}, 'الفرق'), h('div', { class: 'row' }, h('span', { class: 'lab' }, 'عدد الفرق'), seg('teams', [2, 3, 4, 5, 6].map(n => [n, String(n)]))), names),
@@ -1209,7 +1241,6 @@ const scenes = {
               s.end === 'timed' ? numF('المدة', 'minutes', CONFIG.minutes, 'دقيقة') : s.end === 'rounds' ? numF('الجولات', 'rounds', CONFIG.rounds, 'جولة')
                 : h('div', { class: 'hintline' }, s.end === 'clear' ? 'تنتهي المسابقة حين تُفتح كل المربعات الآمنة (تبقى الألغام مغلقة)، وتُعلن النتائج.' : 'ينهي المقدّم المسابقة متى شاء من ⋯ ثم «إنهاء المسابقة».'),
               s.end !== 'clear' ? h('div', { class: 'hintline' }, 'إذا انكشف الحقل قبل النهاية يُجهَّز حقل جديد وتبقى النقاط.') : null),
-            h('div', { class: 'panel box' }, h('h3', {}, 'الصوت'), h('div', { class: 'seg' }, h('button', { class: muted ? '' : 'on', onclick: () => { setMuted(false); go('setup'); } }, 'يعمل'), h('button', { class: muted ? 'on' : '', onclick: () => { setMuted(true); go('setup'); } }, 'مكتوم'))),
             h('div', { class: 'panel box' }, h('h3', {}, 'تذكير'), h('div', { class: 'hintline' }, 'الرقم على المربع المفتوح هو عدد الألغام في المربعات الثمانية حوله. اللغم يخصم نقاطاً ويمكن أن تنزل النقاط تحت الصفر.'))))));
     },
     update() {}, draw() { backdrop(); },
@@ -1238,7 +1269,7 @@ const scenes = {
       ui.append(h('div', { class: 'screen' },
         h('div', { style: 'display:flex;align-items:center;gap:12px' }, h('b', { style: 'font-size:26px' }, 'بنك الأسئلة'), h('span', { class: 'chip' }, qCount(bank.length)), h('span', { style: 'flex:1' }),
           B('استعادة الأسئلة الأصلية', '', () => confirmBox('استعادة الأسئلة الأصلية؟', `يُحذف ما في البنك الآن (${qCount(bank.length)})، وتعود الأسئلة الأصلية (${qCount(DEFAULT_BANK.length)}).`, 'نعم، استعدها',
-            () => { bank = DEFAULT_BANK.map(r => r.slice()); saveBank(); go('bank'); }, 'إلغاء')), B('رجوع', '', () => go('title'), { 'data-primary': '1' })),
+            () => { bank = DEFAULT_BANK.map(r => r.slice()); saveBank(); go('bank'); }, 'إلغاء')), B('رجوع', '', () => go('title'), { 'data-primary': '1' }), h('span', { class: 'traypad' })),
         h('div', { class: 'grid2', style: 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' },
           h('div', { class: 'panel box' }, h('h3', {}, 'إضافة سؤال'),
             h('div', { class: 'addq' }, inp('cat', 'التصنيف'), inp('q', 'نص السؤال')),

@@ -28,7 +28,7 @@
     return {
       size: SIZES.includes(Number(o.size)) ? Number(o.size) : 5,
       rounds: ROUNDS.includes(Number(o.rounds)) ? Number(o.rounds) : 3,
-      answerTime: at === 0 ? 0 : Number.isFinite(at) && at >= 10 ? Math.min(60, Math.round(at)) : 30,
+      answerTime: at >= 5 && at <= 180 ? Math.round(at) : 30, // the standard 5–180 s; an old 0 («بلا مؤقت») or junk is the default
       names: NAMES.map((d, i) => (String(names[i] || '').trim().slice(0, 20) || d)),
     };
   }
@@ -110,7 +110,19 @@
 
   const matchResult = wins => (wins[0] > wins[1] ? 1 : wins[1] > wins[0] ? 2 : 0);
 
+  /** «أربعة خيارات» for bank row bi ([letter, question, answer]): the answer plus three other answers, same letter first
+      (so the wrong ones are just as plausible), then any letter when the letter runs short. Distinct after trimming. */
+  function choicesFor(bank, bi, rng) {
+    const right = String(bank[bi][2]).trim(), seen = new Set([right]), pick = [];
+    const shuffled = rows => { const a = rows.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const take = rows => { for (const r of shuffled(rows)) { const x = String(r[2]).trim(); if (pick.length < 3 && x && !seen.has(x)) { seen.add(x); pick.push(x); } } };
+    take(bank.filter((r, j) => j !== bi && r[0] === bank[bi][0]));
+    if (pick.length < 3) take(bank.filter(r => r[0] !== bank[bi][0]));
+    const k = Math.floor(rng() * (pick.length + 1)), choices = pick.slice(0, k).concat([right], pick.slice(k));
+    return { choices, right: k };
+  }
+
   const api = { LETTERS, SIZES, ROUNDS, normLetter, showLetter, cleanSettings, neighbours, winner, drawLetters, newRound, verdict, setCell,
-    firstPicker, randomOpenCell, matchOver, matchResult };
+    firstPicker, randomOpenCell, matchOver, matchResult, choicesFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KhaliyaRules = api;
 })(typeof window !== 'undefined' ? window : globalThis);

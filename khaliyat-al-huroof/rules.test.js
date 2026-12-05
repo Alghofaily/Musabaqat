@@ -33,11 +33,12 @@ test('settings: defaults, allowed values only, names trimmed', () => {
   assert.deepStrictEqual([d.size, d.rounds, d.answerTime], [5, 3, 30]);
   assert.deepStrictEqual(d.names, ['البرتقالي', 'الأزرق']);
   const s = R.cleanSettings({ size: 6, rounds: 0, answerTime: 0, names: ['  النحل ', ''] });
-  assert.deepStrictEqual([s.size, s.rounds, s.answerTime], [6, 0, 0]);
+  assert.deepStrictEqual([s.size, s.rounds, s.answerTime], [6, 0, 30]); // no «بلا مؤقت» any more: an old 0 is the default
   assert.deepStrictEqual(s.names, ['النحل', 'الأزرق']);
   const bad = R.cleanSettings({ size: 7, rounds: 4, answerTime: 3, names: 'x' });
   assert.deepStrictEqual([bad.size, bad.rounds, bad.answerTime], [5, 3, 30]);
-  assert.strictEqual(R.cleanSettings({ answerTime: 75 }).answerTime, 60);
+  assert.strictEqual(R.cleanSettings({ answerTime: 75 }).answerTime, 75);   // the standard range is 5 to 180
+  assert.deepStrictEqual([5, 180, 4, 181].map(a => R.cleanSettings({ answerTime: a }).answerTime), [5, 180, 30, 30]);
   assert.strictEqual(R.cleanSettings({ names: ['ا'.repeat(40)] }).names[0].length, 20);
 });
 
@@ -135,4 +136,32 @@ test('the match: best of N ends at a majority, no limit never ends, the result',
   assert.strictEqual(R.matchOver([3, 1], 5), true);
   assert.strictEqual(R.matchOver([9, 0], 0), false);   // no limit: the host ends it
   assert.deepStrictEqual([R.matchResult([2, 1]), R.matchResult([0, 1]), R.matchResult([2, 2])], [1, 2, 0]);
+});
+
+// «أربعة خيارات»: the bank has no wrong choices, so they are other answers that start with the same letter
+const letterBank = [['ب', 'س1', 'بغداد'], ['ب', 'س2', 'بيروت'], ['ب', 'س3', 'باريس'], ['ب', 'س4', 'برلين'], ['ب', 'س5', 'بكين'], ['ب', 'س6', 'بوخارست'],
+  ['ت', 'س7', 'تونس'], ['ت', 'س8', 'طوكيو'], ['م', 'س9', 'مسقط'], ['م', 'س10', 'مدريد']];
+
+test('choicesFor gives four distinct choices with the answer at right', () => {
+  const c = R.choicesFor(letterBank, 0, rngFrom(1));
+  assert.strictEqual(c.choices.length, 4);
+  assert.strictEqual(new Set(c.choices).size, 4);
+  assert.strictEqual(c.choices[c.right], 'بغداد');
+});
+
+test('choicesFor wrong choices share the letter when enough exist', () => {
+  const c = R.choicesFor(letterBank, 2, rngFrom(2));
+  const sameLetter = letterBank.filter(r => r[0] === 'ب').map(r => r[2]);
+  c.choices.forEach((x, k) => { if (k !== c.right) assert.ok(sameLetter.includes(x) && x !== 'باريس', x); });
+});
+
+test('choicesFor fills from other letters when a letter is short', () => {
+  const c = R.choicesFor(letterBank, 6, rngFrom(3)); // ت has one other answer
+  assert.strictEqual(new Set(c.choices).size, 4);
+  assert.strictEqual(c.choices[c.right], 'تونس');
+  assert.ok(c.choices.includes('طوكيو'), 'the same-letter answer comes first');
+});
+
+test('choicesFor is deterministic for a seed', () => {
+  assert.deepStrictEqual(R.choicesFor(letterBank, 1, rngFrom(9)), R.choicesFor(letterBank, 1, rngFrom(9)));
 });
