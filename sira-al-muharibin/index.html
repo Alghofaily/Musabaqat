@@ -177,24 +177,24 @@
   .hostmenu { position: absolute; left: 12px; z-index: 40; min-width: 300px; padding: 10px; display: grid; gap: 4px; }
   .hostmenu .seg { justify-self: start; }
   .hostmenu .btn.menurow { justify-content: flex-start; text-align: start; min-height: 44px; font-size: 16px; width: 100%; }
-  /* intro: the warrior arms up. The shield rises and settles first; then the whole left sword slides in tip-first along its diagonal
-     and disappears behind the shield (the halo mask stays still while the sword moves), then the right sword does the same (user, 2026-11-30).
-     A glint runs down both blades and the name is written in from the right last. Every timing is a share of --t (config introTime). */
-  #intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; background: var(--bg); animation: intro-out var(--t) linear both; }
+  /* intro: the helmet is built in pixels (user, Gate 3, 2026-12-06). Its rows stack up from the neck guard to the brow, one row at a
+     time, each lifting in two steps; the red crest drops onto the dome and bounces once; the shine blinks on; the name is written in
+     from the right last. Steps, not easing: pixels snap into place. Every timing is a share of --t (config introTime). */
+  #intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; background: var(--bg); animation: intro-out var(--t) linear both;
+    --hk: #3b2418; --hr: #b8283a; --hm: #c9ccd3; --hw: #fff; --hh: #1e140d; }
+  body:not(.light) #intro { --hk: #140b06; --hr: #e0485a; --hm: #dfe2e8; --hh: #140b06; }
   #intro.i-skip { animation: intro-skip .2s linear both; }
-  #intro .i-lk { width: 88vmin; height: auto; display: block; overflow: visible; }
-  #intro .i-sh, #intro .i-sw, #intro .i-gl { transform-box: fill-box; }
-  #intro .i-sh { animation: i-sh var(--t) both; }
-  #intro .i-sw1 { animation: i-sw1 var(--t) both; } #intro .i-sw2 { animation: i-sw2 var(--t) both; }
-  #intro .i-gl { opacity: 0; animation: i-gl var(--t) both; }
+  #intro .i-lk { width: 88vmin; height: auto; display: block; overflow: visible; shape-rendering: crispEdges; }
+  #intro .i-row { animation: i-row var(--t) steps(2, end) both; animation-delay: calc(var(--i) * var(--t) * .03); }
+  #intro .i-cr { animation: i-cr var(--t) steps(3, end) both; }
+  #intro .i-w { animation: i-w var(--t) steps(1, end) both; }
   #intro .i-nm { animation: i-nm var(--t) both; }
   @keyframes intro-out { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes intro-skip { to { opacity: 0; } }
-  @keyframes i-sh { 0%, 2% { opacity: 0; transform: translateY(24px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 12% { opacity: 1; transform: translateY(-3px); animation-timing-function: ease-in-out; } 18%, 100% { opacity: 1; transform: none; } }
-  @keyframes i-sw1 { 0%, 20% { opacity: 0; transform: translate(-170px, -170px); animation-timing-function: cubic-bezier(.3, .55, .2, 1); } 23% { opacity: 1; } 42%, 100% { opacity: 1; transform: none; } }
-  @keyframes i-sw2 { 0%, 44% { opacity: 0; transform: translate(170px, -170px); animation-timing-function: cubic-bezier(.3, .55, .2, 1); } 47% { opacity: 1; } 66%, 100% { opacity: 1; transform: none; } }
-  @keyframes i-gl { 0%, 68% { opacity: 0; transform: translateX(-170px); } 70% { opacity: .9; transform: translateX(-160px); } 79% { opacity: .9; transform: translateX(160px); } 81%, 100% { opacity: 0; transform: translateX(170px); } }
-  @keyframes i-nm { 0%, 66% { clip-path: inset(0 0 0 100%); animation-timing-function: cubic-bezier(.3, .6, .3, 1); } 88%, 100% { clip-path: inset(0); } }
+  @keyframes i-row { 0% { opacity: 0; transform: translateY(14px); } 4%, 100% { opacity: 1; transform: none; } }
+  @keyframes i-cr { 0%, 38% { opacity: 0; transform: translateY(-140px); } 39% { opacity: 1; transform: translateY(-140px); } 47% { transform: translateY(0); } 50% { transform: translateY(-14px); } 53%, 100% { opacity: 1; transform: none; } }
+  @keyframes i-w { 0%, 56% { opacity: 0; } 58% { opacity: 1; } 61% { opacity: .2; } 64%, 100% { opacity: 1; } }
+  @keyframes i-nm { 0%, 62% { clip-path: inset(0 0 0 100%); animation-timing-function: cubic-bezier(.3, .6, .3, 1); } 84%, 100% { clip-path: inset(0); } }
   @media (prefers-reduced-motion: reduce) { #intro, #intro * { animation: none !important; } }
   /* Musabaqat family link, top-left of the title and results screens */
   .family { position: absolute; top: 20px; right: 26px; z-index: 2; display: block; height: 62px; padding: 6px; box-sizing: border-box; border-radius: 10px; line-height: 0; }
@@ -224,6 +224,23 @@
   .bwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 3px var(--brick), 0 10px 26px rgba(0,0,0,.25); }
   .wall { flex: none; height: 44px; background-color: color-mix(in srgb, var(--ground) 40%, #000); background-image: linear-gradient(var(--mortar), var(--mortar)), linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.14)), repeating-linear-gradient(90deg, var(--brick) 0 38px, transparent 38px 70px);
     background-position: 0 100%, 0 100%, 12px 0; background-size: 100% 12px, 100% 14px, 100% 32px; background-repeat: no-repeat; }
+  /* the pixel arena (pixel.js): one canvas, and a DOM seat over each gladiator for its name ribbon, the target click and the screen reader */
+  .parena { position: relative; flex: 1; min-height: 0; }
+  .parena canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .seat { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-radius: 10px; }
+  .ribbon { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; max-width: 300px; box-sizing: border-box; padding: 0 18px; font-weight: 700; line-height: 1;
+    background: #efdfb4; color: #2a1d14; box-shadow: inset 0 0 0 3px #2a1d14, inset 0 -6px 0 #d8c08a; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%); }
+  .dark .ribbon { background: #d9c79c; box-shadow: inset 0 0 0 3px #1a120c, inset 0 -6px 0 #b9a273; }
+  .ribbon .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seat.out .ribbon { filter: grayscale(1) brightness(.8); }
+  .seat.win .ribbon, .seat.cur:not(.out) .ribbon { background: var(--gold); } /* the team whose turn it is: a gold ribbon reads from the back row */
+  .seat.hl { outline: 4px solid var(--text); outline-offset: 3px; }
+  .seat.tgt { cursor: pointer; outline: 5px solid var(--text); outline-offset: 2px; animation: stgt 1s ease-in-out infinite; }
+  .seat.tgt:hover, .seat.tgt:focus-visible { outline-color: var(--accent); }
+  @keyframes stgt { 50% { outline-width: 9px; outline-offset: 0; } }
+  .seat .kh { position: absolute; top: calc(var(--rib) + 6px); right: calc(50% + var(--fw) / 2 + 2px); z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--bg); border: 3px solid var(--bg); font-weight: 700; font-size: 24px; }
+  .seat .gone, .seat .hid { margin-bottom: 2px; padding: 2px 12px; border-radius: 6px; background: var(--panel2); border: 3px solid var(--muted); color: var(--muted); font-size: 22px; font-weight: 700; transform: rotate(-4deg); white-space: nowrap; }
+  .seat .hid { transform: none; letter-spacing: 6px; }
   .arena { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 22px 22px; padding: 16px 20px 20px; }
   .arena.pick { padding-bottom: 72px; }
   .arena.compact { gap: 6px; padding: 8px; }
@@ -248,6 +265,7 @@
   .pc .crk.hi { stroke: var(--shieldhi); stroke-width: 4.4; }
   .pc.shield .crk:not(.hi) { stroke-width: 2.4; }
   .pc .crk { fill: none; stroke: var(--crack); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pc.px .crk { stroke: none; } /* a pixel crack is filled rects, not a vector line */
   .tcard.cur { border-color: var(--c); box-shadow: 0 0 0 3px var(--c), 0 12px 26px rgba(0,0,0,.28); transform: translateY(-4px); }
   .tcard.out .banner { transform: translateY(20px) rotate(-1.5deg); filter: grayscale(1) brightness(.85); opacity: .8; }
   .tcard.out { background: color-mix(in srgb, var(--panel) 70%, var(--ground)); }
@@ -289,8 +307,6 @@
   @keyframes shslide { from { transform: translateY(-140%) scale(.7); opacity: 0; } 70% { opacity: 1; } to { transform: none; opacity: 1; } }
   @keyframes hfill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
   .fxl { position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; border-radius: 10px; }
-  .spear { position: absolute; left: 0; top: 0; width: 150px; height: 25px; opacity: 0; }
-  .spear svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .shard { position: absolute; width: 14px; height: 14px; clip-path: polygon(10% 0, 100% 30%, 60% 100%, 0 70%); }
   .shard:nth-child(2n) { clip-path: polygon(0 20%, 80% 0, 100% 80%, 30% 100%); }
   .kobig { position: absolute; left: 50%; top: 50%; z-index: 8; display: grid; justify-items: center; gap: 4px; padding: 14px 64px 22px; border-radius: 16px; background: var(--panel); color: var(--text); border: 6px solid var(--c);
@@ -299,13 +315,8 @@
   .kobig .kon { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; color: var(--muted); }
   @keyframes kobig { 0% { opacity: 1; transform: translate(-50%, -80%) rotate(-10deg) scale(.6); } 14% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1.06); } 22%, 86% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-3deg) scale(1); } }
   .mlayer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
-  .mtray { position: absolute; pointer-events: auto; display: grid; gap: 8px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: var(--panel); border: 4px solid var(--c); box-shadow: 0 18px 40px rgba(0,0,0,.45); animation: trayin .3s cubic-bezier(.16, 1, .3, 1) both; container-type: size; grid-template-rows: repeat(3, minmax(0, 1fr)); transform-origin: top center; }
-  @keyframes trayin { from { transform: scale(.9); } }
-  .mtray .mv { min-height: 0; padding: 4px 12px; }
-  .mtray .mv b { font-size: clamp(16px, 9cqh, 30px); } .mtray .mv .ico { width: clamp(28px, 17cqh, 54px); height: clamp(28px, 17cqh, 54px); }
-  @container (max-width: 340px) { .mtray .mv small { display: none; } }
-  .mtray .mv:disabled .ico, .mtray .mv:disabled b { opacity: .5; }
-  .mtray .mv:disabled { opacity: 1; }
+  .moves { display: grid; gap: 10px; }
+  .mv:disabled .ico, .mv:disabled b { opacity: .5; }
   .pickbar { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 5; padding: 6px 26px 8px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 26px; font-weight: 700; pointer-events: none; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
   .cnt { display: inline-flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 700; }
   .cnt .cn svg.pc { width: 34px; height: auto; display: block; } .cnt .cn + * { margin-inline-end: 8px; }
@@ -342,7 +353,12 @@
   .hs .blk { display: flex; justify-content: center; align-items: center; gap: 8px; border-radius: 8px 8px 0 0; background: var(--gold); color: var(--night); font-size: 20px; font-weight: 700; transform-origin: bottom; }
   .hs .blk svg { width: 30px; height: 30px; display: block; }
   .hs .blk svg path:first-child, .hs .blk svg rect { fill: var(--night); } .hs .blk svg path:nth-child(2) { stroke: var(--night); }
-  .hs .sp { width: 100px; height: 16px; opacity: 0; } .hs .sp svg { width: 100%; height: 100%; display: block; } .hs .sp.fl svg { transform: scaleX(-1); }
+  .hs .figw { display: grid; justify-content: center; margin: 2px 0; } .hs .figw > * { grid-area: 1 / 1; } .hs .figw svg { height: 48px; width: auto; display: block; }
+  .hs .fd { opacity: 0; } .hs .px { image-rendering: pixelated; }
+  .hs .oa .fu { animation: hs-pcA var(--d) infinite both; } .hs .ob .fu { animation: hs-pcB var(--d) infinite both; }
+  .hs .oa .fd { animation: hs-fdA var(--d) infinite both; } .hs .ob .fd { animation: hs-fdB var(--d) infinite both; }
+  @keyframes hs-fdA { 0%, 14% { opacity: 0; } 22%, 100% { opacity: 1; } } @keyframes hs-fdB { 0%, 34% { opacity: 0; } 44%, 100% { opacity: 1; } }
+  .hs .sp { width: 100px; height: 22px; opacity: 0; } .hs .sp svg { width: 100%; height: 100%; display: block; } .hs .sp.fl svg { transform: scaleX(-1); }
   .hs .shards polygon { stroke-width: .8; stroke-linejoin: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
   .hs .shd { fill: var(--shield); stroke: var(--shieldedge); } .hs .shh { fill: var(--heart); stroke: var(--heartedge); }
   .hs .so { opacity: 0; } .hs .hp { opacity: 0; }
@@ -444,6 +460,7 @@
 <script src="config.js"></script>
 <script src="questions.js"></script>
 <script src="rules.js"></script>
+<script src="pixel.js"></script>
 <script src="csv.js"></script>
 <script src="order.js"></script>
 <script src="pack.js"></script>
@@ -541,10 +558,12 @@ const sfx = {
   right: () => [660, 880, 1320].forEach((f, i) => tone(f, 0.16, 'triangle', 0.22, i * 0.08)),
   wrong: () => { tone(200, 0.3, 'sawtooth', 0.16); tone(150, 0.4, 'sawtooth', 0.14, 0.1); },
   tick: () => tone(1200, 0.035, 'square', 0.1),
-  hit: () => { tone(140, 0.22, 'sawtooth', 0.3); tone(80, 0.3, 'square', 0.22, 0.03); tone(520, 0.06, 'square', 0.12); },
-  shield: () => { tone(660, 0.12, 'square', 0.12); tone(990, 0.22, 'triangle', 0.18, 0.07); tone(1320, 0.18, 'triangle', 0.12, 0.14); },
-  heal: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, 'sine', 0.2, i * 0.09)),
-  ko: () => { [330, 262, 196, 131].forEach((f, i) => tone(f, 0.3, 'sawtooth', 0.2, i * 0.16)); tone(70, 0.7, 'square', 0.22, 0.1); },
+  // the arena's moves in 8-bit square waves, to match the pixel art
+  throw: () => [880, 660, 440].forEach((f, i) => tone(f, 0.05, 'square', 0.08, i * 0.035)),
+  hit: () => { tone(110, 0.16, 'square', 0.2); tone(73, 0.22, 'square', 0.18, 0.04); tone(440, 0.04, 'square', 0.1); },
+  shield: () => [523, 784, 1047].forEach((f, i) => tone(f, 0.09, 'square', 0.1, i * 0.06)),
+  heal: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.1, 'square', 0.09, i * 0.07)),
+  ko: () => { [392, 330, 262, 196, 131].forEach((f, i) => tone(f, 0.16, 'square', 0.13, i * 0.12)); tone(65, 0.5, 'square', 0.16, 0.6); },
   bad: () => tone(240, 0.14, 'square', 0.12),
   good: () => [740, 988].forEach((f, i) => tone(f, 0.12, 'triangle', 0.2, i * 0.08)),
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.22, 'triangle', 0.22, i * 0.12)),
@@ -842,19 +861,22 @@ function doMove(m, target) {
 }
 
 // ---- The attack and knock-out sequence ----------------------------------------------------------------------
-// attacker pulses, a spear flies to the target, the hit piece cracks (a lost piece shatters), a hold, and only then the turn highlight moves.
-// A knock-out adds the banner falling off the card and a big «حظ أوفر» over the arena. Every duration is a share of CONFIG.fxTime (see the CSS).
-const FX = { pulse: .125, fly: .25, hold: .4375, drop: .375, ko: 1, beat: .3125 };
+// the attacker winds up and throws, a pixel spear flies to the target, the target reels, the hit piece cracks (a lost piece shatters), a hold, and only then
+// the turn marker moves. A knock-out adds the fall and a big «حظ أوفر» over the arena. drawArena paints f.anims / f.spear / f.sparks each frame.
+// Every duration is a share of CONFIG.fxTime.
+const FX = { pulse: .125, fly: .25, hold: .4375, drop: .375, ko: 1, beat: .5 };
 const fxMs = k => FX[k] * tune.fxTime * 1000;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let fxSeq = 0;
 const fxBusy = () => !!(refs && refs.fx);
-function cancelFx() { fxSeq++; if (refs) { refs.fx = null; refs.hl = null; if (refs.fxl) refs.fxl.replaceChildren(); } }
+function cancelFx() { fxSeq++; if (refs) { refs.fx = null; refs.hl = null; refs.rise = null; if (refs.fxl) refs.fxl.replaceChildren(); } }
 function layerRect(el) { // an element's box in the arena column's own (unscaled) pixels
   const b = refs.bd.getBoundingClientRect(), r = el.getBoundingClientRect(), k = b.width / refs.bd.offsetWidth || 1;
   return { x: (r.left - b.left) / k, y: (r.top - b.top) / k, w: r.width / k, h: r.height / k };
 }
-const cardEl = i => refs.field.querySelector(`.tcard[data-team="${i}"]`);
+const cardEl = i => refs.field.querySelector(`.seat[data-team="${i}"]`);
+const pxToLayer = r => { const c = layerRect(refs.pxc), K = refs.px.K; return { x: c.x + r.x / K, y: c.y + r.y / K, w: r.w / K, h: r.h / K }; };
+const pieceRect = (i, kind, k) => pxToLayer(pxIcon(refs.px, i, kind, k));
 function planFx(m, t, tg, B, A, ko) {
   cancelFx();
   const snd = ko ? sfx.ko : m === 'attack' ? sfx.hit : m === 'shield' ? sfx.shield : sfx.heal;
@@ -864,30 +886,24 @@ function planFx(m, t, tg, B, A, ko) {
     if (ko) koBanner(tg);
     return null;
   }
-  const f = { m, act: t, tg, cur: t, show: {}, step: 'pulse', t0: performance.now(), fresh: null, ko, B, A, snd };
+  const now = performance.now(), f = { m, act: t, tg, cur: t, show: {}, step: 'pulse', t0: now, fresh: null, ko, B, A, snd, anims: {}, spear: null, sparks: null };
   if (m === 'attack') {
     f.kind = B[tg].shields > 0 ? 'shield' : 'heart';
     f.idx = (f.kind === 'shield' ? B[tg].shields : B[tg].hearts) - 1;
     f.lost = f.kind === 'shield' ? A[tg].shields < B[tg].shields : A[tg].hearts < B[tg].hearts;
     f.show[tg] = B[tg];
+    f.anims[t] = { anim: 'attack', t0: now, dur: fxMs('pulse') / .45 }; // the attack timeline throws at .45: exactly when the spear leaves
   } else {
     f.step = 'beat'; f.kind = m === 'shield' ? 'shield' : 'heart';
     f.fresh = { team: t, kind: f.kind, idx: (m === 'shield' ? A[t].shields : A[t].hearts) - 1, mode: 'new' };
+    f.anims[t] = { anim: m === 'shield' ? 'guard' : 'heal', t0: now, dur: fxMs('beat') };
+    f.sparks = { team: t, gold: m === 'shield', t0: now, dur: fxMs('beat') };
   }
   refs.fx = f; return f;
 }
 function koBanner(i) {
   const el = h('div', { class: 'kobig', style: `--c:${tcol(i)}`, role: 'status' }, h('div', { class: 'kon' }, badge(i, 44), T(i)), h('div', { class: 'kot' }, 'حظ أوفر'));
   refs.fxl.append(el); setTimeout(() => el.remove(), fxMs('ko') + 100);
-}
-function flySpear(from, to) {
-  const el = h('div', { class: 'spear', html: SPEAR_SVG }), dx = to.x + to.w / 2 - (from.x + from.w / 2), dy = to.y + to.h / 2 - (from.y + from.h / 2);
-  const ang = Math.atan2(dy, dx), deg = ang * 180 / Math.PI, pose = (x, y) => `translate(${x - 75}px, ${y - 12.5}px) rotate(${deg}deg)`;
-  const sx = from.x + from.w / 2, sy = from.y + from.h / 2, ex = to.x + to.w / 2 - Math.cos(ang) * 56, ey = to.y + to.h / 2 - Math.sin(ang) * 56;
-  refs.fxl.append(el);
-  el.animate([{ transform: pose(sx, sy), opacity: 0 }, { transform: pose(sx + (ex - sx) * .1, sy + (ey - sy) * .1), opacity: 1, offset: .12 }, { transform: pose(ex, ey), opacity: 1 }],
-    { duration: fxMs('fly'), easing: 'cubic-bezier(.45, 0, .85, .55)', fill: 'forwards' });
-  return el;
 }
 function shards(r, kind) { // the lost piece breaks into pieces that fall and fade
   const col = kind === 'shield' ? 'var(--shield)' : 'var(--heart)', sz = Math.max(10, r.w * .42);
@@ -904,16 +920,17 @@ async function runFx(f) {
   try {
     if (f.m === 'attack') {
       await wait(fxMs('pulse')); if (!live()) return;
-      const el = cardEl(f.tg).querySelector(f.kind === 'shield' ? '.shields' : '.hearts').children[f.idx];
-      const to = layerRect(el), from = layerRect(cardEl(f.act));
-      at('fly'); const sp = flySpear(from, to); await wait(fxMs('fly')); if (!live()) return;
-      sp.remove();
+      const to = pieceRect(f.tg, f.kind, f.idx);
+      f.spear = { t0: performance.now(), dur: fxMs('fly') }; at('fly'); sfx.throw(); await wait(fxMs('fly')); if (!live()) return;
+      f.spear = null;
       f.show = f.ko ? { [f.tg]: Object.assign({}, f.A[f.tg], { out: false }) } : {};
       f.fresh = { team: f.tg, kind: f.kind, idx: f.idx, mode: f.lost ? 'lost' : 'crack' };
+      f.anims[f.tg] = { anim: 'hit', t0: performance.now(), dur: fxMs('hold') };
       at('impact'); sfx.hit(); if (f.lost) shards(to, f.kind);
       await wait(fxMs('hold')); if (!live()) return;
       if (f.ko) {
-        f.show = {}; f.fresh = null; at('drop'); sfx.ko(); await wait(fxMs('drop')); if (!live()) return;
+        f.show = {}; f.fresh = null; f.anims[f.tg] = { anim: 'ko', t0: performance.now(), dur: fxMs('drop') };
+        at('drop'); sfx.ko(); await wait(fxMs('drop')); if (!live()) return;
         at('ko'); koBanner(f.tg); await wait(fxMs('ko')); if (!live()) return;
       }
     } else { f.snd(); await wait(fxMs('beat')); if (!live()) return; }
@@ -938,8 +955,9 @@ function adjustAct(i, kind, d) {
   undo = null; refs.anim = null; cancelFx();
   const text = kind === 'back' ? `${T(i)} عاد إلى الساحة بقلب واحد` : `تعديل يدوي: ${T(i)}، ${kind === 'hearts' ? (d > 0 ? 'قلب زائد' : 'قلب أقل') : (d > 0 ? 'درع زائد' : 'درع أقل')}`;
   state.log.push({ r: state.round, team: i, text }); state.last = text;
+  if (kind === 'back' && !still()) refs.rise = { team: i, anim: 'rise', t0: performance.now(), dur: fxMs('drop') * 2 }; // the fallen fighter gets up
   syncAfterOverride(); renderAll();
-  toast(text, () => { state = pre; refs.anim = null; renderAll(); if (document.getElementById('adjust')) showAdjust(); });
+  toast(text, () => { state = pre; refs.anim = null; refs.rise = null; renderAll(); if (document.getElementById('adjust')) showAdjust(); });
   if (document.getElementById('adjust')) showAdjust();
 }
 
@@ -996,7 +1014,7 @@ function renderHeader() {
   const fid = refs.header.contains(document.activeElement) && document.activeElement.matches(':focus-visible') ? document.activeElement.id : ''; // keyboard focus only: a mouse click must not keep Enter/Space
   refs.header.replaceChildren(...[
     LOGO(40), h('b', { class: 'ttl', style: 'font-size:20px' }, TITLE),
-    h('span', { class: 'chip stat', id: 'st-alive' }, 'في الساحة ', h('b', {}, N(`${alive} / ${g.teams.length}`))),
+    h('span', { class: 'chip stat', id: 'st-alive' }, 'في الساحة ', h('b', {}, N(alive), ' من ', N(g.teams.length))),
     h('span', { class: 'chip stat', id: 'st-round' }, settings.mode === 'fast' ? 'سؤال ' : 'جولة ', h('b', {}, N(settings.mode === 'fast' ? state.turns + 1 : state.round))),
     end,
     hostMode() === 'phone' && state ? keyChip() : null,
@@ -1079,11 +1097,16 @@ function renderCard() {
     return;
   }
   if (p === 'act') {
-    const picking = state.pick === 'attack';
+    const picking = state.pick === 'attack', av = R.availableMoves(g, i), tm = g.teams[i], S = g.s;
+    const tok = (k, label, desc, icon) => h('button', { class: 'mv ' + k, disabled: !av[k] || fxBusy(), 'data-mv': k, onclick: () => { sfx.click(); chooseMove(k); } },
+      h('span', { class: 'ico', html: icon }), h('span', {}, h('b', {}, label), h('small', {}, av[k] ? desc : moveWhy(k))));
     c.replaceChildren(turnHead(picking ? 'هجوم' : 'دورك', i), h('div', { class: 'body' },
       h('div', { class: 'hint', id: 'stageline' }, picking ? 'اختر الفريق المستهدف' : `${T(i)}: اختر حركة`),
-      h('div', { class: 'muted', style: 'font-size:18px;line-height:1.6' }, picking ? `اضغط بطاقة الفريق في الساحة. الضربة تصيب أعلى درع، وإن لم يبقَ درع فأعلى قلب.`
-        : 'الحركات الثلاث على بطاقة الفريق في الساحة. حركة واحدة ثم يمرّ الدور.'),
+      picking ? h('div', { class: 'muted', style: 'font-size:18px;line-height:1.6' }, 'اضغط على محارب الفريق في الساحة. الضربة تصيب أعلى درع، وإن لم يبقَ درع فأعلى قلب.')
+        : h('div', { class: 'moves', role: 'group', 'aria-label': `${T(i)}: اختر حركة` },
+          tok('attack', 'هجوم', 'اختر فريقاً تضربه', ICON_ATTACK),
+          tok('shield', 'درع', `+1 · عندك ${tm.shields} من ${S.shields}`, ICON_SHIELD),
+          tok('heal', 'علاج', `+1 · عندك ${tm.hearts} من ${S.hearts}`, ICON_HEAL)),
       state.msg ? h('div', { class: 'pvmsg down' }, state.msg) : null,
       state.last ? h('div', { class: 'note', id: 'lastnote' }, state.last) : null,
       h('div', { style: 'margin-top:auto;display:flex;gap:10px' }, picking ? B(withIcon('back', 'إلغاء'), '', () => { state.pick = null; renderAll(); }, { id: 'cancelpick' }) : null)));
@@ -1107,27 +1130,159 @@ function renderArena() {
   const picking = state.phase === 'act' && state.pick === 'attack' && !state.paused, tg = picking ? R.targets(g, state.cur) : [];
   const hl = refs.hl && performance.now() < refs.hl.until ? refs.hl.team : -1;
   stage.style.setProperty('--fx', tune.fxTime + 's');
-  const arena = h('div', { class: 'arena' + (q ? ' compact' : '') + (picking ? ' pick' : ''), style: `--cols:${q ? 1 : n <= 4 ? 2 : 3}`, role: 'group', 'aria-label': 'الساحة' },
-    ...g.teams.map((t, i) => teamCard(i, (fx && fx.show[i]) || t, { cur: i === active, role: picking && i === state.cur ? 'atk' : fx && fx.m === 'attack' && i === fx.act ? 'atk' : null,
-      win: !fx && state.phase === 'over' && state.overReason === 'last' && i === R.winner(g), tgt: tg.includes(i), key: tg.includes(i), hide: state.hide, fx, hl: i === hl, name: T(i) })));
-  refs.field.replaceChildren(h('div', { class: 'wall', 'aria-hidden': 'true' }), arena);
+  if (!refs.parena) {
+    refs.pxc = h('canvas', { 'aria-hidden': 'true' }); refs.seats = h('div', {});
+    refs.parena = h('div', { class: 'parena', role: 'group', 'aria-label': 'الساحة' }, refs.pxc, refs.seats);
+    refs.field.replaceChildren(refs.parena);
+  }
+  const winner = !fx && state.phase === 'over' && state.overReason === 'last' ? R.winner(g) : -1;
+  refs.view = { active, winner };
+  refs.seats.replaceChildren(...g.teams.map((t, i) => seatNode(i, (fx && fx.show[i]) || t, { cur: i === active, atk: picking && i === state.cur || !!(fx && fx.m === 'attack' && i === fx.act),
+    win: i === winner, tgt: tg.includes(i), hl: i === hl })));
+  refs.pxPlaced = null; drawArena(performance.now());
   renderLayer(picking);
 }
-// over the arena: after a right answer the three moves sit on the answering team's card; while picking a target, a bar names the job
+// ---- The pixel arena: layout (device pixels), seats, and the frame painter --------------------------------------
+const LOOK = 'roman'; // the user's pick at Gate 2 (2026-12-05); PX.STYLES holds only this look
+const pxCache = new Map();
+const teamHex = i => getComputedStyle(document.body).getPropertyValue('--t' + i).trim() || TEAM_HEX[i];
+function pxSprite(name, team, z, flash) { // one sprite at one scale, drawn once into its own canvas
+  const key = [LOOK, theme, name, team, z, flash ? 1 : 0].join('|');
+  let c = pxCache.get(key);
+  if (!c) {
+    const st = PX.STYLES[LOOK], map = st.sprites[name]; c = document.createElement('canvas'); c.width = map[0].length * z; c.height = map.length * z;
+    PX.draw(c.getContext('2d'), map, 0, 0, z, st.palette(theme, team < 0 ? '#888888' : teamHex(team)), { flash }); pxCache.set(key, c);
+  }
+  return c;
+}
+function pxGround(L, frame) { // the arena at art resolution; two torch frames at night
+  const key = ['ground', LOOK, theme, L.aw, L.ah, frame].join('|');
+  let c = pxCache.get(key);
+  if (!c) { c = document.createElement('canvas'); c.width = L.aw; c.height = L.ah; PX.paintArena(c.getContext('2d'), L.aw, L.ah, LOOK, theme, frame * .17); pxCache.set(key, c); }
+  return c;
+}
+// A seat's block, top to bottom: ribbon, gladiator, hearts in rows of 5, shields in rows of 5. Sizes are integer pixel scales: P the ground, F the figure, I the icons.
+function pxLayout() {
+  const cv = refs.pxc; if (!cv || !cv.offsetWidth) return null;
+  const g = state.g, S = g.s, n = g.teams.length, cw = cv.offsetWidth, ch = cv.offsetHeight, K = cv.getBoundingClientRect().width / cw * (devicePixelRatio || 1);
+  const key = [cw, ch, K.toFixed(3), n, S.hearts, S.shields, LOOK, state.names.join('|')].join();
+  if (refs.px && refs.px.key === key) return refs.px;
+  const W2 = Math.round(cw * K), H2 = Math.round(ch * K), P = Math.max(2, Math.round(Math.min(W2 / 220, H2 / 150)));
+  const aw = Math.floor(W2 / P), ah = Math.floor(H2 / P), ox = Math.floor((W2 - aw * P) / 2), oy = Math.floor((H2 - ah * P) / 2), fr = PX.floorRect(aw, ah);
+  // every team keeps its side and its order in every layout; in the question's narrow column 5-6 teams stack in two columns (PX.seatsTall)
+  // stacked seats spread over the canvas's full height (the stands above and below the floor are free room in a narrow column)
+  const tall = fr.h > fr.w * 1.1, ry = tall ? { y: ah * .03, h: ah * .94 } : { y: fr.y, h: fr.h };
+  const seats = (tall ? PX.seatsTall(n) : PX.seats(n)).map(p => ({ x: Math.round(ox + (fr.x + p.x * fr.w) * P), y: Math.round(oy + (ry.y + p.y * ry.h) * P), flip: p.x > .5 }));
+  const rows = Math.ceil(S.hearts / 5) + Math.ceil(S.shields / 5), cols = Math.min(5, Math.max(S.hearts, S.shields)), gap = Math.round(6 * K);
+  // a ribbon's width in layout px at font size fs: padding, badge, gap and the name
+  const mc = (pxLayout.mc ||= document.createElement('canvas').getContext('2d')), fam = getComputedStyle(refs.seats).fontFamily;
+  const ribW = fs => { mc.font = `700 ${fs}px ${fam}`; return state.names.map(x => Math.min(300, 36 + 24 + 6 + mc.measureText(x).width)); };
+  const make = (F, I) => {
+    const rib = Math.round(clamp(6 * F / K, 36, 48) * K); // the ribbon: 36-48 layout px tall, so the name reads from the back of the room
+    const rw = ribW(Math.max(20, Math.round(rib / K * .55))), bw = Math.max(22 * F, cols * 10 * I), bh = rib + 24 * F + 3 * I + rows * 9 * I;
+    const blocks = seats.map(s => ({ x: Math.round(s.x - bw / 2), y: Math.round(s.y - bh / 2), w: bw, h: bh }));
+    // the ribbon is its own strip across the block's top, often wider than the block: checked on its own so it never forces the fighters apart
+    return { F, I, rib, bw, bh, blocks, ribs: blocks.map((b, i) => { const w = Math.round(rw[i] * K); return { x: Math.round(seats[i].x - w / 2), y: b.y, w, h: rib }; }) };
+  };
+  const apart = (b, c) => b.x + b.w + gap <= c.x || c.x + c.w + gap <= b.x || b.y + b.h + gap <= c.y || c.y + c.h + gap <= b.y;
+  const fits = m => [...m.blocks, ...m.ribs].every(b => b.x >= 0 && b.y >= 0 && b.x + b.w <= W2 && b.y + b.h <= H2)
+    && m.blocks.every((b, i) => m.blocks.every((c, j) => j <= i || (apart(b, c) && apart(m.ribs[i], c) && apart(b, m.ribs[j]) && apart(m.ribs[i], m.ribs[j]))));
+  let m = null;
+  for (let F = Math.min(14, P * 2); F >= 2 && !m; F--) { const t = make(F, clamp(Math.ceil(F * .8), 1, 7)); if (fits(t)) m = t; } // icons stay ~0.8 of the figure: hearts and shields are the game's score
+  m = m || make(2, 1); // shortcut: below this the blocks may touch; a 2-team floor never gets here
+  return (refs.px = Object.assign({ key, K, W2, H2, P, aw, ah, ox, oy, seats, floor: { x: ox + fr.x * P, y: oy + fr.y * P, w: fr.w * P, h: fr.h * P } }, m));
+}
+function pxFig(L, i) { const b = L.blocks[i]; return { x: L.seats[i].x - 10 * L.F, y: b.y + L.rib, w: 20 * L.F, h: 24 * L.F }; }
+function pxIcon(L, i, kind, k) { // the k-th heart or shield; the first piece sits on the right (RTL), rows of 5
+  const S = state.g.s, b = L.blocks[i], n = kind === 'heart' ? S.hearts : S.shields, row = Math.floor(k / 5) + (kind === 'shield' ? Math.ceil(S.hearts / 5) : 0);
+  const inRow = Math.min(5, n - Math.floor(k / 5) * 5), cw = 10 * L.I, x0 = L.seats[i].x + inRow * cw / 2 - (k % 5 + 1) * cw;
+  return { x: x0, y: b.y + L.rib + 24 * L.F + 3 * L.I + row * 9 * L.I, w: 9 * L.I, h: 8 * L.I };
+}
+function placeSeats(L) {
+  refs.seats.querySelectorAll('.seat').forEach(el => {
+    const b = L.blocks[+el.dataset.team];
+    el.style.cssText += `;left:${b.x / L.K}px;top:${b.y / L.K}px;width:${b.w / L.K}px;height:${b.h / L.K}px;--rib:${L.rib / L.K}px;--fw:${20 * L.F / L.K}px`;
+    const r = el.querySelector('.ribbon'); r.style.height = L.rib / L.K + 'px'; r.style.fontSize = Math.max(20, Math.round(L.rib / L.K * .55)) + 'px';
+  });
+  refs.pxPlaced = L;
+}
+function seatNode(i, t, o) {
+  // whose turn it is shows as the gold ribbon and the ring on the sand (no chip: it would widen the ribbon past its neighbours in the question column)
+  const name = T(i), S = state.g.s, who = o.atk ? `${name} يهاجم` : o.cur && !t.out ? `الدور على ${name}` : name;
+  const label = t.out ? `${name}: خرج` : state.hide ? who : `${who}: ${t.hearts} قلوب` + (S.shields ? `، ${t.shields} دروع` : '');
+  return h('div', { class: ['seat', t.out && 'out', o.cur && 'cur', o.tgt && 'tgt', o.hl && 'hl', o.win && 'win'].filter(Boolean).join(' '), 'data-team': String(i), style: `--c:${tcol(i)}`,
+    tabindex: o.tgt ? '0' : null, role: o.tgt ? 'button' : 'img', 'aria-label': o.tgt ? `هجوم على ${name}` : label,
+    onclick: o.tgt ? () => doMove('attack', i) : null, onkeydown: o.tgt ? e => { if (e.key === 'Enter') doMove('attack', i); } : null },
+    o.tgt ? h('span', { class: 'kh' }, String(i + 1)) : null,
+    h('div', { class: 'ribbon' }, badge(i, 24), h('span', { class: 'nm' }, name)),
+    t.out ? h('div', { class: 'gone' }, 'حظ أوفر') : state.hide ? h('div', { class: 'hid' }, '•••') : null);
+}
+function drawArena(now) {
+  if (scene !== 'play' || !state) return;
+  const L = pxLayout(); if (!L) return;
+  if (refs.pxPlaced !== L) placeSeats(L);
+  const cv = refs.pxc, x = cv.getContext('2d'), g = state.g, S = g.s, fx = refs.fx, v = refs.view || {}, calm = still(), sec = now / 1000;
+  if (cv.width !== L.W2 || cv.height !== L.H2) { cv.width = L.W2; cv.height = L.H2; }
+  x.imageSmoothingEnabled = false; x.setTransform(1, 0, 0, 1, 0, 0);
+  if (fx && !calm && (fx.step === 'impact' || fx.step === 'drop')) { // impact shake: decaying trauma², summed sines (not random), whole art pixels
+    const q = (now - fx.t0) / fxMs(fx.step) / .35, a = q < 1 ? (1 - q) ** 2 * (fx.step === 'drop' ? 2 : 1.4) : 0;
+    if (a > .2) { x.clearRect(0, 0, cv.width, cv.height); x.translate(Math.round(Math.sin(now * .09) * a) * L.P, Math.round(Math.cos(now * .113) * a * .6) * L.P); }
+  }
+  x.drawImage(pxGround(L, theme === 'dark' && !calm ? Math.floor(sec / .18) % 2 : 0), L.ox, L.oy, L.aw * L.P, L.ah * L.P);
+  g.teams.forEach((t0, i) => {
+    const t = (fx && fx.show[i]) || t0, f = pxFig(L, i), s = L.seats[i];
+    if (i === v.active && !t.out) { // the turn marker: a ring on the sand under the feet, pulsing
+      const on = calm || Math.floor(sec * 2.5) % 2 === 0, rx = 11 * L.F, ry = 3 * L.F, cy = f.y + f.h - 2 * L.F, z = L.F;
+      x.fillStyle = teamHex(i); x.globalAlpha = on ? 1 : .55;
+      for (let a = 0; a < 64; a++) { const q = a / 64 * Math.PI * 2; x.fillRect(Math.round((s.x + Math.cos(q) * rx) / z) * z, Math.round((cy + Math.sin(q) * ry) / z) * z, z, z); }
+      x.globalAlpha = 1;
+    }
+    const a = (fx && fx.anims && fx.anims[i]) || (refs.rise && refs.rise.team === i ? refs.rise : null); // a move's timeline beats the resting pose
+    const p = a ? PX.pose(a.anim, clamp((now - a.t0) / a.dur, 0, 1), calm) : t.out ? PX.pose('ko', 1) : i === v.winner ? PX.pose('win', calm ? 1 : (sec % 1.2) / 1.2) : PX.pose('idle', ((sec + i * .37) % 1.6) / 1.6, calm);
+    x.save(); if (s.flip) { x.translate(f.x * 2 + f.w, 0); x.scale(-1, 1); } // mirrored: dx < 0 still steps back, away from the way it faces
+    x.drawImage(pxSprite(p.frame, i, L.F, p.flash), f.x + p.dx * L.F, f.y + p.dy * L.F); x.restore();
+    if (fx && fx.sparks && fx.sparks.team === i) { // shield or heal: four hollow diamonds rise around the fighter and blink out
+      const q = clamp((now - fx.sparks.t0) / fx.sparks.dur, 0, 1), z = Math.max(L.I, Math.round(L.F * .7)), sp = pxSprite(fx.sparks.gold ? 'spark-gold' : 'spark', -1, z, false);
+      [[-9, 16, 0], [8, 12, .2], [-6, 4, .35], [10, 2, .5]].forEach(([ox, oy, d]) => {
+        const k = (q - d) / (1 - d); if (k < 0 || k >= 1 || Math.floor(k * 8) % 3 === 2) return;
+        x.drawImage(sp, Math.round((s.x + ox * L.F) / z) * z, Math.round((f.y + (oy - k * 8) * L.F) / z) * z);
+      });
+    }
+    if (t.out) { if (!a) x.drawImage(pxSprite('skull', -1, L.F, false), s.x - 4 * L.F, f.y); return; }
+    if (state.hide) return;
+    for (let k = 0; k < S.hearts; k++) { const r = pxIcon(L, i, 'heart', k); x.drawImage(pxSprite(k >= t.hearts ? 'heart-empty' : k === t.hearts - 1 && t.heartCrack ? 'heart-crack' : 'heart', -1, L.I, false), r.x, r.y); }
+    for (let k = 0; k < S.shields; k++) {
+      const r = pxIcon(L, i, 'shield', k); // an empty slot is a solid grey shield, so full and empty differ in shape-fill, not just tone
+      x.drawImage(pxSprite(k >= t.shields ? 'shield-empty' : k === t.shields - 1 && t.shieldCrack ? 'shield-crack' : 'shield', -1, L.I, false), r.x + L.I, r.y);
+    }
+  });
+  if (fx && fx.spear) { // the thrown spear, from the attacker's hand to the piece it will hit, tip first
+    const q = clamp((now - fx.spear.t0) / fx.spear.dur, 0, 1), e = q * q * .35 + q * .65, fr = pxFig(L, fx.act), to = pxIcon(L, fx.tg, fx.kind, fx.idx);
+    const sx = fr.x + fr.w / 2, sy = fr.y + 9 * L.F, ex = to.x + to.w / 2, ey = to.y + to.h / 2, sp = pxSprite('spear', -1, L.F, false);
+    x.save(); x.translate(Math.round(sx + (ex - sx) * e), Math.round(sy + (ey - sy) * e)); x.rotate(Math.atan2(ey - sy, ex - sx));
+    x.drawImage(sp, -sp.width, -sp.height / 2); x.restore();
+  }
+  if (refs.rise && now - refs.rise.t0 > refs.rise.dur) refs.rise = null;
+}
+// the filmstrip's view (tools/motion-filmstrip.cjs moves): team 0 or 1 shows `kind` frozen at progress p; nothing in the game changes.
+// The timelines get a huge duration so the next frames move them by nothing.
+function fxSnapshot(kind, p) {
+  const D = 1e9, t0 = performance.now() - p * D, g = state.g, who = ['hit', 'lost', 'ko', 'rise'].includes(kind) ? 1 : 0;
+  const anim = { lost: 'hit' }[kind] || kind, f = { m: kind, act: 0, tg: 1, cur: 0, show: {}, anims: {}, spear: null, sparks: null, kind: 'heart', idx: Math.max(0, g.teams[1].hearts - 1) };
+  if (kind !== 'idle' && kind !== 'win') f.anims[who] = { anim, t0, dur: D };
+  if (kind === 'attack' && p >= .45) f.spear = { t0: performance.now() - (p - .45) / .55 * D, dur: D };
+  if (kind === 'guard' || kind === 'heal') f.sparks = { team: 0, gold: kind === 'guard', t0, dur: D };
+  if (kind === 'lost') f.show[1] = Object.assign({}, g.teams[1], { hearts: Math.max(0, g.teams[1].hearts - 1) });
+  if (kind === 'ko' && p >= .45) f.show[1] = Object.assign({}, g.teams[1], { out: true });
+  if (kind === 'win') f.anims[0] = { anim: 'win', t0, dur: D };
+  refs.fx = f; drawArena(performance.now());
+}
+// over the arena while picking a target: a bar names the job (the three moves themselves live in the side panel, so they never cover a seat)
 function renderLayer(picking) {
   refs.mlayer.replaceChildren();
-  if (state.phase !== 'act' || state.paused) return;
-  const i = state.cur, g = state.g;
-  if (picking) { refs.mlayer.append(h('div', { class: 'pickbar', role: 'status' }, badge(i, 34), `${T(i)} يهاجم: اختر فريقاً`)); return; }
-  const card = cardEl(i); if (!card) return;
-  const av = R.availableMoves(g, i), tm = g.teams[i], S = g.s, r = layerRect(card), BW = refs.bd.offsetWidth, BH = refs.bd.offsetHeight;
-  const tok = (k, label, desc, icon, no) => h('button', { class: 'mv ' + k, disabled: !av[k], 'data-mv': k, onclick: () => { sfx.click(); chooseMove(k); } },
-    h('span', { class: 'ico', html: icon }), h('span', {}, h('b', {}, label), h('small', {}, av[k] ? desc : moveWhy(k))));
-  const bn = layerRect(card.querySelector('.banner')), w = Math.min(r.w - 16, 560), left = r.x + (r.w - w) / 2, top = bn.y + bn.h + 2, hh = Math.min(r.y + r.h - top - 8, 300); // inside the card's body, never over another card
-  refs.mlayer.append(h('div', { class: 'mtray', role: 'group', 'aria-label': `${T(i)}: اختر حركة`, style: `--c:${tcol(i)};left:${left}px;top:${top}px;width:${w}px;height:${hh}px` },
-    tok('attack', 'هجوم', 'اختر فريقاً تضربه', ICON_ATTACK, 1),
-    tok('shield', 'درع', `+1 · عندك ${tm.shields} من ${S.shields}`, ICON_SHIELD, 2),
-    tok('heal', 'علاج', `+1 · عندك ${tm.hearts} من ${S.hearts}`, ICON_HEAL, 3)));
+  if (state.phase !== 'act' || state.paused || !picking) return;
+  const i = state.cur;
+  refs.mlayer.append(h('div', { class: 'pickbar', role: 'status' }, badge(i, 34), `${T(i)} يهاجم: اختر فريقاً`));
 }
 const HELP = [
   ['الإعداد', 'اختر عدد الفرق من 2 إلى 6 وسمّها. لكل فريق قلوب في البداية، وله دروع يبنيها خلال اللعب (اجعلها صفراً لتلعب بلا دروع). اختر طريقة السؤال وزمن الإجابة وكيف تنتهي المسابقة.'],
@@ -1139,11 +1294,29 @@ const HELP = [
 ];
 // the how-to-play scenes: one looping motion graphic per step, built from the game's own parts (teamCard, hearts, shields, spear, tokens, stamp).
 // The positions are absolute so every part sits exactly where its cause and effect read; the CSS block `.hs` holds the timings.
+// a sprite as crisp SVG rects, so the how-to-play scenes can animate it with CSS; the pixels where `over` differs go in a <g class="crk"> that can fade in
+function pxSvg(name, team, cls = '', over = null) {
+  const st = PX.STYLES[LOOK], m = st.sprites[name], o = over && st.sprites[over], pal = st.palette(theme, team < 0 ? '#888888' : teamHex(team));
+  const px = (map, keep) => map.flatMap((r, y) => [...r].map((c, x) => c !== '.' && keep(x, y) ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[c]}"/>` : '')).join('');
+  return `<svg class="${cls}" viewBox="0 0 ${m[0].length} ${m.length}" shape-rendering="crispEdges" aria-hidden="true">${px(m, () => true)}${o ? `<g class="crk">${px(o, (x, y) => o[y][x] !== m[y][x])}</g>` : ''}</svg>`;
+}
+// the vector hearts and shields inside `root` become the arena's pixel ones, keeping their scene classes; a crack keeps its own layer
+function pixelPieces(root) {
+  root.querySelectorAll('svg.pc.heart:not(.px), svg.pc.shield:not(.px)').forEach(s => {
+    const heart = s.classList.contains('heart'), on = s.classList.contains('on'), name = heart ? (on ? 'heart' : 'heart-empty') : on ? 'shield' : 'shield-empty';
+    const keep = [...s.classList].filter(c => !['pc', 'heart', 'shield'].includes(c)).join(' ');
+    s.outerHTML = pxSvg(name, -1, `pc px ${heart ? 'heart' : 'shield'} ${keep}`, on && s.querySelector('.crk') ? name + '-crack' : null);
+  });
+}
 function helpScene(i) {
-  const card = (k, t, s) => teamCard(k, Object.assign({ hearts: 3, shields: 0, shieldCrack: 0, heartCrack: 0, out: false }, t), { s, name: DEF_NAMES[k] });
+  const card = (k, t, s) => { // a team card with its gladiator (standing, and fallen for the scenes where it goes out) and pixel pieces
+    const c = teamCard(k, Object.assign({ hearts: 3, shields: 0, shieldCrack: 0, heartCrack: 0, out: false }, t), { s, name: DEF_NAMES[k] });
+    c.querySelector('.banner').after(h('div', { class: 'figw' }, h('span', { class: 'fu', html: pxSvg('idle-0', k) }), h('span', { class: 'fd', html: pxSvg('fall', k) })));
+    pixelPieces(c); return c;
+  };
   const cw = (cls, x, y, w, hh, ...kids) => h('div', { class: 'cw ' + cls, style: `left:${x}px;top:${y}px;width:${w}px;height:${hh}px` }, ...kids);
   const add = (el, sel, c) => el.querySelectorAll(sel).forEach((n, k) => n.classList.add(typeof c === 'function' ? c(k) : c));
-  const spear = (cls, x, y, dx) => h('div', { class: 'sp ' + cls + (dx < 0 ? ' fl' : ''), style: `left:${x}px;top:${y}px;--x:${dx}px`, html: SPEAR_SVG });
+  const spear = (cls, x, y, dx) => h('div', { class: 'sp ' + cls + (dx < 0 ? ' fl' : ''), style: `left:${x}px;top:${y}px;--x:${dx}px`, html: pxSvg('spear', -1) });
   const SH = ['12,12 17,6 19,12', '12,12 19,13 15,19', '12,12 11,20 6,16', '12,12 5,13 6,7', '12,12 8,5 15,5'], V = [[7, -6, 40], [7, 6, 60], [-2, 8, -30], [-8, 3, -50], [0, -8, 25]];
   const shards = (kind, c) => `<svg class="pc shards ${c}" viewBox="0 0 24 24" aria-hidden="true">` + SH.map((p, k) => `<polygon class="${kind}" style="--x:${V[k][0]}px;--y:${V[k][1]}px;--r:${V[k][2]}deg" points="${p}"/>`).join('') + '</svg>';
   const stamp = c => c.append(h('div', { class: 'gone' }, 'حظ أوفر'));
@@ -1161,7 +1334,7 @@ function helpScene(i) {
     const mv = ([k, l, ic, n]) => h('div', { class: 'e' + n }, h('div', { class: 'mv ' + k + (k === 'attack' ? ' sel' : '') }, h('span', { class: 'ico', html: ic }), h('span', {}, h('b', {}, l), h('small', {}, ''))));
     const b = card(1, { hearts: 3, heartCrack: 1 }, S0); add(b, '.crk', 'cb');
     kids = [h('div', { class: 'ab tray', style: 'left:14px;right:14px;top:12px' }, ...[['attack', 'هجوم', ICON_ATTACK, 1], ['shield', 'درع', ICON_SHIELD, 2], ['heal', 'علاج', ICON_HEAL, 3]].map(mv)),
-      cw('', 386, 82, 150, 156, teamCard(0, { hearts: 3, shields: 0, out: false }, { s: S0, name: DEF_NAMES[0], cur: true })),
+      cw('', 386, 82, 150, 156, Object.assign(card(0, {}, S0), { className: 'tcard cur' })),
       cw('shk3', 80, 82, 150, 156, b), spear('s3', 345, 156, -118)];
   } else if (i === 3) { // 4 shields and cracks: spear, cracked shield, spear, shield breaks, spear, cracked heart, a new shield slides in
     const c = card(2, { hearts: 3, shields: 1, shieldCrack: 1, heartCrack: 1 }, S1), sh = c.querySelector('.shields'), old = sh.firstElementChild;
@@ -1173,11 +1346,14 @@ function helpScene(i) {
     hs.insertAdjacentHTML('afterbegin', `<span class="sw">${heartSvg(false, 0)}${heartSvg(true, 0, 'hp')}${shards('shh', 'sh5')}</span>`); hs.children[1].remove(); stamp(c);
     kids = [cw('shk5 ob', 223, 28, 170, 196, c), spear('s5', 500, 112, -140)];
   } else { // 6 the end: two cards fade to grey with stamps, the last rises onto the gold first-place block with the trophy
-    const c = k => { const x = card(k, {}, S0); return x; }, a = c(0), b = c(2), w = c(1); stamp(a); stamp(b);
+    const c = k => card(k, {}, S0), a = c(0), b = c(2), w = c(1); stamp(a); stamp(b);
+    w.querySelector('.fu').innerHTML = pxSvg('win', 1); // the last one standing raises the spear
     kids = [cw('oa', 43 + 2 * 190, 106, 150, 130, a), cw('ob', 43, 106, 150, 130, b), cw('win', 43 + 190, 106, 150, 130, w),
       h('div', { class: 'ab blk', style: 'left:233px;top:190px;width:150px;height:46px' }, h('span', { class: 'e8', html: TROPHY }), h('b', {}, N('1')))];
   }
-  return h('div', { class: 'hs', 'aria-hidden': 'true' }, h('div', { class: 'in' }, ...kids));
+  const el = h('div', { class: 'hs', 'aria-hidden': 'true' }, h('div', { class: 'in' }, ...kids));
+  pixelPieces(el); // the pieces scenes 4 and 5 added after their cards
+  return el;
 }
 function showHelp(i = 0) {
   document.getElementById('help')?.remove();
@@ -1361,7 +1537,7 @@ const scenes = {
       }
     },
     draw() {
-      backdrop();
+      backdrop(); drawArena(performance.now());
       const rs = document.getElementById('ringsvg');
       if (rs) { rs.innerHTML = ring(state.timer, settings.answerTime, ringSize()); document.getElementById('ringnum').textContent = Math.ceil(state.timer); }
       const cc = document.getElementById('clockchip');
@@ -1645,7 +1821,7 @@ reset();
 go(params.get('scene') || 'title');
 last = clock.now();
 // ---- Intro: the logo lockup for introTime seconds on load (config.js); a click or tap skips it ----
-const INTRO_SVG = `<svg viewBox="0 0 1139.8 294.8" class="i-lk"><path class="i-nm" fill="var(--text)" d="M66.31 157.12Q62.29 157.12 59.45 154.27Q56.6 151.43 56.6 147.41Q56.6 143.4 59.45 140.55Q62.29 137.71 66.31 137.71Q70.32 137.71 73.17 140.55Q76.01 143.4 76.01 147.41Q76.01 151.43 73.17 154.27Q70.32 157.12 66.31 157.12ZM88.73 214.35V190.92H113.16V214.35ZM65.14 248.49Q58.94 248.49 53 246.4Q47.06 244.31 42.29 240.04Q37.52 235.77 34.76 229.41Q32 223.06 32 214.35Q32 206.99 35.1 200.3Q38.19 193.6 43.05 188.33Q47.9 183.06 53.09 179.71Q53.42 182.89 52.58 185.99Q51.75 189.08 49.74 191.76Q51.58 192.6 52.84 195.11Q54.09 197.62 54.59 200.3Q55.09 202.97 54.59 204.65Q52.92 203.31 51.25 202.64Q49.57 201.97 47.9 201.97Q44.22 201.97 41.54 205.57Q38.86 209.17 38.86 214.35Q38.86 221.72 41.71 226.65Q44.55 231.59 49.07 233.93Q53.59 236.28 58.61 236.28Q63.96 236.28 68.82 233.68Q73.67 231.09 76.77 225.98Q79.86 220.88 79.86 213.35Q79.86 209.67 78.77 206.07Q77.69 202.47 76.1 199.12Q74.51 195.78 72.83 193.27L84.21 170.51Q90.57 178.21 95.59 188.5Q100.61 198.79 100.61 213.52Q100.61 224.9 95.43 232.76Q90.24 240.63 82.12 244.56Q74 248.49 65.14 248.49ZM138.1 249.16Q134.08 249.16 131.24 246.32Q128.39 243.47 128.39 239.46Q128.39 235.44 131.24 232.59Q134.08 229.75 138.1 229.75Q142.12 229.75 144.96 232.59Q147.81 235.44 147.81 239.46Q147.81 243.47 144.96 246.32Q142.12 249.16 138.1 249.16ZM109.15 249.16Q105.13 249.16 102.29 246.32Q99.44 243.47 99.44 239.46Q99.44 235.44 102.29 232.59Q105.13 229.75 109.15 229.75Q113.16 229.75 116.01 232.59Q118.85 235.44 118.85 239.46Q118.85 243.47 116.01 246.32Q113.16 249.16 109.15 249.16ZM126.55 214.35V190.92H163.37V214.35ZM119.86 179.21V150.93L143.29 145.74V179.21ZM106.47 214.35V190.92H119.86V162.64L143.29 157.45V210.5Q143.29 212.51 141.61 213.35Q139.94 214.19 138.27 214.27Q136.59 214.35 136.59 214.35ZM173.91 249.16Q169.9 249.16 167.05 246.32Q164.21 243.47 164.21 239.46Q164.21 235.44 167.05 232.59Q169.9 229.75 173.91 229.75Q177.93 229.75 180.77 232.59Q183.62 235.44 183.62 239.46Q183.62 243.47 180.77 246.32Q177.93 249.16 173.91 249.16ZM156.68 214.35V190.92H170.06V162.64L193.49 157.45V210.5Q193.49 212.51 191.82 213.35Q190.15 214.19 188.47 214.27Q186.8 214.35 186.8 214.35ZM183.45 239.46Q190.81 241.46 195.58 240.96Q200.35 240.46 203.03 238.12Q205.71 235.77 206.71 232.18Q207.72 228.58 207.72 224.39V162.64L231.15 157.45V224.39Q231.15 233.26 227.38 238.87Q223.62 244.48 217.59 247.07Q211.57 249.66 204.96 249.5Q198.35 249.33 192.57 246.74Q186.8 244.14 183.45 239.46ZM246.21 214.35Q246.21 214.35 244.53 214.27Q242.86 214.19 241.19 213.35Q239.51 212.51 239.51 210.5V85.66L262.94 80.47V190.92H276.33V214.35ZM269.64 214.35V190.92H346.28V214.35ZM329.05 247.99L289.55 177.7H280.51L268.8 154.27H301.27L345.11 232.76ZM339.59 214.35V190.92H373.06L383.94 214.35ZM383.94 214.35L394.81 190.92H428.28V214.35ZM383.98 214.35Q376.16 214.35 369.67 210.5Q363.18 206.66 359.25 200.21Q355.32 193.77 355.32 185.9Q355.32 176.53 361.1 168.93Q366.88 161.32 375.74 158.63Q378.58 157.79 380.25 155.78Q381.93 153.77 383.77 147.58Q385.94 153.94 387.7 155.78Q389.46 157.62 392.47 158.79Q401.1 161.45 406.66 168.96Q412.22 176.47 412.22 185.98Q412.22 193.77 408.37 200.21Q404.52 206.66 398.16 210.5Q391.8 214.35 383.98 214.35ZM383.93 190.92Q386.11 190.92 387.45 189.47Q388.79 188.01 388.79 185.9Q388.79 183.8 387.45 182.34Q386.11 180.88 383.93 180.88Q381.76 180.88 380.25 182.34Q378.75 183.8 378.75 185.9Q378.75 188.01 380.25 189.47Q381.76 190.92 383.93 190.92ZM421.59 214.35V190.92H434.98V85.66L458.41 80.47V210.5Q458.41 212.51 456.73 213.35Q455.06 214.19 453.39 214.27Q451.71 214.35 451.71 214.35ZM506.1 204.65Q505.1 208.33 500.83 211.09Q496.56 213.85 490.79 214.86Q485.02 215.86 479.58 214.6Q474.14 213.35 470.46 209.25Q466.77 205.15 466.77 197.62V85.66L490.2 80.47V197.62Q490.2 201.8 492.04 203.73Q493.88 205.65 496.56 206.07Q499.24 206.49 501.92 205.9Q504.6 205.32 506.1 204.65ZM551.62 247.82Q544.42 245.48 538.99 239.46Q533.55 233.43 533.55 224.23Q533.55 218.04 535.22 213.6Q536.89 209.17 539.57 205.48Q534.55 200.8 532.79 194.94Q531.04 189.08 532.12 183.06Q533.21 177.03 536.64 172.01Q540.07 166.99 545.43 163.9Q550.78 160.8 557.65 160.8Q563.33 160.8 567.44 163.56Q571.54 166.32 573.96 170.09Q576.39 173.85 576.72 176.87Q572.54 173.69 568.69 172.43Q564.84 171.18 561.66 171.85Q558.82 172.18 556.56 174.78Q554.3 177.37 554.3 180.21Q554.3 183.06 556.14 185.49Q557.98 187.91 561.58 189.42Q565.18 190.92 570.7 190.92H587.94L577.89 214.35H567.35Q565.34 214.35 562.5 215.61Q559.65 216.86 557.56 219.46Q555.47 222.05 555.47 226.4Q555.47 231.76 558.31 235.02Q561.16 238.28 565.59 239.71Q570.03 241.13 575.13 241.3Q580.24 241.46 585.01 240.79Q589.78 240.13 592.96 238.95Q590.11 242.47 585.09 244.81Q580.07 247.15 574.13 248.33Q568.19 249.5 562.33 249.41Q556.47 249.33 551.62 247.82ZM636.47 204.65Q635.46 208.33 631.2 211.09Q626.93 213.85 621.15 214.86Q615.38 215.86 609.94 214.6Q604.5 213.35 600.82 209.25Q597.14 205.15 597.14 197.62V85.66L620.57 80.47V197.62Q620.57 201.8 622.41 203.73Q624.25 205.65 626.93 206.07Q629.61 206.49 632.28 205.9Q634.96 205.32 636.47 204.65ZM665.59 214.35V190.92H690.02V214.35ZM622.24 239.46Q629.61 241.46 634.37 240.96Q639.14 240.46 641.82 238.12Q644.5 235.77 645.5 232.18Q646.51 228.58 646.51 224.39V162.64L669.94 157.45V224.39Q669.94 233.26 666.17 238.87Q662.41 244.48 656.38 247.07Q650.36 249.66 643.75 249.5Q637.14 249.33 631.36 246.74Q625.59 244.14 622.24 239.46ZM699.22 205.99V145.91L722.65 140.72V205.99ZM683.32 214.35V190.92H729.35V214.35ZM713.45 214.35V190.92H816.37Q816.53 186.41 813.61 183.64Q810.68 180.88 801.31 180.88H713.45V157.45H801.31Q813.69 157.45 821.22 160.97Q828.75 164.48 832.68 170.34Q836.62 176.2 838.12 183.23Q839.63 190.26 839.71 197.37Q839.8 204.48 839.8 210.5Q839.8 212.51 838.12 213.35Q836.45 214.19 834.78 214.27Q833.1 214.35 833.1 214.35Z"/><defs><clipPath id="i-bl1"><use href="#i-swd1"/></clipPath><clipPath id="i-bl2"><use href="#i-swd2"/></clipPath><mask id="i-cut" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1940" height="1095"><rect x="-400" y="-400" width="1940" height="1095" fill="#fff"/><path fill="#000" d="M939.83 120.07L941.73 119.33L943.63 118.59L945.52 117.87L947.41 117.15L949.29 116.44L951.16 115.73L953.02 115.04L954.87 114.35L956.72 113.67L958.56 112.99L960.39 112.33L962.22 111.67L964.03 111.02L965.84 110.37L967.65 109.73L969.44 109.11L971.23 108.48L973.01 107.87L974.79 107.26L976.55 106.67L978.31 106.07L980.06 105.49L981.86 104.9L982.47 104.71L983.12 104.53L983.78 104.37L984.43 104.23L985.09 104.11L985.76 104.01L986.43 103.92L987.1 103.85L987.77 103.79L988.44 103.75L989.12 103.73L989.79 103.72L990.47 103.73L991.14 103.75L991.81 103.79L992.49 103.85L993.16 103.92L993.82 104L994.49 104.11L995.15 104.23L995.8 104.37L996.46 104.52L997.11 104.7L997.72 104.89L999.52 105.48L1001.27 106.07L1003.03 106.66L1004.79 107.26L1006.57 107.86L1008.35 108.48L1010.14 109.1L1011.93 109.73L1013.74 110.36L1015.55 111.01L1017.37 111.66L1019.19 112.32L1021.02 112.99L1022.87 113.66L1024.71 114.34L1026.57 115.03L1028.43 115.73L1030.3 116.43L1032.18 117.14L1034.06 117.86L1035.95 118.59L1037.85 119.32L1039.76 120.06L1041.75 120.84L1042.41 121.12L1043.1 121.46L1043.77 121.83L1044.42 122.24L1045.05 122.67L1045.65 123.13L1046.22 123.62L1046.77 124.13L1047.29 124.67L1047.78 125.23L1048.24 125.82L1048.68 126.42L1049.08 127.05L1049.45 127.7L1049.8 128.36L1050.11 129.04L1050.38 129.74L1050.63 130.45L1050.83 131.18L1051.01 131.92L1051.14 132.67L1051.24 133.43L1051.3 134.21L1051.32 134.91L1051.32 136.59L1051.32 138.2L1051.32 139.82L1051.32 141.43L1051.32 143.04L1051.32 144.65L1051.32 146.26L1051.32 147.87L1051.32 149.48L1051.32 151.09L1051.32 152.71L1051.32 154.32L1051.32 155.93L1051.32 157.54L1051.32 159.15L1051.32 160.76L1051.32 162.37L1051.32 163.98L1051.32 165.6L1051.32 167.21L1051.32 168.82L1051.32 170.43L1051.32 172.04L1051.32 173.74L1051.18 178.25L1050.77 182.72L1050.09 187.08L1049.15 191.31L1047.97 195.43L1046.55 199.42L1044.9 203.28L1043.03 207.01L1040.96 210.62L1038.7 214.11L1036.25 217.47L1033.63 220.71L1030.85 223.83L1027.91 226.83L1024.84 229.72L1021.63 232.51L1018.31 235.18L1014.86 237.76L1011.32 240.23L1007.67 242.62L1003.94 244.9L1000.13 247.1L996.24 249.21L989.8 252.53L983.36 249.21L979.47 247.1L975.66 244.9L971.93 242.62L968.28 240.23L964.74 237.76L961.29 235.18L957.97 232.51L954.76 229.72L951.69 226.83L948.75 223.83L945.97 220.71L943.35 217.47L940.9 214.11L938.64 210.62L936.57 207.01L934.7 203.28L933.05 199.42L931.63 195.43L930.45 191.31L929.51 187.08L928.83 182.72L928.42 178.25L928.28 173.74L928.28 172.04L928.28 170.43L928.28 168.82L928.28 167.21L928.28 165.6L928.28 163.98L928.28 162.37L928.28 160.76L928.28 159.15L928.28 157.54L928.28 155.93L928.28 154.32L928.28 152.71L928.28 151.09L928.28 149.48L928.28 147.87L928.28 146.26L928.28 144.65L928.28 143.04L928.28 141.43L928.28 139.82L928.28 138.2L928.28 136.59L928.28 134.91L928.3 134.21L928.36 133.44L928.46 132.67L928.59 131.92L928.76 131.18L928.97 130.46L929.21 129.74L929.49 129.05L929.8 128.37L930.14 127.7L930.52 127.06L930.92 126.43L931.35 125.82L931.81 125.24L932.31 124.68L932.83 124.14L933.37 123.62L933.95 123.13L934.54 122.67L935.17 122.24L935.82 121.84L936.49 121.47L937.18 121.13L937.84 120.85Z"/></mask></defs><g mask="url(#i-cut)"><g class="i-sw i-sw1"><path id="i-swd1" fill="var(--accent)" fill-rule="evenodd" clip-rule="evenodd" d="M896.08 46.81L907.74 58.47L898.28 67.94L886.61 56.28A12.27 12.27 0 1 1 896.08 46.81ZM880.52 47.82A5.02 5.02 0 1 1 887.62 40.72A5.02 5.02 0 1 1 880.52 47.82ZM1046.92 209.64L1049.45 207.12L1077.85 235.52L1075.33 238.05ZM921.55 98.32L931.02 107.78L947.59 107.78L947.59 91.22L938.12 81.75L936.15 83.72L945.22 92.79L945.22 105.42L932.6 105.42L923.52 96.34ZM901.43 71.1L910.9 61.63L925.1 75.83L944.04 56.89L951.93 64.78L938.51 78.2L1091.58 231.26L1097.89 262.82L1078.96 259.67L918 98.71L904.59 112.12L896.7 104.23L915.63 85.3Z"/><g clip-path="url(#i-bl1)"><g transform="translate(985 147) rotate(45)"><rect class="i-gl" x="-7" y="-160" width="14" height="320" fill="#fff"/></g></g></g><g class="i-sw i-sw2"><path id="i-swd2" fill="var(--accent)" fill-rule="evenodd" clip-rule="evenodd" d="M1092.99 56.28L1081.32 67.94L1071.86 58.47L1083.52 46.81A12.27 12.27 0 1 1 1092.99 56.28ZM1091.98 40.72A5.02 5.02 0 1 1 1099.08 47.82A5.02 5.02 0 1 1 1091.98 40.72ZM930.15 207.12L932.68 209.64L904.27 238.05L901.75 235.52ZM1041.48 81.75L1032.01 91.22L1032.01 107.78L1048.58 107.78L1058.05 98.32L1056.08 96.34L1047 105.42L1034.38 105.42L1034.38 92.79L1043.45 83.72ZM1068.7 61.63L1078.17 71.1L1063.97 85.3L1082.9 104.23L1075.01 112.12L1061.6 98.71L908.53 251.78L876.97 258.09L880.13 239.15L1041.09 78.2L1027.67 64.78L1035.56 56.89L1054.5 75.83Z"/><g clip-path="url(#i-bl2)"><g transform="translate(992 145) rotate(135)"><rect class="i-gl" x="-7" y="-160" width="14" height="320" fill="#fff"/></g></g></g></g><path class="i-sh" fill="var(--text)" fill-rule="evenodd" d="M939.95 126.01C955.2 120.03 969.73 114.76 983.55 110.22C987.3 109 992.29 109 996.03 110.21C1009.84 114.75 1024.38 120.02 1039.63 126.01C1043.29 127.46 1045.74 131.05 1045.74 134.99C1045.74 147.88 1045.74 160.77 1045.74 173.66C1045.74 208.17 1020.74 230.78 989.8 246.26C958.85 230.78 933.86 208.17 933.86 173.66C933.86 160.77 933.86 147.88 933.86 134.99C933.86 131.05 936.29 127.46 939.95 126.01ZM946.93 133.02C960.05 127.87 972.54 123.34 984.42 119.43C987.65 118.39 991.94 118.39 995.15 119.43C1007.03 123.33 1019.53 127.86 1032.66 133.01C1035.81 134.26 1037.9 137.35 1037.9 140.73C1037.9 151.82 1037.9 162.9 1037.9 173.99C1037.9 203.67 1016.41 223.12 989.8 236.43C963.18 223.12 941.69 203.67 941.69 173.99C941.69 162.9 941.69 151.82 941.69 140.73C941.69 137.35 943.78 134.26 946.93 133.02ZM950.42 136.52C962.47 131.79 973.95 127.63 984.86 124.04C987.82 123.08 991.76 123.08 994.72 124.03C1005.63 127.62 1017.11 131.78 1029.17 136.51C1032.06 137.66 1033.99 140.5 1033.99 143.61C1033.99 153.79 1033.99 163.97 1033.99 174.16C1033.99 201.42 1014.24 219.29 989.8 231.51C965.35 219.29 945.6 201.42 945.6 174.16C945.6 163.97 945.6 153.79 945.6 143.61C945.6 140.5 947.53 137.66 950.42 136.52Z"/></svg>`;
+const INTRO_SVG = `<svg viewBox="0 0 977.9 260.0" class="i-lk"><path class="i-nm" fill="var(--text)" d="M61.13 138.24Q57.72 138.24 55.3 135.83Q52.89 133.41 52.89 130Q52.89 126.59 55.3 124.17Q57.72 121.76 61.13 121.76Q64.54 121.76 66.96 124.17Q69.37 126.59 69.37 130Q69.37 133.41 66.96 135.83Q64.54 138.24 61.13 138.24ZM80.17 186.84V166.95H100.92V186.84ZM60.14 215.83Q54.88 215.83 49.83 214.05Q44.79 212.28 40.74 208.65Q36.69 205.03 34.34 199.63Q32 194.23 32 186.84Q32 180.59 34.63 174.9Q37.26 169.22 41.38 164.74Q45.5 160.27 49.9 157.43Q50.19 160.13 49.48 162.75Q48.77 165.38 47.06 167.66Q48.63 168.37 49.69 170.5Q50.76 172.63 51.18 174.9Q51.61 177.18 51.18 178.6Q49.76 177.46 48.34 176.89Q46.92 176.32 45.5 176.32Q42.37 176.32 40.1 179.38Q37.83 182.43 37.83 186.84Q37.83 193.09 40.24 197.28Q42.66 201.48 46.49 203.47Q50.33 205.46 54.59 205.46Q59.14 205.46 63.26 203.25Q67.38 201.05 70.01 196.72Q72.64 192.38 72.64 185.99Q72.64 182.86 71.72 179.81Q70.79 176.75 69.44 173.91Q68.09 171.07 66.67 168.94L76.34 149.61Q81.73 156.15 86 164.89Q90.26 173.62 90.26 186.13Q90.26 195.79 85.86 202.47Q81.45 209.15 74.56 212.49Q67.67 215.83 60.14 215.83ZM122.09 216.4Q118.68 216.4 116.27 213.98Q113.85 211.57 113.85 208.16Q113.85 204.74 116.27 202.33Q118.68 199.91 122.09 199.91Q125.5 199.91 127.92 202.33Q130.33 204.74 130.33 208.16Q130.33 211.57 127.92 213.98Q125.5 216.4 122.09 216.4ZM97.51 216.4Q94.1 216.4 91.68 213.98Q89.27 211.57 89.27 208.16Q89.27 204.74 91.68 202.33Q94.1 199.91 97.51 199.91Q100.92 199.91 103.33 202.33Q105.75 204.74 105.75 208.16Q105.75 211.57 103.33 213.98Q100.92 216.4 97.51 216.4ZM112.29 186.84V166.95H143.55V186.84ZM106.6 157V132.98L126.5 128.58V157ZM95.23 186.84V166.95H106.6V142.93L126.5 138.53V183.57Q126.5 185.28 125.08 185.99Q123.65 186.7 122.23 186.77Q120.81 186.84 120.81 186.84ZM152.5 216.4Q149.09 216.4 146.67 213.98Q144.26 211.57 144.26 208.16Q144.26 204.74 146.67 202.33Q149.09 199.91 152.5 199.91Q155.91 199.91 158.33 202.33Q160.74 204.74 160.74 208.16Q160.74 211.57 158.33 213.98Q155.91 216.4 152.5 216.4ZM137.86 186.84V166.95H149.23V142.93L169.13 138.53V183.57Q169.13 185.28 167.71 185.99Q166.28 186.7 164.86 186.77Q163.44 186.84 163.44 186.84ZM160.6 208.16Q166.85 209.86 170.9 209.43Q174.95 209.01 177.23 207.02Q179.5 205.03 180.35 201.97Q181.21 198.92 181.21 195.37V142.93L201.1 138.53V195.37Q201.1 202.9 197.9 207.66Q194.7 212.42 189.59 214.62Q184.47 216.82 178.86 216.68Q173.25 216.54 168.34 214.34Q163.44 212.13 160.6 208.16ZM213.89 186.84Q213.89 186.84 212.47 186.77Q211.05 186.7 209.62 185.99Q208.2 185.28 208.2 183.57V77.57L228.1 73.16V166.95H239.47V186.84ZM233.78 186.84V166.95H298.86V186.84ZM284.23 215.4L250.69 155.72H243.02L233.07 135.83H260.64L297.87 202.47ZM293.18 186.84V166.95H321.6L330.84 186.84ZM330.84 186.84L340.07 166.95H368.49V186.84ZM330.87 186.84Q324.23 186.84 318.72 183.57Q313.22 180.3 309.88 174.83Q306.54 169.36 306.54 162.68Q306.54 154.73 311.44 148.27Q316.35 141.81 323.87 139.52Q326.29 138.81 327.71 137.11Q329.13 135.4 330.69 130.14Q332.54 135.54 334.03 137.11Q335.53 138.67 338.08 139.66Q345.41 141.92 350.13 148.3Q354.85 154.67 354.85 162.74Q354.85 169.36 351.58 174.83Q348.31 180.3 342.91 183.57Q337.51 186.84 330.87 186.84ZM330.83 166.95Q332.68 166.95 333.82 165.71Q334.96 164.47 334.96 162.68Q334.96 160.89 333.82 159.66Q332.68 158.42 330.83 158.42Q328.98 158.42 327.71 159.66Q326.43 160.89 326.43 162.68Q326.43 164.47 327.71 165.71Q328.98 166.95 330.83 166.95ZM362.81 186.84V166.95H374.18V77.57L394.07 73.16V183.57Q394.07 185.28 392.65 185.99Q391.23 186.7 389.81 186.77Q388.39 186.84 388.39 186.84ZM434.57 178.6Q433.72 181.72 430.09 184.07Q426.47 186.41 421.57 187.27Q416.66 188.12 412.05 187.05Q407.43 185.99 404.3 182.51Q401.18 179.02 401.18 172.63V77.57L421.07 73.16V172.63Q421.07 176.18 422.63 177.82Q424.2 179.45 426.47 179.81Q428.74 180.16 431.02 179.66Q433.29 179.17 434.57 178.6ZM473.22 215.26Q467.11 213.27 462.49 208.16Q457.87 203.04 457.87 195.22Q457.87 189.97 459.29 186.2Q460.72 182.43 462.99 179.31Q458.73 175.33 457.23 170.36Q455.74 165.38 456.67 160.27Q457.59 155.15 460.5 150.89Q463.42 146.63 467.96 144Q472.51 141.37 478.34 141.37Q483.17 141.37 486.65 143.71Q490.13 146.06 492.19 149.25Q494.25 152.45 494.54 155.01Q490.98 152.31 487.71 151.24Q484.45 150.18 481.75 150.75Q479.33 151.03 477.41 153.23Q475.49 155.44 475.49 157.85Q475.49 160.27 477.06 162.33Q478.62 164.39 481.68 165.67Q484.73 166.95 489.42 166.95H504.06L495.53 186.84H486.58Q484.87 186.84 482.46 187.91Q480.04 188.97 478.27 191.17Q476.49 193.38 476.49 197.07Q476.49 201.62 478.9 204.39Q481.32 207.16 485.09 208.37Q488.85 209.58 493.19 209.72Q497.52 209.86 501.57 209.29Q505.62 208.72 508.32 207.73Q505.9 210.71 501.64 212.7Q497.38 214.69 492.33 215.69Q487.29 216.68 482.31 216.61Q477.34 216.54 473.22 215.26ZM545.27 178.6Q544.41 181.72 540.79 184.07Q537.17 186.41 532.26 187.27Q527.36 188.12 522.74 187.05Q518.12 185.99 515 182.51Q511.87 179.02 511.87 172.63V77.57L531.77 73.16V172.63Q531.77 176.18 533.33 177.82Q534.89 179.45 537.17 179.81Q539.44 180.16 541.71 179.66Q543.99 179.17 545.27 178.6ZM569.99 186.84V166.95H590.74V186.84ZM533.19 208.16Q539.44 209.86 543.49 209.43Q547.54 209.01 549.81 207.02Q552.09 205.03 552.94 201.97Q553.79 198.92 553.79 195.37V142.93L573.69 138.53V195.37Q573.69 202.9 570.49 207.66Q567.29 212.42 562.18 214.62Q557.06 216.82 551.45 216.68Q545.83 216.54 540.93 214.34Q536.03 212.13 533.19 208.16ZM598.55 179.74V128.72L618.45 124.32V179.74ZM585.05 186.84V166.95H624.13V186.84ZM610.63 186.84V166.95H698.02Q698.16 163.11 695.68 160.76Q693.19 158.42 685.23 158.42H610.63V138.53H685.23Q695.75 138.53 702.14 141.51Q708.54 144.49 711.88 149.47Q715.22 154.44 716.5 160.41Q717.77 166.38 717.85 172.42Q717.92 178.46 717.92 183.57Q717.92 185.28 716.5 185.99Q715.07 186.7 713.65 186.77Q712.23 186.84 712.23 186.84Z"/><g class="i-row" style="--i:9"><path fill="var(--hk)" d="M791.9 88.0h14v14h-14ZM917.9 88.0h14v14h-14Z"/><path fill="var(--hm)" d="M805.9 88.0h112v14h-112Z"/></g><g class="i-row" style="--i:8"><path fill="var(--hk)" d="M777.9 102.0h14v14h-14ZM931.9 102.0h14v14h-14Z"/><path fill="var(--hm)" d="M791.9 102.0h14v14h-14ZM833.9 102.0h98v14h-98Z"/><path fill="var(--hw)" class="i-w" d="M805.9 102.0h28v14h-28Z"/></g><g class="i-row" style="--i:7"><path fill="var(--hk)" d="M777.9 116.0h14v14h-14ZM931.9 116.0h14v14h-14Z"/><path fill="var(--hm)" d="M791.9 116.0h14v14h-14ZM819.9 116.0h112v14h-112Z"/><path fill="var(--hw)" class="i-w" d="M805.9 116.0h14v14h-14Z"/></g><g class="i-row" style="--i:6"><path fill="var(--hk)" d="M777.9 130.0h14v14h-14ZM847.9 130.0h98v14h-98Z"/><path fill="var(--hm)" d="M791.9 130.0h56v14h-56Z"/></g><g class="i-row" style="--i:5"><path fill="var(--hk)" d="M777.9 144.0h14v14h-14ZM847.9 144.0h14v14h-14ZM931.9 144.0h14v14h-14Z"/><path fill="var(--hm)" d="M791.9 144.0h56v14h-56Z"/><path fill="var(--hh)" d="M861.9 144.0h70v14h-70Z"/></g><g class="i-row" style="--i:4"><path fill="var(--hk)" d="M777.9 158.0h14v14h-14ZM847.9 158.0h42v14h-42ZM931.9 158.0h14v14h-14Z"/><path fill="var(--hm)" d="M791.9 158.0h56v14h-56ZM889.9 158.0h42v14h-42Z"/></g><g class="i-row" style="--i:3"><path fill="var(--hk)" d="M763.9 172.0h28v14h-28ZM861.9 172.0h28v14h-28ZM931.9 172.0h14v14h-14Z"/><path fill="var(--hm)" d="M791.9 172.0h70v14h-70ZM889.9 172.0h42v14h-42Z"/></g><g class="i-row" style="--i:2"><path fill="var(--hk)" d="M749.9 186.0h14v14h-14ZM861.9 186.0h28v14h-28ZM931.9 186.0h14v14h-14Z"/><path fill="var(--hm)" d="M763.9 186.0h98v14h-98ZM889.9 186.0h42v14h-42Z"/></g><g class="i-row" style="--i:1"><path fill="var(--hk)" d="M749.9 200.0h56v14h-56ZM861.9 200.0h14v14h-14ZM889.9 200.0h14v14h-14ZM931.9 200.0h14v14h-14Z"/><path fill="var(--hm)" d="M805.9 200.0h56v14h-56ZM903.9 200.0h28v14h-28Z"/></g><g class="i-row" style="--i:0"><path fill="var(--hk)" d="M791.9 214.0h84v14h-84ZM903.9 214.0h42v14h-42Z"/></g><g class="i-cr"><path fill="var(--hr)" d="M819.9 32.0h84v14h-84Z"/><path fill="var(--hr)" d="M791.9 46.0h140v14h-140Z"/><path fill="var(--hr)" d="M777.9 60.0h168v14h-168Z"/><path fill="var(--hr)" d="M777.9 74.0h28v14h-28ZM917.9 74.0h28v14h-28Z"/><path fill="var(--hh)" d="M805.9 74.0h112v14h-112Z"/></g></svg>`;
 function intro() {
   if (!tune.introTime || params.get('manual') === '1') return;
   const el = h('div', { id: 'intro', 'aria-hidden': 'true', style: `--t:${tune.introTime}s`, html: INTRO_SVG });
